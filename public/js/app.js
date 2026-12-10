@@ -1493,14 +1493,14 @@
   // ---------- ธีม: ตามระบบ / สว่าง / มืด / พาสเทล + ธีมพิเศษที่ได้จากกิจกรรม (จำค่าไว้ + บันทึกในบัญชี) ----------
   // ธีมพิเศษ = ธีมมืดเป็นฐาน (data-theme="dark") + ชั้นสีของธีม (data-skin) — สิทธิ์ใช้ตรวจที่เซิร์ฟเวอร์ (/api/themes)
   const FREE_THEMES = ['system', 'light', 'dark', 'cute'];
-  const PREMIUM_SKINS = { 'halloween-2026': { skin: 'halloween', meta: '#140F24', fx: 'EQHalloweenFx' }, astronomy: { skin: 'astronomy', meta: '#070B22', fx: 'EQAstroFx' }, 'loykrathong-2026': { skin: 'loykrathong', meta: '#0B1238', fx: null }, 'christmas-2026': { skin: 'christmas', meta: '#10213A', fx: null } };   // v1.33.0 ธีมคริสต์มาสถาวร (Christmas Magic Words)
+  const PREMIUM_SKINS = { 'halloween-2026': { skin: 'halloween', meta: '#140F24', fx: 'EQHalloweenFx' }, astronomy: { skin: 'astronomy', meta: '#070B22', fx: 'EQAstroFx' }, 'loykrathong-2026': { skin: 'loykrathong', meta: '#0B1238', fx: null }, 'christmas-2026': { skin: 'christmas', meta: '#174B36', fx: 'EQWonderland' } };   // v1.33.0 ธีมคริสต์มาสถาวร (Christmas Magic Words)
   const themeState = { owned: [], premium: [], loaded: false };
   // ---------- v1.23.0 ธีมเทศกาลตามฤดูกาล (config/season.js → /api/season → season.js) ----------
   const SEASON_SKINS = { loykrathong: 'loykrathong', christmas: 'christmas' };
   // v1.25.0 ข้อความในตั้งค่า "ธีมเทศกาล" ตามฤดูกาล · ปิดธีมแยกตามฤดูกาล (ปิดลอยกระทงไว้ ไม่ทำให้คริสต์มาสปิดตาม)
   const FEST_TEXT = {
     loykrathong: { title: 'ธีมเทศกาลลอยกระทง', name: 'บรรยากาศคืนลอยกระทง', fx: 'โคมลอย หิ่งห้อย กระทงลอยน้ำ · ปิดแล้วฉากยังอยู่แต่ไม่เคลื่อนไหว (ประหยัดแบต)', meta: '#0B1028' },
-    christmas: { title: 'ธีมเทศกาลคริสต์มาส', name: 'บรรยากาศคริสต์มาส', fx: 'หิมะตก หิมะเกาะเมนู แสงไฟกะพริบ · ปิดแล้วฉากยังอยู่แต่ไม่เคลื่อนไหว (ประหยัดแบต)', meta: '#10213A' },
+    christmas: { title: 'ธีมเทศกาลคริสต์มาส', name: 'Christmas Wonderland 2026', fx: 'หิมะ ไฟประดับกะพริบ ฉากหมู่บ้านขยับตามการเลื่อน ซานตาคลอสผ่านท้องฟ้า · ปิดแล้วฉากยังอยู่แต่ไม่เคลื่อนไหว (ประหยัดแบต)', meta: '#174B36' },
   };
   const festOff = (k) => lsGet('eq_fest_theme') === 'off' && (lsGet('eq_fest_season') || 'loykrathong') === k;
   const setFestOff = (k, off) => { lsSet('eq_fest_theme', off ? 'off' : null); lsSet('eq_fest_season', off ? k : null); };
@@ -1526,7 +1526,7 @@
     }
   }
   document.addEventListener('change', (e) => {
-    if (e.target.id === 'fest-theme-toggle') { const k = seasonKey(); setFestOff(k, !e.target.checked); applyTheme(currentThemeChoice()); toast(e.target.checked ? `เปิด${(FEST_TEXT[k] || FEST_TEXT.loykrathong).name}แล้ว` : 'ปิดธีมเทศกาลแล้ว — ใช้ธีมที่เลือกไว้', 'success'); }
+    if (e.target.id === 'fest-theme-toggle') { const k = seasonKey(); setFestOff(k, !e.target.checked); applyTheme(currentThemeChoice()); if (e.target.checked && k === 'christmas' && window.EQWonderland) window.EQWonderland.celebrate(); toast(e.target.checked ? `เปิด${(FEST_TEXT[k] || FEST_TEXT.loykrathong).name}แล้ว` : 'ปิดธีมเทศกาลแล้ว — ใช้ธีมที่เลือกไว้', 'success'); }
     else if (e.target.id === 'fest-fx-toggle') { lsSet('eq_fest_fx', e.target.checked ? null : 'off'); if (window.EQLanternFx) window.EQLanternFx.refresh(); if (window.EQSnowFx) window.EQSnowFx.refresh(); toast(e.target.checked ? 'เปิดเอฟเฟกต์เคลื่อนไหวแล้ว' : 'ปิดเอฟเฟกต์เคลื่อนไหวแล้ว', 'success'); }
   });
   window.addEventListener('eq:season', () => applyTheme(currentThemeChoice()));

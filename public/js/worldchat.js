@@ -10,6 +10,7 @@
    - ไม่มีข้อความตัวอย่าง/ข้อมูลปลอม: ทุกอย่างมาจากเซิร์ฟเวอร์
    ===================================================================== */
 (function () {
+  const WISH_RE = /merry\s*christmas/i;   // v1.33.0 ตรงกับเงื่อนไข Christmas Magic Words ฝั่งเซิร์ฟเวอร์
   const App = () => window.EQApp;
   const G = () => window.EQG;
   const ICON = (id, cls = 'icon icon-sm') => `<svg class="${cls}" aria-hidden="true"><use href="/assets/icons/icons.svg#${id}"></use></svg>`;
@@ -101,7 +102,7 @@
         <button class="gcm-hide" type="button" data-gcm-hide aria-label="ซ่อนแชทย่อ (เปิดกลับได้จากปุ่มแชท)" title="ซ่อนแชทย่อ">${ICON('eye-off', 'icon icon-xs')}</button>
       </div>
       <button class="gcm-body" type="button" data-gc-open aria-label="เปิดแชทโลกเต็มจอ${showCount ? ` (ข้อความใหม่ ${unreadText()})` : ''}">
-        <ol class="gcm-list" aria-hidden="true">${lines.length ? lines.map((m) => `<li class="gcm-line" data-id="${m.id}">${avatarOf(m.user, 'gcm-av')}<span class="gcm-txt"><b>${m.mine ? 'คุณ' : esc(m.user.username)}</b> ${esc(m.body)}</span></li>`).join('')
+        <ol class="gcm-list" aria-hidden="true">${lines.length ? lines.map((m) => `<li class="gcm-line${WISH_RE.test(String(m.body || '')) ? ' is-wish' : ''}" data-id="${m.id}">${avatarOf(m.user, 'gcm-av')}<span class="gcm-txt"><b>${m.mine ? 'คุณ' : esc(m.user.username)}</b> ${esc(m.body)}</span></li>`).join('')
           : '<li class="gcm-empty">ยังไม่มีข้อความ — แตะเพื่อทักทายทุกคน</li>'}</ol>
         <span class="gcm-open" aria-hidden="true">${ICON('chevron-right', 'icon icon-xs')}</span>
       </button>`;
@@ -138,7 +139,8 @@
      ===================================================================== */
   function msgHtml(m) {
     const quick = m.quick ? `<span class="gc-quick-tag">${ICON('message-square-text', 'icon icon-xs')} Quick</span>` : '';
-    return `<li class="gc-msg${m.mine ? ' is-mine' : ''}${m.pending ? ' is-pending' : ''}${m.failed ? ' is-failed' : ''}" data-gc-id="${esc(m.id)}">
+    const wish = WISH_RE.test(String(m.body || ''));   // v1.33.0 คำอวยพรคริสต์มาส → ฟองข้อความพิเศษ (แสดงผลเฉพาะธีมคริสต์มาส · CSS)
+    return `<li class="gc-msg${m.mine ? ' is-mine' : ''}${m.pending ? ' is-pending' : ''}${m.failed ? ' is-failed' : ''}${wish ? ' is-wish' : ''}" data-gc-id="${esc(m.id)}">
       ${m.mine ? '' : `<button class="gc-avbtn" type="button" data-profile-uid="${Number(m.user.id)}" aria-label="ดูโปรไฟล์ ${esc(m.user.username)}">${avatarOf(m.user)}</button>`}
       <div class="gc-bubble" data-cf-uid="${Number(m.mine ? ((window.EQApp && window.EQApp.user && window.EQApp.user.id) || 0) : m.user.id)}">
         <div class="gc-meta">${m.mine ? '<b>คุณ</b>' : `<button class="gc-name" type="button" data-profile-uid="${Number(m.user.id)}">${esc(m.user.username)}</button>`}

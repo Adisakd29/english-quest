@@ -35,7 +35,10 @@
   --g-plate: rgba(28, 30, 58, .92); --g-plate-2: rgba(255, 255, 255, .04); --g-edge: rgba(255, 255, 255, .12); --g-edge-hi: rgba(255, 255, 255, .16);
   --g-shadow-1: 0 4px 16px rgba(0, 0, 0, .28); --g-shadow-2: 0 14px 34px rgba(0, 0, 0, .42); --g-track: rgba(255, 255, 255, .1);
 }
-:root[data-skin="christmas"] { --g-plate: rgba(17, 36, 64, .94); --g-edge: rgba(230, 194, 106, .3); --g-gold: #e6c26a; --g-accent: #e0575a; }
+:root[data-skin="christmas"] {   /* v1.33.0 Christmas Wonderland: แผ่นสนขอบทอง (เดิม Navy #112440 = ดูเหมือนธีมมืด) */
+  --g-plate: rgba(23, 75, 54, .95); --g-plate-2: rgba(235, 199, 125, .07); --g-edge: rgba(235, 199, 125, .42); --g-edge-hi: rgba(255, 229, 173, .24);
+  --g-gold: #ebc77d; --g-gold-hi: #fff0c4; --g-accent: #b52b3c; --g-track: rgba(10, 38, 25, .6);
+  --g-shadow-1: 0 4px 16px rgba(6, 22, 15, .32); --g-shadow-2: 0 14px 34px rgba(6, 22, 15, .45); }
 :root[data-skin="loykrathong"] { --g-edge: rgba(255, 210, 122, .3); --g-gold: #ffd27a; }
 :root[data-skin="halloween"] { --g-edge: rgba(255, 140, 60, .32); --g-gold: #ff9a3d; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme]):not([data-skin]) {

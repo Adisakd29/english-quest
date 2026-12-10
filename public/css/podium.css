@@ -5,7 +5,7 @@
 .lbp { margin: 6px 0 18px; padding: 18px 10px 0; border-radius: 22px; overflow: hidden; position: relative;
   background: radial-gradient(120% 80% at 50% 0%, rgba(255, 214, 102, .28), transparent 60%), linear-gradient(180deg, var(--color-primary-soft, #EEF0FF), var(--color-surface, #fff) 85%);
   border: 1px solid var(--color-border); }
-:root[data-theme="dark"] .lbp { background: radial-gradient(120% 80% at 50% 0%, rgba(255, 214, 102, .16), transparent 60%), linear-gradient(180deg, #1F2552, var(--color-surface) 85%); }
+:root[data-theme="dark"] .lbp { background: radial-gradient(120% 80% at 50% 0%, rgba(255, 214, 102, .16), transparent 60%), linear-gradient(180deg, var(--lbp-top, #1F2552), var(--color-surface) 85%); }   /* v1.33.0 token (ธีมคริสต์มาสตั้ง --lbp-top) */
 .lbp-li { list-style: none; }
 .lbp-row { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: end; gap: 8px; }
 .lbp-place { display: grid; justify-items: center; text-align: center; min-width: 0; position: relative; }

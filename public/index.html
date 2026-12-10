@@ -80,7 +80,7 @@
 <link rel="stylesheet" href="css/theme-halloween.css" />
 <link rel="stylesheet" href="css/theme-astronomy.css" />
 <link rel="stylesheet" href="css/theme-loykrathong.css" />
-<link rel="stylesheet" href="css/theme-christmas.css" />
+<link rel="stylesheet" href="css/theme-christmas.css?v=1.33.0" />
 <link rel="stylesheet" href="css/install.css" />
 <link rel="stylesheet" href="css/christmas.css" />
 <link rel="stylesheet" href="css/magic-banner.css?v=1.33.0" />
@@ -861,6 +861,16 @@
             <span class="fest-switch-text"><b id="fest-theme-name">บรรยากาศคืนลอยกระทง</b><small id="fest-theme-sub">เปิดให้อัตโนมัติช่วงเทศกาล · ปิดเพื่อใช้ธีมที่เลือกไว้</small></span></label>
           <label class="fest-switch"><input type="checkbox" id="fest-fx-toggle" role="switch" /><span class="fest-switch-ui" aria-hidden="true"></span>
             <span class="fest-switch-text"><b>เอฟเฟกต์เคลื่อนไหว</b><small id="fest-fx-sub">โคมลอย หิ่งห้อย กระทงลอยน้ำ · ปิดแล้วฉากยังอยู่แต่ไม่เคลื่อนไหว (ประหยัดแบต)</small></span></label>
+          <!-- v1.33.0 Christmas Wonderland: ระดับเอฟเฟกต์ (public/js/xmas-wonderland.js · เก็บในเครื่อง) -->
+          <div class="xw-level" id="xw-level" hidden>
+            <p class="snow-set-label" id="xw-level-label">ระดับเอฟเฟกต์คริสต์มาส</p>
+            <div class="vd-seg" role="radiogroup" aria-labelledby="xw-level-label">
+              <button type="button" class="vd-seg-btn" role="radio" data-xw-level="low">ต่ำ</button>
+              <button type="button" class="vd-seg-btn" role="radio" data-xw-level="medium">กลาง</button>
+              <button type="button" class="vd-seg-btn" role="radio" data-xw-level="high">สูง</button>
+            </div>
+            <small class="xw-level-note" id="xw-level-note"></small>
+          </div>
         </div>
       </section>
       <!-- v1.26.0 Global Snow (public/js/snow-fx.js) — ทุกธีม · เก็บในเครื่อง -->
@@ -1724,6 +1734,7 @@
 <script src="js/avatar3d.js"></script>
 <script src="js/hwart.js"></script>   <!-- ภาพ SVG ฮาโลวีน: ต้องโหลดก่อน festival.js / event.js / halloween-fx.js -->
 <script src="js/festival.js"></script>
+<script src="js/xmas-wonderland.js?v=1.33.0"></script>
 <script src="js/magic-banner.js?v=1.33.0"></script>
 <script src="js/eventcarousel.js"></script>
 <script src="js/streak.js"></script>

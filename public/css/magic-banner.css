@@ -23,6 +23,8 @@
 .xmb-art { z-index: 1; left: 40%; transform: translate(calc(var(--px) * 12px), calc(var(--py) * 8px)); transition: transform .45s ease-out; }
 .xmb-stage { position: absolute; left: 0; bottom: 0; width: min(76%, calc(var(--xmb-h) * 1.4)); aspect-ratio: 420 / 300; transform-origin: 50% 100%; transition: transform .45s cubic-bezier(.2, .8, .2, 1); }
 .xmb-pc { position: absolute; display: block; overflow: visible; }
+.xmb-treeimg img { display: block; width: 100%; height: 100%; object-fit: contain; }
+img.xmb-pc { object-fit: contain; }
 .xmb-base { inset: 0; width: 100%; height: 100%; }
 .xmb-ribbon { overflow: hidden; }
 .xmb-ribbon svg { display: block; width: 200%; height: 100%; animation: xmb-wave 9s linear infinite; }
@@ -63,7 +65,7 @@
 /* ส่วนประกอบเคลื่อนไหว: ขยับทั้งชิ้น (transform/opacity) */
 .xmb-lights { animation: xmb-blink 1.8s ease-in-out infinite; }
 .xmb-lights.b { animation-delay: -.9s; }
-.xmb-star { animation: xmb-star 3s ease-in-out infinite; transform-origin: 50% 50%; }
+.xmb-star { animation: xmb-glow 3s ease-in-out infinite; transform-origin: 50% 18%; }
 .xmb-gift { transform-origin: 50% 100%; animation: xmb-bob 3.2s ease-in-out var(--d) infinite; }
 .xmb-bells { transform-origin: 40% 0; animation: xmb-swing 2.6s ease-in-out infinite; }
 .xmb-lid { transform-origin: 50% 100%; animation: xmb-lid 3s ease-in-out infinite; }
@@ -72,6 +74,7 @@
 @keyframes xmb-twinkle { 0%, 100% { opacity: 0; transform: scale(.4) rotate(0); } 45% { opacity: 1; transform: scale(1) rotate(45deg) translateY(-4px); } 70% { opacity: .2; } }
 @keyframes xmb-blink { 0%, 100% { opacity: 1; } 50% { opacity: .08; } }
 @keyframes xmb-wave { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(-50%, 0, 0); } }
+@keyframes xmb-glow { 0%, 100% { opacity: .55; transform: scale(.92); } 50% { opacity: 1; transform: scale(1.08); } }
 @keyframes xmb-star { 0%, 100% { transform: scale(1) rotate(0); } 50% { transform: scale(1.12) rotate(8deg); } }
 @keyframes xmb-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
 @keyframes xmb-swing { 0%, 100% { transform: rotate(-7deg); } 50% { transform: rotate(7deg); } }
@@ -95,30 +98,35 @@
 /* แท็บเล็ต (820): แบนเนอร์ 3:1 สูงพอสำหรับข้อความ */
 @media (min-width: 700px) and (max-width: 1099px) { .evc-slide.evc-magic { aspect-ratio: 2.6 / 1; } }
 
-/* มือถือ / คอนเทนเนอร์แคบ: ภาพประกอบด้านบน ข้อความด้านล่าง */
+/* มือถือ / คอนเทนเนอร์แคบ (v1.33.0 ตามที่ขอ: ทรงสี่เหลี่ยมผืนผ้า ไม่สูงเกิน):
+   ภาพแบนเนอร์เป็นผืนผ้า 2:1 ด้านบน + ข้อความสั้นด้านล่าง — ไม่กำหนดความสูงขั้นต่ำ
+   จึงไม่ดันสไลด์อื่นใน Carousel ให้สูงจนมีที่ว่าง (เดิม min-height 440px) · ทั้งสไลด์ยังกดได้ทั้งหมด */
 @container (max-width: 559px) {
-  .xmb-art { left: 0; bottom: 47%; }
-  .xmb-stage { left: 4%; width: min(72%, calc(var(--xmb-h) * .74)); }
-  .xmb-phone { right: 5%; top: 43%; width: 25%; transform: rotate(4deg); }   /* ใต้ปุ่มเลื่อนสไลด์ (มือถืออยู่ที่ ~20cqw) */
-  .xmb-hub .xmb-phone { top: 14%; }   /* หน้ากิจกรรมไม่มีปุ่มเลื่อนสไลด์ */
-  .xmb-text { width: 100%; justify-content: flex-end; padding: 0 16px 16px; gap: 5px; }
-  .xmb-text::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, transparent 50%, rgba(5, 24, 15, .7) 60%, #05180F 74%); }
-  .xmb-title { font-size: clamp(1.35rem, 8cqw, 1.9rem); }
+  .xmb-bg, .xmb-art, .xmb-fx { bottom: auto; height: 50cqw; }   /* ผืนผ้า 2:1 */
+  .xmb-stage { left: auto; right: 1%; width: 66%; transform-origin: 70% 100%; }   /* ต้นไม้+ของขวัญขวา · ภาพตัวอย่างธีมซ้าย — ไม่ทับปุ่มเลื่อนสไลด์ */
+  .xmb-phone { right: auto; left: 15%; top: 10%; width: 22%; transform: rotate(-4deg); }
+  .xmb-phone-tag { font-size: .56rem; bottom: -8px; padding: 2px 7px; }
+  .xmb-text { width: 100%; min-height: 0; margin-top: 50cqw; justify-content: flex-start; padding: 10px 14px 14px; gap: 4px;
+    background: linear-gradient(180deg, #0F3526, #0A2619); border-top: 1.5px solid rgba(235, 199, 125, .55); }
+  .xmb-kicker { display: none; }
+  .xmb-title { font-size: clamp(1.1rem, 6.2cqw, 1.45rem); line-height: 1.1; }
   .xmb-title span { display: inline; }
-  .xmb-th { font-size: .92rem; }
-  .xmb-reward { font-size: 1.05rem; padding: 5px 12px; }
-  .xmb-sub { font-size: .8rem; }
-  .xmb-kicker span { font-size: .62rem; }
+  .xmb-th { font-size: .88rem; }
+  .xmb-reward { font-size: .98rem; padding: 4px 11px; }
+  .xmb-sub, .xmb-hint { font-size: .76rem; }
 }
-.evc-slide.evc-magic { min-height: var(--evc-magic-min, 0); }
-@media (max-width: 699px) { .evc-slide.evc-magic { min-height: 440px; } }
-@media (max-width: 360px) { .evc-slide.evc-magic { min-height: 420px; } }
+/* ในสไลด์มือถือ/หน้ากิจกรรม: แบนเนอร์อยู่ในโฟลว์ (สูงตามเนื้อหา) แทนการวางทับเต็มกรอบ */
+@media (max-width: 699px) {
+  .evc-slide.evc-magic { min-height: 0; aspect-ratio: auto; }
+  .evc-slide.evc-magic .xmb, .xmb-host .xmb { position: relative; inset: auto; min-height: 100%; display: flex; flex-direction: column; }
+  .evc-slide.evc-magic .xmb-text, .xmb-host .xmb-text { flex: 1 1 auto; }
+}
 
 /* ---------- หน้ากิจกรรมคริสต์มาส ---------- */
 .xmb-host { margin: 0 0 16px; border-radius: 20px; overflow: hidden; box-shadow: 0 12px 30px rgba(0, 0, 0, .3); position: relative; aspect-ratio: 3 / 1; min-height: 240px; }
 .xmb-host[hidden] { display: none; }
 .xmb-host .xmb { position: absolute; inset: 0; min-height: 0; }
-@media (max-width: 699px) { .xmb-host { aspect-ratio: auto; height: 420px; } }
+@media (max-width: 699px) { .xmb-host { aspect-ratio: auto; min-height: 0; } }
 
 /* ---------- ป๊อปอัปเปิดกล่องของขวัญ ---------- */
 .xmb-gift-card .ev-gift-stage { background: radial-gradient(60% 60% at 50% 55%, rgba(242, 193, 78, .25), transparent 70%); border-radius: 16px; }

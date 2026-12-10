@@ -1,136 +1,438 @@
 /* =====================================================================
-   ธีม "A Magical Christmas" (คริสต์มาส 2569 · v1.25.0) — ธีมเทศกาลอัตโนมัติ (config/season.js · ผู้ดูแลเปิด/ปิดได้)
-   โทนสี (ตามสเปก): Midnight #10213A · Pine #1F6A4C · Red #C63D3D · Gold #E6C26A · Snow #F7F9FC · Ice #CFE8F7 · Candle #FFBF66
-   - ฐานธีมมืด (data-theme="dark") + ชั้นธีม data-skin="christmas"
-   - ตัวอักษร: ข้อความหลัก #F7F9FC บนการ์ด #152A49 ≈ 14:1 · ตัวรอง #C9D8EC ≈ 9.6:1 · สีหลักทอง #E6C26A ≈ 8.7:1 (ตรวจใน test/e2e/xmas_e2e.py)
-   - หิมะตก = public/js/snow-fx.js (Canvas ใต้เนื้อหา) · หิมะเกาะเมนู/ไฟประดับ = CSS ในไฟล์นี้ (ภาพนิ่ง + กะพริบช้า ปิดได้)
-   - ไม่ใช้ backdrop-filter (ฉากหลังมีหิมะเคลื่อนไหว → เบลอใหม่ทุกเฟรม = ช้า — บทเรียนจากธีมลอยกระทง 20 → 58 fps)
+   Christmas Wonderland 2026 — ธีมคริสต์มาส (v1.33.0 · แทน "A Magical Christmas" v1.25.0)
+   ใช้กับ <html data-skin="christmas"> (ธีมเทศกาลอัตโนมัติ + ธีมถาวร christmas-2026 → ผู้ที่มีธีมเดิมได้เวอร์ชันใหม่อัตโนมัติ)
+
+   ต้นเหตุที่ธีมเดิมดูเหมือนธีมมืด (ตรวจแล้ว):
+     1) ชั้นธีมวางทับ data-theme="dark" และใช้โทน Midnight/Navy (#0B1830 · #152A49) = ความสว่าง/ความอิ่มสีใกล้ธีมมืด (#12141F · #1C1F2E)
+     2) ปรับเฉพาะ HUD/เมนู/การ์ดไม่กี่ชนิด — ปุ่มรอง แถบความคืบหน้า Toast Modal Input แชท ฯลฯ ยังเป็นค่าของธีมมืด
+     3) สีที่ฝังตายตัวในไฟล์ส่วนประกอบ (เช่น .dash-continue #4F46E5 · การ์ดครอสเวิร์ด #2B3A8F · ชื่อในแชท #a5b4fc)
+   แนวทางแก้: Design Tokens ชุดใหม่ของธีมนี้ทั้งหมด (--xw-*) + map เข้า token กลาง (--color-*) ที่ส่วนประกอบใช้อยู่แล้ว
+     → ทุกส่วนที่อิง token เปลี่ยนเอง · ส่วนที่ฝังสีตายตัว ระบุชื่อรายการด้านล่าง (ส่วน "ส่วนประกอบที่เคยฝังสีธีมมืด")
+   data-theme="dark" ยังคงไว้เพียงเป็น "สัญญาพื้นผิวเข้ม/ตัวอักษรสว่าง" (กฎอ่านง่าย ~200 ข้อของธีมมืดยังใช้ได้) — สีทั้งหมดมาจากไฟล์นี้
+
+   ชุดสี: Pine #174B36 · Festive Red #B52B3C · Champagne Gold #EBC77D · Snow White #F4F8F5 · Winter Blue #203D57 · Warm Light #FFE5AD
+   ความคมชัด (ตรวจใน test/e2e/xmas_wonderland_e2e.py): ตัวอักษร #F4F8F5 บนการ์ดสน #174B36 ≈ 9.9:1 · ตัวรอง #D2E5D9 ≈ 8.2:1
+     · ทอง #EBC77D บนสน ≈ 6.8:1 · ตัวอักษร #FFF8EC บนปุ่มแดง #B52B3C ≈ 6.0:1 · ตัวอักษร #3A2406 บนปุ่มทอง ≈ 8.9:1
+   ฉาก/เอฟเฟกต์: public/js/xmas-wonderland.js (ระดับ ต่ำ/กลาง/สูง · data-xwlvl · data-xw-still · data-xw-scene)
+   ภาพ: public/img/christmas/wonderland/* (scripts/xmas-wonderland — วาดด้วยโค้ดเอง ไม่มีลิขสิทธิ์ภายนอก) WebP/AVIF 1x/2x
+   ไม่ใช้ backdrop-filter (ฉากหลังมีหิมะเคลื่อนไหว → เบลอใหม่ทุกเฟรม = ช้า)
    ===================================================================== */
-:root[data-theme="dark"][data-skin="christmas"] {
-  --christmas-midnight: #10213A; --christmas-pine: #1F6A4C; --christmas-red: #C63D3D; --christmas-gold: #E6C26A;
-  --christmas-snow: #F7F9FC; --christmas-ice: #CFE8F7; --christmas-candle: #FFBF66;
-  --color-bg: #0B1830; --color-surface: #152A49; --color-surface-2: #1B3357; --color-border: #2E4B75;
-  --color-text: #F7F9FC; --color-text-muted: #C9D8EC;
-  --color-primary: #E6C26A; --color-primary-dark: #F3DDA0; --color-primary-soft: #2A3A4E;
-  --color-secondary: #CFE8F7; --color-accent: #FFBF66; --color-accent-bright: #FFB04D;
-  --color-success: #8FE0B0; --color-success-soft: #123A30;
-  --color-warning: #FFD27A; --color-warning-soft: #3A3014;
-  --color-danger: #FF9DA6; --color-danger-soft: #45182A;
-  --shadow-sm: 0 1px 2px rgba(2, 6, 16, 0.55), 0 0 0 1px rgba(207, 232, 247, 0.04);
-  --shadow-md: 0 8px 22px rgba(2, 6, 16, 0.6), 0 0 18px rgba(255, 191, 102, 0.07);
-  --focus-ring: 0 0 0 3px #0B1830, 0 0 0 6px #E6C26A;
-  --white: #F7F9FC; --parchment-dim: #C9D8EC;
-  --brand: #C63D3D; --brand-dark: #F3DDA0; --brand-accent: #E6C26A;
-  --il-paper: #1B3357; --il-paper-d: #152A49; --il-line: #36578A; --il-bg: #13274A;
-  --il-lilac: #3E6A9E; --il-lilac-d: #9CC3E6; --il-indigo: #4C7BB8; --il-indigo-d: #3A65A0;
-  --il-coral: #FF9DA6; --il-coral-d: #C63D3D; --il-amber: #E6C26A;
-  --xm-card: linear-gradient(165deg, #172E50 0%, #142846 55%, #11223D 100%);
+
+/* ---------------------------------------------------------------- tokens */
+html:root[data-skin="christmas"] {
+  --xw-pine: #174B36; --xw-pine-2: #1E5C43; --xw-pine-3: #246B4E; --xw-pine-deep: #0F3526; --xw-pine-ink: #0A2619;
+  --xw-red: #B52B3C; --xw-red-2: #C93A4C; --xw-red-deep: #84202D;
+  --xw-gold: #EBC77D; --xw-gold-2: #F5DDA6; --xw-gold-deep: #B8913F;
+  --xw-snow: #F4F8F5; --xw-winter: #203D57; --xw-winter-deep: #14293D; --xw-warm: #FFE5AD;
+  --xw-line: rgba(235, 199, 125, 0.42); --xw-line-soft: rgba(235, 199, 125, 0.22);
+  --xw-card: linear-gradient(172deg, #1F5E45 0%, #174B36 52%, #12402D 100%);
+  --xw-card-red: linear-gradient(172deg, #C63749 0%, #A9283A 55%, #8C2030 100%);
+  --xw-panel: linear-gradient(180deg, #1A5440 0%, #154431 100%);
+  --xw-tex: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%23EBC77D' stroke-opacity='.07' stroke-width='1.2' stroke-linecap='round'%3E%3Cpath d='M20 18v14M13 25h14M15 20l10 10M25 20 15 30'/%3E%3Cpath d='M86 72v10M81 77h10M82.5 73.5l7 7M89.5 73.5l-7 7'/%3E%3C/g%3E%3Ccircle cx='62' cy='34' r='1.4' fill='%23F4F8F5' fill-opacity='.08'/%3E%3Ccircle cx='30' cy='92' r='1.2' fill='%23F4F8F5' fill-opacity='.07'/%3E%3Ccircle cx='104' cy='18' r='1' fill='%23FFE5AD' fill-opacity='.1'/%3E%3C/svg%3E");
+  --xw-snowrim: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 12' preserveAspectRatio='none'%3E%3Cpath d='M0 0H160V3Q150 7 140 4Q128 10 116 5Q104 8 94 4Q84 9 70 5Q58 8 46 4Q34 10 22 5Q10 8 0 6Z' fill='%23F4F8F5'/%3E%3Cpath d='M0 3Q12 6 22 4Q34 8 46 3Q60 6 70 4' fill='none' stroke='%23BFD3E2' stroke-width='1'/%3E%3C/svg%3E");
+  /* token กลางที่ทุกส่วนประกอบใช้ */
+  --color-bg: #1B3A52; --color-surface: #174B36; --color-surface-2: #1E5C43; --color-border: rgba(235, 199, 125, 0.34);
+  --color-text: #F4F8F5; --color-text-muted: #D2E5D9;
+  --color-primary: #EBC77D; --color-primary-dark: #FFE5AD; --color-primary-soft: rgba(235, 199, 125, 0.16);
+  --color-secondary: #A9E2C2; --color-accent: #FFE5AD; --color-accent-bright: #FFD27A;
+  --color-success: #9BE3B6; --color-success-soft: #134530;
+  --color-warning: #FFD98A; --color-warning-soft: #4A3818;
+  --color-danger: #FFB0B8; --color-danger-soft: #561C28;
+  --shadow-sm: 0 1px 2px rgba(6, 22, 15, 0.5), 0 0 0 1px rgba(235, 199, 125, 0.06);
+  --shadow-md: 0 10px 24px rgba(6, 22, 15, 0.45), 0 0 22px rgba(255, 229, 173, 0.06);
+  --focus-ring: 0 0 0 3px #0F3526, 0 0 0 6px #EBC77D;
+  --white: #F4F8F5; --parchment: #F4F8F5; --parchment-dim: #D2E5D9; --ink: #0F3526;
+  --ember: #B52B3C; --ember-dark: #84202D;
+  --brand: #B52B3C; --brand-dark: #FFE5AD; --brand-accent: #EBC77D;
+  --il-paper: #1E5C43; --il-paper-d: #174B36; --il-line: #2E7656; --il-bg: #154431;
+  --il-lilac: #3E7A60; --il-lilac-d: #A9E2C2; --il-indigo: #B52B3C; --il-indigo-d: #84202D;
+  --il-coral: #FF9DA6; --il-coral-d: #B52B3C; --il-amber: #EBC77D;
+  --xm-card: var(--xw-card);
+  --lbp-top: #2A7656;   /* แท่นอันดับ (podium.css) */
   color-scheme: dark;
 }
 
-/* ---------- ฉากหลัง: ฟ้าคืนหิมะตก + แสงหมู่บ้านไกล ๆ + เนินหิมะขอบล่าง (ภาพนิ่ง) ---------- */
-:root[data-skin="christmas"] body {
-  background-color: #0B1830;
-  background-image:
-    radial-gradient(70% 40% at 50% 104%, rgba(255, 191, 102, 0.16), transparent 70%),
-    radial-gradient(40% 30% at 12% 0%, rgba(207, 232, 247, 0.1), transparent 70%),
-    linear-gradient(180deg, #0D1D36 0%, #11284A 60%, #0B1830 100%);
-  background-attachment: fixed;
-}
-/* หมู่บ้าน + ต้นสนหิมะเกาะ + เนินหิมะ ที่ขอบล่าง (ใต้เนื้อหา ไม่รับการแตะ) */
-:root[data-skin="christmas"] body::before {
-  content: ''; position: fixed; inset: auto 0 0 0; top: auto; height: 110px; z-index: -2; pointer-events: none;
-  background:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 110' preserveAspectRatio='none'%3E%3Cpath d='M0 70 Q90 52 180 66 T360 62 T600 60 V110 H0Z' fill='%23E9F2FA'/%3E%3Cpath d='M0 86 Q120 74 260 84 T600 80 V110 H0Z' fill='%23CFE8F7' opacity='.75'/%3E%3C/svg%3E") bottom / 100% 100% no-repeat,
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 110'%3E%3Cg%3E%3Crect x='30' y='44' width='40' height='26' fill='%23203C63'/%3E%3Cpath d='M24 46 L50 26 L76 46Z' fill='%23E9F2FA'/%3E%3Crect x='38' y='52' width='8' height='8' fill='%23FFBF66'/%3E%3Crect x='54' y='52' width='8' height='8' fill='%23FFBF66'/%3E%3Cpath d='M110 66 L124 30 L138 66Z' fill='%231F6A4C'/%3E%3Cpath d='M124 30 L130 44 Q124 48 118 44Z' fill='%23F7F9FC'/%3E%3Cpath d='M180 66 L190 40 L200 66Z' fill='%23185A40'/%3E%3Crect x='222' y='48' width='34' height='22' fill='%231B3357'/%3E%3Cpath d='M217 50 L239 32 L261 50Z' fill='%23E9F2FA'/%3E%3Crect x='234' y='56' width='8' height='8' fill='%23FFBF66'/%3E%3C/g%3E%3C/svg%3E") bottom 34px left / 300px 110px repeat-x;
-  opacity: 0.9;
-}
-@media (max-width: 1023px) { :root[data-skin="christmas"] body::before { bottom: calc(64px + env(safe-area-inset-bottom, 0px)); height: 80px; background-size: 100% 100%, 220px 80px; background-position: bottom, bottom 22px left; } }
+/* --------------------------------------------- ฉากหลังหลายชั้น (#xw-scene) */
+:root[data-skin="christmas"] body { background: linear-gradient(180deg, #0E2236 0%, #1A3550 45%, #203D57 78%, #2E5675 100%) fixed; }
+:root[data-skin="christmas"] body::before { content: none; }   /* หมู่บ้านแบบแถบล่างของ v1.25 → แทนด้วยฉากใหม่ */
+/* หิมะตก (public/js/snow-fx.js · ทุกธีม) — Canvas ใต้เนื้อหา + ชั้นหน้าบาง ๆ */
 #xm-snow { position: fixed; inset: 0; z-index: -1; pointer-events: none; display: block; }
 #xm-snow.is-off { display: none; }
-#xm-snow-fg { position: fixed; inset: 0; z-index: 40; pointer-events: none; display: block; }   /* ใต้แถบบน (50) / modal — เกล็ดใหญ่จาง ๆ ผ่านหน้าเล็กน้อย */
+#xm-snow-fg { position: fixed; inset: 0; z-index: 40; pointer-events: none; display: block; }   /* ใต้แถบบน (50) / modal */
+#xw-scene { position: fixed; inset: 0; z-index: -2; pointer-events: none; overflow: hidden; contain: strict; }
+#xw-scene .xw-l { position: absolute; left: 0; right: 0; will-change: transform; background-repeat: no-repeat; }
+.xw-sky { top: -4%; height: 112%;
+  background-image: image-set(url("/img/christmas/wonderland/sky.avif") type("image/avif") 1x, url("/img/christmas/wonderland/sky@2x.avif") type("image/avif") 2x, url("/img/christmas/wonderland/sky.webp") type("image/webp") 1x, url("/img/christmas/wonderland/sky@2x.webp") type("image/webp") 2x);
+  background-size: cover; background-position: center 30%; }
+.xw-village { bottom: -2%; height: 46vh; min-height: 260px;
+  background-image: image-set(url("/img/christmas/wonderland/village.avif") type("image/avif") 1x, url("/img/christmas/wonderland/village@2x.avif") type("image/avif") 2x, url("/img/christmas/wonderland/village.webp") type("image/webp") 1x, url("/img/christmas/wonderland/village@2x.webp") type("image/webp") 2x);
+  background-size: auto 100%; background-position: center bottom; background-repeat: repeat-x; }
+#xw-scene .xw-tree { bottom: 1%; left: auto; right: 2%; width: min(30vw, 420px); aspect-ratio: 760 / 1100;
+  background-image: image-set(url("/img/christmas/wonderland/tree.avif") type("image/avif") 1x, url("/img/christmas/wonderland/tree@2x.avif") type("image/avif") 2x, url("/img/christmas/wonderland/tree.webp") type("image/webp") 1x, url("/img/christmas/wonderland/tree@2x.webp") type("image/webp") 2x);
+  background-size: contain; background-position: center bottom; }
+.xw-front { bottom: -1%; height: 22vh; min-height: 120px;
+  background-image: image-set(url("/img/christmas/wonderland/front.avif") type("image/avif") 1x, url("/img/christmas/wonderland/front@2x.avif") type("image/avif") 2x, url("/img/christmas/wonderland/front.webp") type("image/webp") 1x, url("/img/christmas/wonderland/front@2x.webp") type("image/webp") 2x);
+  background-size: 100% 100%; background-position: center bottom; }
+/* ดาวระยิบ (8 ดวงเด่น · ดาวเล็กอยู่ในภาพท้องฟ้าแล้ว) + ดาวบนยอดต้นไม้เรืองแสง */
+.xw-stars { inset: 0; }
+.xw-stars i { position: absolute; width: 3px; height: 3px; border-radius: 50%; background: #FFF6DC; box-shadow: 0 0 6px 2px rgba(255, 229, 173, 0.55); opacity: 0.85; }
+.xw-stars i:nth-child(1) { left: 8%; top: 9%; } .xw-stars i:nth-child(2) { left: 23%; top: 21%; } .xw-stars i:nth-child(3) { left: 37%; top: 6%; }
+.xw-stars i:nth-child(4) { left: 52%; top: 17%; } .xw-stars i:nth-child(5) { left: 64%; top: 8%; } .xw-stars i:nth-child(6) { left: 72%; top: 28%; }
+.xw-stars i:nth-child(7) { left: 88%; top: 33%; } .xw-stars i:nth-child(8) { left: 15%; top: 36%; }
+.xw-tree-star { position: absolute; left: 50%; top: 9.5%; width: 34%; aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(255, 238, 190, 0.75), rgba(255, 229, 173, 0.25) 45%, transparent 75%); opacity: 0.6; }
+/* หน้าที่ต้องใช้สมาธิ: ฉากสงบ (จางลง ไม่มีชั้นหน้า) · หน้าอื่นที่ไม่ใช่ล็อบบี้: ฉากกลาง */
+:root[data-xw-scene="quiet"] #xw-scene .xw-village { opacity: 0.35; }
+:root[data-xw-scene="quiet"] #xw-scene :is(.xw-tree, .xw-front, .xw-stars) { display: none; }
+:root[data-xw-scene="quiet"] #xw-scene::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(14, 34, 54, 0.35), rgba(16, 52, 40, 0.55)); }
+:root[data-xw-scene="calm"] #xw-scene .xw-front { opacity: 0.85; }
+@media (max-width: 1023px) {
+  #xw-scene .xw-tree { width: 44vw; right: -6vw; bottom: calc(60px + env(safe-area-inset-bottom, 0px)); opacity: 0.9; }
+  .xw-village { height: 34vh; bottom: calc(50px + env(safe-area-inset-bottom, 0px)); }
+  .xw-front { height: 12vh; bottom: calc(52px + env(safe-area-inset-bottom, 0px)); }
+}
+@media (max-width: 599px) { #xw-scene .xw-tree { width: 54vw; right: -14vw; opacity: 0.75; } }
+/* แอนิเมชันของฉาก (ระดับกลาง/สูง · ไม่ใช่ภาพนิ่ง) */
+@media (prefers-reduced-motion: no-preference) {
+  :root[data-xwlvl]:not([data-xwlvl="low"]):not([data-xw-still]) .xw-stars i { animation: xw-twinkle 3.6s ease-in-out infinite; }
+  :root[data-xwlvl]:not([data-xwlvl="low"]):not([data-xw-still]) .xw-stars i:nth-child(2n) { animation-duration: 4.8s; animation-delay: -1.7s; }
+  :root[data-xwlvl]:not([data-xwlvl="low"]):not([data-xw-still]) .xw-stars i:nth-child(3n) { animation-duration: 2.9s; animation-delay: -0.6s; }
+  :root[data-xwlvl]:not([data-xwlvl="low"]):not([data-xw-still]) .xw-tree-star { animation: xw-starglow 3.4s ease-in-out infinite; }
+}
+@keyframes xw-twinkle { 0%, 100% { opacity: 0.25; transform: scale(0.7); } 50% { opacity: 1; transform: scale(1.25); } }
+@keyframes xw-starglow { 0%, 100% { opacity: 0.45; transform: translate(-50%, -50%) scale(0.92); } 50% { opacity: 0.95; transform: translate(-50%, -50%) scale(1.08); } }
 
-/* ---------- แถบบน: หิมะเกาะขอบล่าง + น้ำแข็งย้อย + ไฟประดับดวงเล็ก ---------- */
+/* ------------------------------------------------------- แถบบน (Header) */
 :root[data-skin="christmas"] :is(#hud, #bottom-nav, .gcm, .evc-nav, .evc button) { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
 :root[data-skin="christmas"] #hud {
-  background: linear-gradient(180deg, rgba(21, 42, 73, 0.98), rgba(16, 33, 58, 0.97));
-  border-bottom: 1px solid rgba(207, 232, 247, 0.28); box-shadow: 0 6px 18px rgba(2, 6, 16, 0.45);
+  background: linear-gradient(180deg, #1F5E45 0%, #174B36 70%, #134230 100%), var(--xw-tex);
+  border-bottom: 2px solid var(--xw-gold); box-shadow: 0 6px 18px rgba(6, 22, 15, 0.45), inset 0 1px 0 rgba(255, 229, 173, 0.18);
 }
-/* ไฟประดับ: ดวงไฟเล็กสีแดง/ทอง/เขียว/ฟ้า ห้อยตามขอบ — กะพริบช้า (ปิดเมื่อลดการเคลื่อนไหว/ปิดเอฟเฟกต์) */
+/* สายไฟประดับใต้ขอบ */
 :root[data-skin="christmas"] #hud::before {
-  content: ''; position: absolute; left: 0; right: 0; bottom: -6px; height: 10px; pointer-events: none; z-index: 1;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 10'%3E%3Cpath d='M0 1 Q30 6 60 1 T120 1 T180 1 T240 1' fill='none' stroke='%23395A80' stroke-width='.8'/%3E%3Ccircle cx='14' cy='4' r='2.2' fill='%23FF6B6B'/%3E%3Ccircle cx='44' cy='4' r='2.2' fill='%23FFD27A'/%3E%3Ccircle cx='74' cy='4' r='2.2' fill='%238FE0B0'/%3E%3Ccircle cx='104' cy='4' r='2.2' fill='%239CCBE8'/%3E%3Ccircle cx='134' cy='4' r='2.2' fill='%23FF6B6B'/%3E%3Ccircle cx='164' cy='4' r='2.2' fill='%23FFD27A'/%3E%3Ccircle cx='194' cy='4' r='2.2' fill='%238FE0B0'/%3E%3Ccircle cx='224' cy='4' r='2.2' fill='%239CCBE8'/%3E%3C/svg%3E") top left / 240px 10px repeat-x;
+  content: ''; position: absolute; left: 0; right: 0; bottom: -9px; height: 13px; pointer-events: none; z-index: 2;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 13'%3E%3Cpath d='M0 1 Q30 8 60 1 T120 1 T180 1 T240 1' fill='none' stroke='%230A2619' stroke-width='1.2'/%3E%3Cg%3E%3Crect x='13' y='3' width='2' height='2' fill='%23B8913F'/%3E%3Cellipse cx='14' cy='7.5' rx='2.6' ry='3.6' fill='%23FF6F7D'/%3E%3Crect x='43' y='3.4' width='2' height='2' fill='%23B8913F'/%3E%3Cellipse cx='44' cy='8' rx='2.6' ry='3.6' fill='%23FFE5AD'/%3E%3Crect x='73' y='3.4' width='2' height='2' fill='%23B8913F'/%3E%3Cellipse cx='74' cy='8' rx='2.6' ry='3.6' fill='%239BE3B6'/%3E%3Crect x='103' y='3' width='2' height='2' fill='%23B8913F'/%3E%3Cellipse cx='104' cy='7.5' rx='2.6' ry='3.6' fill='%23EBC77D'/%3E%3Crect x='133' y='3' width='2' height='2' fill='%23B8913F'/%3E%3Cellipse cx='134' cy='7.5' rx='2.6' ry='3.6' fill='%23FF6F7D'/%3E%3Crect x='163' y='3.4' width='2' height='2' fill='%23B8913F'/%3E%3Cellipse cx='164' cy='8' rx='2.6' ry='3.6' fill='%23FFE5AD'/%3E%3Crect x='193' y='3.4' width='2' height='2' fill='%23B8913F'/%3E%3Cellipse cx='194' cy='8' rx='2.6' ry='3.6' fill='%239BE3B6'/%3E%3Crect x='223' y='3' width='2' height='2' fill='%23B8913F'/%3E%3Cellipse cx='224' cy='7.5' rx='2.6' ry='3.6' fill='%23EBC77D'/%3E%3C/g%3E%3C/svg%3E") top left / 240px 13px repeat-x;
+  filter: drop-shadow(0 0 3px rgba(255, 229, 173, 0.55));
 }
 @media (prefers-reduced-motion: no-preference) {
-  :root[data-skin="christmas"]:not([data-xmfx="off"]) #hud::before { animation: xm-twinkle 3.2s ease-in-out infinite; }
-  @keyframes xm-twinkle { 0%, 100% { opacity: 1; } 50% { opacity: 0.55; } }
+  :root[data-xwlvl]:not([data-xwlvl="low"]):not([data-xw-still]) #hud::before { animation: xw-lights 2.4s ease-in-out infinite; }
 }
-:root[data-skin="christmas"] .hud-exp-bar-bg { background: rgba(255, 255, 255, 0.1); }
-:root[data-skin="christmas"] .hud-exp-bar-fill { background: linear-gradient(90deg, #C63D3D, #E6C26A); }
-:root[data-skin="christmas"] .hud-icon-btn { background: rgba(255, 255, 255, 0.05); border-color: rgba(207, 232, 247, 0.28); color: #F7F9FC; }
-:root[data-skin="christmas"] .hud-icon-btn:hover { background: rgba(230, 194, 106, 0.12); }
+@keyframes xw-lights { 0%, 100% { opacity: 1; filter: drop-shadow(0 0 4px rgba(255, 229, 173, 0.75)); } 50% { opacity: 0.72; filter: drop-shadow(0 0 1px rgba(255, 229, 173, 0.3)); } }
+/* ลูกบอลประดับแกว่งเบา ๆ ใต้แถบบน (ตกแต่ง · ไม่รับการแตะ) */
+.xw-baubles { position: absolute; right: clamp(70px, 14vw, 240px); bottom: -34px; display: flex; gap: 22px; pointer-events: none; z-index: 2; }
+.xw-bauble { position: relative; width: 14px; height: 14px; border-radius: 50%; margin-top: calc(var(--i) * 4px);
+  background: radial-gradient(circle at 35% 30%, #FFD0D6, #B52B3C 55%, #5A101C); transform-origin: 50% -20px; }
+.xw-bauble::before { content: ''; position: absolute; left: 50%; bottom: 100%; width: 1px; height: calc(18px + var(--i) * 4px); background: #B8913F; transform: translateX(-50%); }
+.xw-bauble::after { content: ''; position: absolute; left: 4px; top: -3px; width: 6px; height: 4px; border-radius: 1px; background: #EBC77D; }
+.xw-bauble.is-g { background: radial-gradient(circle at 35% 30%, #FFF3CF, #EBC77D 55%, #7A5A1A); }
+.xw-bauble.is-s { background: radial-gradient(circle at 35% 30%, #FFFFFF, #CFE0EA 55%, #6E8597); }
+@media (max-width: 767px) { .xw-baubles { right: 56%; gap: 16px; } .xw-bauble:nth-child(n + 4) { display: none; } }
+@media (prefers-reduced-motion: no-preference) {
+  :root[data-xwlvl]:not([data-xwlvl="low"]):not([data-xw-still]) .xw-bauble { animation: xw-swing 3.2s ease-in-out infinite; animation-delay: calc(var(--i) * -0.7s); }
+}
+@keyframes xw-swing { 0%, 100% { transform: rotate(-7deg); } 50% { transform: rotate(7deg); } }
+:root[data-skin="christmas"] .hud-exp-bar-bg { background: rgba(10, 38, 25, 0.7); box-shadow: inset 0 0 0 1px rgba(235, 199, 125, 0.3); }
+:root[data-skin="christmas"] .hud-exp-bar-fill { background: linear-gradient(90deg, #B52B3C, #E0566A 50%, #EBC77D); }
+:root[data-skin="christmas"] :is(.hud-icon-btn, #hud .rk-icon-btn, .hud-coins, .hud-support) { background: rgba(10, 38, 25, 0.45); border: 1px solid var(--xw-line); color: var(--xw-snow); }
+:root[data-skin="christmas"] :is(.hud-icon-btn, #hud .rk-icon-btn, .hud-coins, .hud-support):hover { background: rgba(235, 199, 125, 0.16); border-color: var(--xw-gold); }
+:root[data-skin="christmas"] .hud-level-tag { color: var(--xw-gold); }
 
-/* ---------- เมนูล่าง (มือถือ) / แถบข้าง (จอกว้าง): หิมะกองบนขอบบน ---------- */
+/* ----------------------------------- เมนูล่าง (มือถือ) / แถบข้าง (จอกว้าง) */
 :root[data-skin="christmas"] #bottom-nav {
-  background: linear-gradient(180deg, rgba(21, 42, 73, 0.99), rgba(13, 27, 50, 0.99));
-  border-top: 1px solid rgba(207, 232, 247, 0.28); box-shadow: 0 -6px 18px rgba(2, 6, 16, 0.5);
+  background: linear-gradient(180deg, #1D5A42 0%, #164834 100%), var(--xw-tex);
+  border-top: 2px solid var(--xw-gold); box-shadow: 0 -6px 18px rgba(6, 22, 15, 0.5), inset 0 1px 0 rgba(255, 229, 173, 0.14);
 }
 @media (min-width: 1024px) {
-  :root[data-skin="christmas"] #bottom-nav { border-top: 0; border-right: 1px solid rgba(207, 232, 247, 0.24); }
+  :root[data-skin="christmas"] #bottom-nav { border-top: 0; border-right: 2px solid var(--xw-gold); box-shadow: 6px 0 22px rgba(6, 22, 15, 0.4), inset -1px 0 0 rgba(255, 229, 173, 0.14); }
 }
-:root[data-skin="christmas"] .nav-item { color: #C9D8EC; }
-:root[data-skin="christmas"] .nav-item.active, :root[data-skin="christmas"] .nav-item[aria-current="page"] { color: #F3DDA0; }
-:root[data-skin="christmas"] .nav-item.active .nav-icon, :root[data-skin="christmas"] .nav-item[aria-current="page"] .nav-icon {
-  background: radial-gradient(circle at 35% 30%, #FFE9E9, #E0575A 55%, #A82E33); color: #FFF8F0; box-shadow: 0 0 14px rgba(198, 61, 61, 0.55);
+:root[data-skin="christmas"] .nav-item { color: #D2E5D9; border-radius: 14px; border: 1px solid transparent; transition: background-color .18s ease, border-color .18s ease, color .18s ease; }
+:root[data-skin="christmas"] .nav-item:hover { color: var(--xw-warm); background: rgba(235, 199, 125, 0.12); border-color: var(--xw-line-soft); }
+:root[data-skin="christmas"] .nav-item.active, :root[data-skin="christmas"] .nav-item[aria-current="page"] {
+  color: #FFF8EC; background: linear-gradient(180deg, #C93A4C, #A42638); border-color: var(--xw-gold);
+  box-shadow: 0 4px 12px rgba(132, 32, 45, 0.45), inset 0 1px 0 rgba(255, 220, 225, 0.35);
+}
+:root[data-skin="christmas"] .nav-item.active .nav-icon, :root[data-skin="christmas"] .nav-item[aria-current="page"] .nav-icon { background: transparent; color: var(--xw-warm); box-shadow: none; }
+:root[data-skin="christmas"] .nav-item:active { transform: translateY(1px); }
+@media (max-width: 1023px) {
+  :root[data-skin="christmas"] .nav-item.active, :root[data-skin="christmas"] .nav-item[aria-current="page"] { background: transparent; border-color: transparent; box-shadow: none; color: var(--xw-warm); }
+  :root[data-skin="christmas"] .nav-item.active .nav-icon, :root[data-skin="christmas"] .nav-item[aria-current="page"] .nav-icon {
+    background: linear-gradient(180deg, #C93A4C, #A42638); color: #FFF8EC; box-shadow: 0 0 0 1.5px var(--xw-gold), 0 4px 12px rgba(132, 32, 45, 0.5); }
+}
+:root[data-skin="christmas"] .nav-brand { color: var(--xw-snow); }
+/* สายไฟตามขอบเมนู + ใบฮอลลี่ที่มุม (ใส่โดย xmas-wonderland.js) */
+.xw-navlights { position: absolute; pointer-events: none; z-index: 1; left: 0; right: 0; top: 2px; height: 10px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 10'%3E%3Cpath d='M0 2 Q30 7 60 2 T120 2' fill='none' stroke='%230A2619' stroke-width='1'/%3E%3Ccircle cx='15' cy='5.2' r='2.3' fill='%23FF6F7D'/%3E%3Ccircle cx='45' cy='5.2' r='2.3' fill='%23FFE5AD'/%3E%3Ccircle cx='75' cy='5.2' r='2.3' fill='%239BE3B6'/%3E%3Ccircle cx='105' cy='5.2' r='2.3' fill='%23EBC77D'/%3E%3C/svg%3E") 0 0 / 120px 10px repeat-x;
+  filter: drop-shadow(0 0 2px rgba(255, 229, 173, 0.6)); }
+@media (min-width: 1024px) {
+  .xw-navlights { left: auto; right: -6px; top: 0; bottom: 0; width: 10px; height: auto;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 120'%3E%3Cpath d='M8 0 Q3 30 8 60 T8 120' fill='none' stroke='%230A2619' stroke-width='1'/%3E%3Ccircle cx='4.8' cy='15' r='2.3' fill='%23FF6F7D'/%3E%3Ccircle cx='4.8' cy='45' r='2.3' fill='%23FFE5AD'/%3E%3Ccircle cx='4.8' cy='75' r='2.3' fill='%239BE3B6'/%3E%3Ccircle cx='4.8' cy='105' r='2.3' fill='%23EBC77D'/%3E%3C/svg%3E") 0 0 / 10px 120px repeat-y; }
+}
+.xw-holly { display: none; }
+@media (min-width: 1024px) {
+  .xw-holly { display: block; position: absolute; left: 6px; bottom: 10px; width: 64px; height: 44px; pointer-events: none; opacity: 0.95;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 44'%3E%3Cpath d='M30 26 q-10 -20 -28 -16 q6 4 4 10 q6 -2 10 4 q4 -6 8 -2 q-2 -6 6 2z' fill='%232B8050'/%3E%3Cpath d='M34 26 q10 -22 28 -18 q-6 4 -4 10 q-6 -2 -10 4 q-4 -6 -8 -2 q2 -6 -6 6z' fill='%231E6A3E'/%3E%3Cpath d='M16 14 q8 4 14 12 M48 12 q-8 6 -14 14' stroke='%230F3526' stroke-width='1' fill='none'/%3E%3Ccircle cx='28' cy='30' r='5' fill='%23B52B3C'/%3E%3Ccircle cx='36' cy='31' r='4.6' fill='%23C93A4C'/%3E%3Ccircle cx='32' cy='36' r='4.6' fill='%2384202D'/%3E%3Ccircle cx='26.5' cy='28.5' r='1.5' fill='%23fff' fill-opacity='.7'/%3E%3C/svg%3E") center / contain no-repeat; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  :root[data-xwlvl]:not([data-xwlvl="low"]):not([data-xw-still]) .xw-navlights { animation: xw-lights 2.8s ease-in-out infinite; animation-delay: -1.2s; }
 }
 
-/* ---------- การ์ด / ปุ่ม ---------- */
-:root[data-skin="christmas"] :is(.home-card, .hl-panel, .card, .modal-card) { background: var(--xm-card); border-color: #2E4B75; }
-:root[data-skin="christmas"] .btn-primary, :root[data-skin="christmas"] .hl-act:not(.hl-act-ghost) {
-  background: linear-gradient(180deg, #E0575A 0%, #C63D3D 60%, #A82E33 100%); color: #FFF8F0; border-color: #8E2430;
-  box-shadow: 0 3px 0 #7A1E26, 0 8px 18px rgba(198, 61, 61, 0.28);
+/* ------------------------------------------------------- การ์ด / แผง */
+:root[data-skin="christmas"] :is(.home-card, .hl-panel, .card, .summary-card, .chapter-card, .grammar-intro-card, .mode-card, .home-menu-card, .leaderboard-row, .path-unit, .gp-ch, .sh-card, .av-card, .wd-card, .ach-card, .st-card, .fr-row, .rk-card, .rkl-row, .rd-card, .dash-card, .db-card, .gl-card, .lk-card, .tv-card, .xm-card, .stats-card, .profile-card, .pf-card) {
+  background: var(--xw-tex), var(--xw-card); border-color: var(--xw-line);
 }
-:root[data-skin="christmas"] .btn-primary:hover { filter: brightness(1.05); background: linear-gradient(180deg, #E86467 0%, #CC4444 60%, #AE3238 100%); color: #FFF8F0; }   /* v1.26.0 กัน hover ของธีมมืดทับเป็นสีซีด */
-:root[data-skin="christmas"] .home-cta { color: #2A1A06; background: linear-gradient(180deg, #F7DB8F, #E6C26A); }   /* v1.26.0 ปุ่ม "เรียนต่อ" อ่านออก (เดิมตัวอักษรสีอ่อนบนพื้นขาว) */
+:root[data-skin="christmas"] :is(.home-card, .hl-panel, .card, .summary-card, .dash-card, .db-card) { border: 1px solid var(--xw-line); box-shadow: var(--shadow-md), inset 0 1px 0 rgba(255, 229, 173, 0.12); }
+/* หิมะเกาะขอบบน (บางตำแหน่ง · อยู่ในขอบ ไม่ทับข้อความ/ปุ่ม) */
+:root[data-skin="christmas"] :is(.home-card, .hl-panel, .card):nth-of-type(3n + 1) { background: var(--xw-snowrim) 14px 0 / 42% 9px no-repeat, var(--xw-tex), var(--xw-card); }
+:root[data-skin="christmas"] :is(.home-card, .hl-panel, .card):nth-of-type(3n + 2) { background: var(--xw-snowrim) right 18px top 0 / 30% 8px no-repeat, var(--xw-tex), var(--xw-card); }
+:root[data-skin="christmas"] .home-card-title, :root[data-skin="christmas"] .hl-panel-title { color: var(--xw-snow); }
+:root[data-skin="christmas"] :is(.home-card-title, .hl-panel-title) .icon { color: var(--xw-gold); }
+/* การ์ดเด่น = แดงคริสต์มาส */
+:root[data-skin="christmas"] :is(.dash-continue, #dash-continue, .home-card-primary) { background: var(--xw-tex), var(--xw-card-red) !important; border: 1px solid var(--xw-gold); color: #FFF8EC; box-shadow: 0 10px 22px rgba(132, 32, 45, 0.4), inset 0 1px 0 rgba(255, 220, 225, 0.35); }
+:root[data-skin="christmas"] .dash-continue.dash-continue-gl { background: var(--xw-tex), linear-gradient(172deg, #2A7656, #1E5C43 55%, #174B36) !important; }
 
-/* ---------- หน้าเข้าสู่ระบบ: หมู่บ้านหิมะ + จิ้งจอกผ้าพันคอ + "Welcome to a Magical Christmas!" ---------- */
+/* --------------------------------------------------------- ปุ่ม */
+:root[data-skin="christmas"] :is(.btn-primary, .hl-act:not(.hl-act-ghost), .mini-btn.accept) {
+  position: relative; isolation: isolate; overflow: hidden;
+  background: linear-gradient(180deg, #D44A5B 0%, #B52B3C 55%, #94202F 100%); color: #FFF8EC; border: 1.5px solid #EBC77D;
+  box-shadow: 0 3px 0 #6E1622, 0 8px 18px rgba(132, 32, 45, 0.38), inset 0 1px 0 rgba(255, 214, 220, 0.5); text-shadow: 0 1px 0 rgba(90, 16, 28, 0.6);
+}
+:root[data-skin="christmas"] :is(.btn-primary, .hl-act:not(.hl-act-ghost))::after {
+  content: ''; position: absolute; z-index: -1; top: -40%; bottom: -40%; left: -60%; width: 40%; pointer-events: none;
+  background: linear-gradient(90deg, transparent, rgba(255, 243, 210, 0.6), transparent); transform: skewX(-20deg); opacity: 0; transition: none;
+}
+:root[data-skin="christmas"] :is(.btn-primary, .hl-act:not(.hl-act-ghost)):hover:not(:disabled) { background: linear-gradient(180deg, #DD5767 0%, #C13244 55%, #9E2433 100%); color: #FFF8EC; filter: none; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  :root[data-skin="christmas"] :is(.btn-primary, .hl-act:not(.hl-act-ghost)):hover:not(:disabled)::after { opacity: 1; left: 130%; transition: left 0.7s ease, opacity 0.2s ease; }
+}
+:root[data-skin="christmas"] :is(.btn-primary, .hl-act:not(.hl-act-ghost)):active:not(:disabled) { transform: translateY(2px); box-shadow: 0 1px 0 #6E1622, 0 4px 10px rgba(132, 32, 45, 0.3), inset 0 1px 0 rgba(255, 214, 220, 0.4); }
+:root[data-skin="christmas"] :is(.btn-secondary, .hl-act-ghost, .mini-btn:not(.accept), .vd-seg-btn) {
+  background: linear-gradient(180deg, #236A4D, #1A5540); color: var(--xw-snow); border: 1px solid rgba(244, 248, 245, 0.55);
+  box-shadow: 0 2px 0 #0F3526, inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+:root[data-skin="christmas"] :is(.btn-secondary, .hl-act-ghost, .mini-btn:not(.accept), .vd-seg-btn):hover:not(:disabled) { background: linear-gradient(180deg, #2A7A59, #1F6049); border-color: var(--xw-gold); color: var(--xw-warm); }
+:root[data-skin="christmas"] .vd-seg-btn.active { background: linear-gradient(180deg, #F5DDA6, #EBC77D 60%, #D2A956); color: #3A2406; border-color: #FFF0C4; text-shadow: none; }
+/* ปุ่มรางวัล: ทองเรืองรอง (รับรางวัล/ไอเทมพิเศษ) */
+:root[data-skin="christmas"] :is(.btn-reward, .gq-claim, .evc-cta.is-claim, .hf-claim, .hf-claim-q, .xm-q.is-ready button, .xm-gift.is-ready, .home-cta) {
+  position: relative; background: linear-gradient(180deg, #FFF0C4 0%, #EBC77D 45%, #C99A45 100%) !important; color: #3A2406 !important; border: 1.5px solid #FFF3D1;
+  box-shadow: 0 3px 0 #8A6524, 0 0 0 3px rgba(235, 199, 125, 0.18), 0 0 22px rgba(255, 229, 173, 0.45); text-shadow: 0 1px 0 rgba(255, 248, 228, 0.6);
+}
+@media (prefers-reduced-motion: no-preference) {
+  :root[data-xwlvl]:not([data-xwlvl="low"]):not([data-xw-still]) :is(.btn-reward, .gq-claim, .evc-cta.is-claim, .hf-claim, .hf-claim-q, .xm-gift.is-ready) { animation: xw-reward 2.4s ease-in-out infinite; }
+}
+@keyframes xw-reward { 0%, 100% { box-shadow: 0 3px 0 #8A6524, 0 0 0 3px rgba(235, 199, 125, 0.18), 0 0 14px rgba(255, 229, 173, 0.3); } 50% { box-shadow: 0 3px 0 #8A6524, 0 0 0 5px rgba(235, 199, 125, 0.28), 0 0 30px rgba(255, 229, 173, 0.65); } }
+/* สถานะ: Disabled · Focus · Loading · Success · Error */
+:root[data-skin="christmas"] :is(.btn, .mini-btn, .hl-act):disabled, :root[data-skin="christmas"] :is(.btn, .mini-btn, .hl-act)[aria-disabled="true"] {
+  background: linear-gradient(180deg, #3A5A4C, #30503F) !important; color: rgba(244, 248, 245, 0.62) !important; border-color: rgba(244, 248, 245, 0.22) !important;
+  box-shadow: none !important; text-shadow: none; animation: none !important; opacity: 1; cursor: not-allowed;
+}
+:root[data-skin="christmas"] :is(.btn, .mini-btn, .hl-act, .nav-item, button, a, input, select, textarea):focus-visible { outline: 3px solid var(--xw-gold); outline-offset: 2px; box-shadow: 0 0 0 6px rgba(235, 199, 125, 0.25); }
+:root[data-skin="christmas"] :is(.btn, .mini-btn, .hl-act)[aria-busy="true"] {
+  background-image: linear-gradient(110deg, rgba(255, 255, 255, 0) 30%, rgba(255, 243, 210, 0.35) 50%, rgba(255, 255, 255, 0) 70%), linear-gradient(180deg, #B84657, #94202F) !important;
+  background-size: 220% 100%, 100% 100% !important; animation: xw-busy 1.1s linear infinite; cursor: progress;
+}
+@keyframes xw-busy { from { background-position: 120% 0, 0 0; } to { background-position: -120% 0, 0 0; } }
+:root[data-skin="christmas"] :is(.btn, .mini-btn).is-success { background: linear-gradient(180deg, #3FA370, #2B7F55) !important; border-color: #C9F2D9; color: #F4FFF8 !important; }
+:root[data-skin="christmas"] :is(.btn, .mini-btn).is-error { background: linear-gradient(180deg, #8E2A36, #6E1C28) !important; border-color: #FFB0B8; color: #FFF1F3 !important; }
+
+/* ------------------------------------------------------ แบบฝึก / ตัวเลือก */
+:root[data-skin="christmas"] .quiz-choice { background: linear-gradient(180deg, #1F5E45, #18503A); border: 2px solid rgba(244, 248, 245, 0.22); color: var(--xw-snow); }
+:root[data-skin="christmas"] .quiz-choice:hover:not(:disabled) { border-color: var(--xw-gold); background: linear-gradient(180deg, #246B4E, #1B5740); }
+:root[data-skin="christmas"] .quiz-choice.correct { background: #1E6A47; border-color: #9BE3B6; color: #E9FFF1; }
+:root[data-skin="christmas"] .quiz-choice.wrong { background: #6E1C28; border-color: #FFB0B8; color: #FFF1F3; }
+
+/* -------------------------------------------------------- แถบความคืบหน้า */
+:root[data-skin="christmas"] :is(.node-progress-bar-bg, .grammar-quiz-progress, .progress, .progress-bar, .hl-exp, .xm-bar, .gp-bar, .lk-progress, .qz-progress) { background: rgba(10, 38, 25, 0.65); box-shadow: inset 0 0 0 1px rgba(235, 199, 125, 0.25); }
+:root[data-skin="christmas"] :is(.node-progress-bar-fill, .progress-fill, .hl-exp > span, .gp-bar > span, .xm-bar > span, .lk-progress > span) {
+  background: repeating-linear-gradient(135deg, #C93A4C 0 10px, #F4F8F5 10px 14px, #C93A4C 14px 24px) !important; box-shadow: 0 0 8px rgba(255, 229, 173, 0.35);
+}
+:root[data-skin="christmas"] [role="progressbar"] > :first-child:not(:only-child) { accent-color: var(--xw-gold); }
+
+/* --------------------------------------------------------- Input / Dropdown */
+:root[data-skin="christmas"] :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]), textarea, select, .form-group input, .vb-search) {
+  background: #0F3526; color: var(--xw-snow); border: 1px solid rgba(235, 199, 125, 0.4); caret-color: var(--xw-gold);
+}
+:root[data-skin="christmas"] :is(input, textarea)::placeholder { color: rgba(210, 229, 217, 0.65); }
+:root[data-skin="christmas"] :is(input, textarea, select):focus { border-color: var(--xw-gold); }
+:root[data-skin="christmas"] :is(input, textarea)[aria-invalid="true"] { border-color: #FFB0B8; box-shadow: 0 0 0 3px rgba(255, 176, 184, 0.2); }
+:root[data-skin="christmas"] select option { background: #174B36; color: var(--xw-snow); }
+:root[data-skin="christmas"] input[type="checkbox"], :root[data-skin="christmas"] input[type="radio"], :root[data-skin="christmas"] input[type="range"] { accent-color: var(--xw-red); }
+:root[data-skin="christmas"] :is(.au-menu, .xm-pl-menu, [role="menu"], [role="listbox"]) { background: var(--xw-tex), linear-gradient(180deg, #1E5C43, #164633); border: 1px solid var(--xw-gold); box-shadow: 0 16px 34px rgba(6, 22, 15, 0.5); color: var(--xw-snow); }
+:root[data-skin="christmas"] [role="tooltip"], :root[data-skin="christmas"] .tooltip { background: #0F3526; color: var(--xw-snow); border: 1px solid var(--xw-gold); }
+:root[data-skin="christmas"] .fest-switch-ui { background: #30503F; border-color: rgba(244, 248, 245, 0.3); }
+:root[data-skin="christmas"] .fest-switch input:checked + .fest-switch-ui { background: var(--xw-red); border-color: var(--xw-gold); }
+
+/* --------------------------------------------- Modal · Toast · Loading */
+:root[data-skin="christmas"] .ui-overlay, :root[data-skin="christmas"] .modal-overlay { background: rgba(9, 24, 34, 0.72); }
+:root[data-skin="christmas"] .modal-card, :root[data-skin="christmas"] .ev-modal .modal-card {
+  position: relative; background: var(--xw-snowrim) 0 0 / 100% 10px no-repeat, var(--xw-tex), linear-gradient(175deg, #1F5E45 0%, #174B36 60%, #12402D 100%);
+  color: var(--xw-snow); border: 1.5px solid var(--xw-gold); box-shadow: 0 0 0 4px rgba(235, 199, 125, 0.14), 0 26px 60px rgba(4, 14, 10, 0.6);
+}
+:root[data-skin="christmas"] .toast { background: linear-gradient(180deg, #F7F2E4, #EEE4CB); color: #18301F; border-left: 5px solid var(--xw-red); box-shadow: 0 10px 24px rgba(6, 22, 15, 0.4), 0 0 0 1px rgba(184, 145, 63, 0.45); }
+:root[data-skin="christmas"] .toast.success { border-left-color: #2B7F55; }
+:root[data-skin="christmas"] .toast.error { border-left-color: #B52B3C; background: linear-gradient(180deg, #FFF1F2, #F8DDE0); color: #4A1019; }
+:root[data-skin="christmas"] .sys-bar { background: #F7F2E4; color: #18301F; }
+:root[data-skin="christmas"] .loading-spinner { border-color: rgba(244, 248, 245, 0.2); border-top-color: var(--xw-gold); border-right-color: var(--xw-red); }
+:root[data-skin="christmas"] .skeleton { background: linear-gradient(90deg, #1E5C43 25%, #2A7356 50%, #1E5C43 75%); background-size: 200% 100%; }
+/* Scrollbar */
+:root[data-skin="christmas"] { scrollbar-color: #EBC77D #12402D; }
+:root[data-skin="christmas"] ::-webkit-scrollbar { width: 11px; height: 11px; }
+:root[data-skin="christmas"] ::-webkit-scrollbar-track { background: #12402D; }
+:root[data-skin="christmas"] ::-webkit-scrollbar-thumb { background: linear-gradient(180deg, #F5DDA6, #C99A45); border-radius: 999px; border: 2px solid #12402D; }
+
+/* --------------------------------------------- ล็อบบี้ (Lobby) */
+:root[data-skin="christmas"] .hl-chip { background: var(--xw-tex), linear-gradient(180deg, #1F5E45, #174B36); border: 1px solid var(--xw-line); color: var(--xw-snow); box-shadow: 0 4px 12px rgba(6, 22, 15, 0.35), inset 0 1px 0 rgba(255, 229, 173, 0.14); }
+:root[data-skin="christmas"] .hl-chip:hover { border-color: var(--xw-gold); }
+:root[data-skin="christmas"] .hl-lvring { --ring: var(--xw-gold); }
+:root[data-skin="christmas"] .hl-coins, :root[data-skin="christmas"] #hud-coins { position: relative; }
+:root[data-skin="christmas"] :is(.hl-coins, #hud-coins)::after {   /* ประกายทองบริเวณรางวัล/เหรียญ */
+  content: ''; position: absolute; right: -3px; top: -4px; width: 10px; height: 10px; pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-10 -10 20 20'%3E%3Cpath d='M0 -10Q1.4 -1.4 10 0Q1.4 1.4 0 10Q-1.4 1.4 -10 0Q-1.4 -1.4 0 -10Z' fill='%23FFF0C4'/%3E%3C/svg%3E") center / contain no-repeat; opacity: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  :root[data-xwlvl]:not([data-xwlvl="low"]):not([data-xw-still]) :is(.hl-coins, #hud-coins)::after { animation: xw-spark 2.8s ease-in-out infinite; }
+  :root[data-xwlvl="high"]:not([data-xw-still]) :is(.hl-coins, #hud-coins)::after { animation-duration: 1.8s; }
+}
+@keyframes xw-spark { 0%, 55%, 100% { opacity: 0; transform: scale(0.3) rotate(0); } 70% { opacity: 1; transform: scale(1) rotate(45deg); } }
+/* เวทีตัวละคร: ฉาก Wonderland (ท้องฟ้า + หมู่บ้าน + ต้นคริสต์มาส) แทนฉากหมู่บ้าน 3D ของธีมปกติ */
+html:root[data-skin="christmas"] .hl-hero-scene {
+  background:
+    image-set(url("/img/christmas/wonderland/village.avif") type("image/avif") 1x, url("/img/christmas/wonderland/village@2x.avif") type("image/avif") 2x, url("/img/christmas/wonderland/village.webp") type("image/webp") 1x, url("/img/christmas/wonderland/village@2x.webp") type("image/webp") 2x) center bottom 12% / auto 42% repeat-x,
+    image-set(url("/img/christmas/wonderland/sky.avif") type("image/avif") 1x, url("/img/christmas/wonderland/sky@2x.avif") type("image/avif") 2x, url("/img/christmas/wonderland/sky.webp") type("image/webp") 1x, url("/img/christmas/wonderland/sky@2x.webp") type("image/webp") 2x) center 20% / cover no-repeat;
+  filter: none;
+}
+html:root[data-skin="christmas"] .hl-hero-scene::after { background: linear-gradient(180deg, rgba(14, 34, 54, 0.15) 0%, transparent 40%, rgba(15, 53, 38, 0.35) 100%); }
+html:root[data-skin="christmas"] .hl-hero-tree, html:root[data-skin="christmas"] .hl-hero-gifts { display: none; }
+html:root[data-skin="christmas"] .hl-hero-floor { background: radial-gradient(60% 60% at 50% 20%, rgba(255, 229, 173, 0.3), transparent 70%), linear-gradient(180deg, transparent, rgba(244, 248, 245, 0.18)); }
+:root[data-skin="christmas"] .hl-bg::after { content: ''; position: absolute; bottom: 4%; aspect-ratio: 760 / 1100; pointer-events: none;
+  background: image-set(url("/img/christmas/wonderland/tree.avif") type("image/avif") 1x, url("/img/christmas/wonderland/tree@2x.avif") type("image/avif") 2x, url("/img/christmas/wonderland/tree.webp") type("image/webp") 1x, url("/img/christmas/wonderland/tree@2x.webp") type("image/webp") 2x) center bottom / contain no-repeat; z-index: 0; }
+:root[data-skin="christmas"] .hl-bg::after { right: -11%; width: 50%; max-width: 290px; }
+/* ซานตาคลอสบนรถเลื่อน: ผ่านท้องฟ้าเป็นครั้งคราว (ระดับกลาง/สูง) */
+.xw-sleigh { position: absolute; left: 0; top: 10%; width: min(300px, 78%); aspect-ratio: 720 / 200; opacity: 0; pointer-events: none; z-index: 0;
+  background: image-set(url("/img/christmas/wonderland/sleigh.avif") type("image/avif") 1x, url("/img/christmas/wonderland/sleigh@2x.avif") type("image/avif") 2x, url("/img/christmas/wonderland/sleigh.webp") type("image/webp") 1x, url("/img/christmas/wonderland/sleigh@2x.webp") type("image/webp") 2x) center / contain no-repeat;
+  transform: translate3d(-120%, 0, 0); }
+.xw-sleigh.is-flying { animation: xw-sleigh 9s cubic-bezier(.4, .05, .6, .95) 1 both; }
+@keyframes xw-sleigh {
+  0% { opacity: 0; transform: translate3d(-110%, 40px, 0) rotate(-4deg); }
+  8% { opacity: 1; }
+  50% { transform: translate3d(calc(50cqw - 50%), -6px, 0) rotate(-1deg); }
+  92% { opacity: 1; }
+  100% { opacity: 0; transform: translate3d(calc(100cqw + 10%), -40px, 0) rotate(-6deg); }
+}
+:root[data-skin="christmas"] .hl-bg { container-type: inline-size; overflow: hidden; }   /* รถเลื่อนวิ่งข้ามความกว้างของเวที (cqw) */
+
+/* ----------------------------------------------------- World Raid Boss (สีบอสยังเป็นเอกลักษณ์ · พื้นเปลี่ยนจาก Navy เป็นสน) */
+:root[data-skin="christmas"] #screen-raid { --rd-bg: #12402D; --rd-card: rgba(23, 75, 54, .94); --rd-line: rgba(235, 199, 125, .32); --rd-ink: #F4F8F5; --rd-muted: #D2E5D9; }
+:root[data-skin="christmas"] .rd-playcard { background: var(--xw-tex), radial-gradient(120% 140% at 0% 0%, color-mix(in srgb, var(--rd-color) 30%, #1F5E45), #123F2D 72%); border-color: var(--xw-line); color: var(--xw-snow); }
+
+/* ----------------------------------------------------- แชทโลก (Global Chat) */
+:root[data-skin="christmas"] :is(.gcp, .gcm) { background: var(--xw-tex), linear-gradient(180deg, #1D5A42 0%, #164633 100%); border: 1.5px solid var(--xw-gold); color: var(--xw-snow); box-shadow: 0 18px 40px rgba(6, 22, 15, 0.5), inset 0 1px 0 rgba(255, 229, 173, 0.15); }
+:root[data-skin="christmas"] :is(.gcp-head, .gcm-head) { position: relative; background: linear-gradient(180deg, #A42638, #84202D); border-bottom: 2px solid var(--xw-gold); color: #FFF8EC; }
+:root[data-skin="christmas"] :is(.gcp-head, .gcm-head)::after { content: ''; position: absolute; left: 0; right: 0; bottom: -8px; height: 11px; pointer-events: none; z-index: 1;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 11'%3E%3Cpath d='M0 1 Q30 7 60 1 T120 1' fill='none' stroke='%230A2619' stroke-width='1'/%3E%3Ccircle cx='15' cy='5.5' r='2.4' fill='%23FFE5AD'/%3E%3Ccircle cx='45' cy='5.5' r='2.4' fill='%239BE3B6'/%3E%3Ccircle cx='75' cy='5.5' r='2.4' fill='%23FF6F7D'/%3E%3Ccircle cx='105' cy='5.5' r='2.4' fill='%23EBC77D'/%3E%3C/svg%3E") 0 0 / 120px 11px repeat-x; filter: drop-shadow(0 0 2px rgba(255, 229, 173, 0.6)); }
+:root[data-skin="christmas"] .gcp-head::before { content: ''; position: absolute; right: 50px; top: 2px; width: 54px; height: 36px; pointer-events: none; opacity: 0.95;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 44'%3E%3Cpath d='M30 26 q-10 -20 -28 -16 q6 4 4 10 q6 -2 10 4 q4 -6 8 -2 q-2 -6 6 2z' fill='%232B8050'/%3E%3Cpath d='M34 26 q10 -22 28 -18 q-6 4 -4 10 q-6 -2 -10 4 q-4 -6 -8 -2 q2 -6 -6 6z' fill='%231E6A3E'/%3E%3Ccircle cx='28' cy='30' r='5' fill='%23F4F8F5'/%3E%3Ccircle cx='36' cy='31' r='4.6' fill='%23EBC77D'/%3E%3Ccircle cx='32' cy='36' r='4.6' fill='%23FFE5AD'/%3E%3C/svg%3E") center / contain no-repeat; }
+:root[data-skin="christmas"] :is(.gcp-head h2, .gcm-title, .gcp-sub) { color: #FFF8EC; }
+:root[data-skin="christmas"] .gc-bubble { background: linear-gradient(180deg, #236A4D, #1C5A41); border: 1px solid rgba(244, 248, 245, 0.18); color: var(--xw-snow); }
+:root[data-skin="christmas"] .gc-msg.is-mine .gc-bubble { background: linear-gradient(180deg, #B83445, #96222F); border-color: rgba(235, 199, 125, 0.65); color: #FFF8EC; }
+:root[data-skin="christmas"] .gc-name { color: var(--xw-gold); }
+:root[data-skin="christmas"] .gcm-txt b { color: var(--xw-gold); }
+:root[data-skin="christmas"] .gcm-body:focus-visible, :root[data-skin="christmas"] .gcm-pill:focus-visible { outline-color: var(--xw-gold); }
+:root[data-skin="christmas"] .gc-compose { background: #133F2D; border-top: 1px solid var(--xw-line); }
+/* ข้อความอวยพรคริสต์มาส: ฟองทองมีประกาย */
+:root[data-skin="christmas"] .gc-msg.is-wish .gc-bubble { position: relative; background: linear-gradient(135deg, #FFF0C4 0%, #EBC77D 55%, #D4A955 100%); color: #3A2406; border: 1.5px solid #FFF3D1; box-shadow: 0 0 18px rgba(255, 229, 173, 0.45); }
+:root[data-skin="christmas"] .gc-msg.is-wish .gc-bubble :is(.gc-name, .gc-meta, .gc-lv, .gc-body) { color: #3A2406; }
+:root[data-skin="christmas"] .gc-msg.is-wish .gc-bubble::before, :root[data-skin="christmas"] .gc-msg.is-wish .gc-bubble::after {
+  content: ''; position: absolute; width: 12px; height: 12px; pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-10 -10 20 20'%3E%3Cpath d='M0 -10Q1.4 -1.4 10 0Q1.4 1.4 0 10Q-1.4 1.4 -10 0Q-1.4 -1.4 0 -10Z' fill='%23FFFFFF'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+:root[data-skin="christmas"] .gc-msg.is-wish .gc-bubble::before { top: -6px; right: 10px; }
+:root[data-skin="christmas"] .gc-msg.is-wish .gc-bubble::after { bottom: -5px; left: 14px; width: 9px; height: 9px; }
+:root[data-skin="christmas"] .gcm-line.is-wish .gcm-txt { color: var(--xw-warm); }
+@media (prefers-reduced-motion: no-preference) {
+  :root[data-xwlvl]:not([data-xwlvl="low"]):not([data-xw-still]) .gc-msg.is-wish .gc-bubble { animation: xw-wish-in 0.9s cubic-bezier(.2, .9, .3, 1.3) 1 both; }
+  :root[data-xwlvl]:not([data-xwlvl="low"]):not([data-xw-still]) .gc-msg.is-wish .gc-bubble::before { animation: xw-spark 2.2s ease-in-out infinite; }
+  :root[data-xwlvl]:not([data-xwlvl="low"]):not([data-xw-still]) .gc-msg.is-wish .gc-bubble::after { animation: xw-spark 2.2s ease-in-out -1.1s infinite; }
+}
+@keyframes xw-wish-in { 0% { transform: scale(0.85); box-shadow: 0 0 0 rgba(255, 229, 173, 0); } 60% { transform: scale(1.04); box-shadow: 0 0 34px rgba(255, 229, 173, 0.85); } 100% { transform: scale(1); } }
+
+/* -------------------------------------- ส่วนประกอบที่เคยฝังสีธีมมืด (ตรวจด้วย audit) */
+:root[data-skin="christmas"] .dcw-home { background: var(--xw-tex), linear-gradient(160deg, #1F5E45, #133F2D) !important; border-color: var(--xw-line) !important; }
+:root[data-skin="christmas"] .dcw-home-art { background: linear-gradient(160deg, #D44A5B, #94202F); box-shadow: 0 0 0 1.5px var(--xw-gold); }
+:root[data-skin="christmas"] .dcw-kicker { color: var(--xw-gold); }
+:root[data-skin="christmas"] :is(.dcw-home-tiers, .dcw-home-exp) { color: #D2E5D9; }
+:root[data-skin="christmas"] :is(.rd-playcard-sub, .rd-playcard-th, .rd-live, .rd-auto, .rd-autotoggle, .rd-switch) { color: #D2E5D9; }
+:root[data-skin="christmas"] .xm-lobby-status { color: #D2E5D9; }
+:root[data-skin="christmas"] :is(.gl-cefr) { background: var(--xw-gold); color: #3A2406; }
+:root[data-skin="christmas"] :is(.lk-cx-btn.gl-level-toggle, .lk-cx-label) { color: var(--xw-gold); }
+:root[data-skin="christmas"] .ev-modal .modal-card :is(h2, p) { color: var(--xw-snow); }
+:root[data-skin="christmas"] .ev-modal .ev-kicker { color: var(--xw-gold); }
+:root[data-skin="christmas"] :is(.leaderboard-row.me, .rkl-row.is-me, .lb-row.is-me) { background: var(--xw-card-red); border-color: var(--xw-gold); }
+:root[data-skin="christmas"] :is(.tabs, .seg, .rk-tabs, .vb-levels) { background: rgba(10, 38, 25, 0.55); border: 1px solid var(--xw-line-soft); }
+:root[data-skin="christmas"] :is(.tab-btn.active, .rk-tab.active, .seg-btn.active, .vb-chip.active, .path-mode-btn.active) { background: linear-gradient(180deg, #C93A4C, #A42638); color: #FFF8EC; box-shadow: 0 0 0 1px var(--xw-gold); }
+:root[data-skin="christmas"] .page-title, :root[data-skin="christmas"] h1 { color: var(--xw-snow); }
+:root[data-skin="christmas"] :is(p, li, small, .auth-note, .form-hint) > a:not(.btn) { color: var(--xw-gold); }
+:root[data-skin="christmas"] .badge, :root[data-skin="christmas"] .nav-badge { background: var(--xw-red); color: #FFF8EC; box-shadow: 0 0 0 1.5px var(--xw-gold); }
+
+/* --------------------------------------------- ทรานซิชันตอนเปลี่ยนเป็นธีมคริสต์มาส */
+.xw-switch { position: fixed; inset: 0; z-index: 2000; pointer-events: none; overflow: hidden; }
+.xw-switch-glow { position: absolute; top: -20%; bottom: -20%; left: -40%; width: 40%; transform: skewX(-18deg);
+  background: linear-gradient(90deg, transparent, rgba(255, 229, 173, 0.0) 10%, rgba(255, 229, 173, 0.55) 50%, rgba(255, 229, 173, 0) 90%, transparent);
+  animation: xw-sweep 1.2s cubic-bezier(.4, 0, .2, 1) 1 both; }
+.xw-switch-flake { position: absolute; left: var(--x); top: -20px; width: var(--s); height: var(--s); border-radius: 50%; background: #FFFFFF;
+  box-shadow: 0 0 8px rgba(255, 255, 255, 0.9); animation: xw-flake 1.5s ease-in var(--d) 1 both; }
+@keyframes xw-sweep { from { transform: translateX(0) skewX(-18deg); } to { transform: translateX(380%) skewX(-18deg); } }
+@keyframes xw-flake { 0% { opacity: 0; transform: translate3d(0, 0, 0); } 15% { opacity: 1; } 100% { opacity: 0; transform: translate3d(-30px, 105vh, 0); } }
+
+/* ------------------------------------------------- การตั้งค่าระดับเอฟเฟกต์ */
+.xw-level { margin-top: 12px; }
+.xw-level .vd-seg { display: flex; gap: 6px; }
+.xw-level-note { display: block; margin-top: 6px; color: var(--color-text-muted); font-size: 0.8rem; }
+
+/* ------------------------------------------- หน้าเข้าสู่ระบบ (คงองค์ประกอบเดิม · โทนใหม่) */
 :root[data-skin="christmas"] #screen-auth { background: transparent; }
 :root[data-skin="christmas"] #screen-auth .auth-bg { display: none; }
-:root[data-skin="christmas"] #screen-auth .auth-wrap { background: linear-gradient(160deg, rgba(23, 46, 80, 0.86), rgba(14, 28, 52, 0.9)); border: 1px solid rgba(207, 232, 247, 0.34);
-  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.04) inset, 0 24px 60px rgba(2, 6, 16, 0.55), 0 0 40px rgba(255, 191, 102, 0.1); }
-:root[data-skin="christmas"] #screen-auth .auth-hero { background: linear-gradient(165deg, rgba(23, 46, 80, 0.5), rgba(11, 24, 48, 0.3)); color: #F7F9FC; position: relative; }
+:root[data-skin="christmas"] #screen-auth .auth-wrap { position: relative; background: var(--xw-tex), linear-gradient(160deg, rgba(31, 94, 69, 0.94), rgba(18, 64, 45, 0.95)); border: 1.5px solid var(--xw-gold);
+  box-shadow: 0 0 0 4px rgba(235, 199, 125, 0.12), 0 24px 60px rgba(4, 14, 10, 0.55), 0 0 40px rgba(255, 229, 173, 0.12); }
+:root[data-skin="christmas"] #screen-auth .auth-hero { background: linear-gradient(165deg, rgba(181, 43, 60, 0.35), rgba(15, 53, 38, 0.3)); color: var(--xw-snow); position: relative; }
 :root[data-skin="christmas"] #screen-auth .auth-hero-art { background: url("/img/christmas/login-fox.webp") center / cover no-repeat; aspect-ratio: 1; width: min(100%, 260px); min-height: 0; margin: 8px auto 0; border-radius: 28px;
-  border: 1px solid rgba(207, 232, 247, 0.35); box-shadow: 0 14px 34px rgba(2, 6, 16, 0.45), 0 0 30px rgba(255, 191, 102, 0.12); }
+  border: 1.5px solid var(--xw-gold); box-shadow: 0 14px 34px rgba(4, 14, 10, 0.45), 0 0 30px rgba(255, 229, 173, 0.14); }
 :root[data-skin="christmas"] #screen-auth .auth-hero-art > * { display: none; }
-:root[data-skin="christmas"] #screen-auth .auth-message { color: #F7F9FC; text-shadow: 0 2px 20px rgba(255, 191, 102, 0.28); }   /* ข้อความ "Welcome to a Magical Christmas!" ใส่โดย christmas.js (อ่านได้ทั้งตาและโปรแกรมอ่านจอ) */
-:root[data-skin="christmas"] #screen-auth .brand-title { color: #F7F9FC; }
-:root[data-skin="christmas"] #screen-auth .brand-sub { color: #CFE8F7; }
-:root[data-skin="christmas"] #screen-auth .auth-card { background: rgba(11, 24, 48, 0.78); color: #F7F9FC; }
-:root[data-skin="christmas"] #screen-auth .auth-welcome :is(h1, h2) { color: #F7F9FC; }
-:root[data-skin="christmas"] #screen-auth :is(.auth-note, .auth-welcome p, .auth-divider span) { color: #C9D8EC; }
+:root[data-skin="christmas"] #screen-auth .auth-message { color: var(--xw-snow); text-shadow: 0 2px 20px rgba(255, 229, 173, 0.3); }
+:root[data-skin="christmas"] #screen-auth .brand-title { color: var(--xw-snow); }
+:root[data-skin="christmas"] #screen-auth .brand-sub { color: var(--xw-warm); }
+:root[data-skin="christmas"] #screen-auth .auth-card { background: rgba(15, 53, 38, 0.82); color: var(--xw-snow); }
+:root[data-skin="christmas"] #screen-auth .auth-welcome :is(h1, h2) { color: var(--xw-snow); }
+:root[data-skin="christmas"] #screen-auth :is(.auth-note, .auth-welcome p, .auth-divider span) { color: #D2E5D9; }
 :root[data-skin="christmas"] #screen-auth .auth-divider span { background: transparent; }
-:root[data-skin="christmas"] #screen-auth .tabs { background: rgba(11, 24, 48, 0.6); border: 1px solid #2E4B75; }
-:root[data-skin="christmas"] #screen-auth .tab-btn { color: #C9D8EC; }
-:root[data-skin="christmas"] #screen-auth .tab-btn.active { background: linear-gradient(180deg, #E0575A, #C63D3D); color: #FFF8F0; }
-:root[data-skin="christmas"] #screen-auth .form-group label { color: #F7F9FC; }
-:root[data-skin="christmas"] #screen-auth .form-error { color: #FF9DA6; }
-/* หิมะเกาะขอบบนของกล่องเข้าสู่ระบบ */
-:root[data-skin="christmas"] #screen-auth .auth-wrap { position: relative; }
+:root[data-skin="christmas"] #screen-auth .tab-btn { color: #D2E5D9; }
+:root[data-skin="christmas"] #screen-auth .form-group label { color: var(--xw-snow); }
+:root[data-skin="christmas"] #screen-auth .form-error { color: #FFB0B8; }
 :root[data-skin="christmas"] #screen-auth .auth-wrap::after {
   content: ''; position: absolute; left: 18px; right: 18px; top: -8px; height: 14px; pointer-events: none; z-index: 2;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 14'%3E%3Cpath d='M0 14 V9 Q12 3 26 8 Q40 1 56 7 Q70 3 84 8 Q100 0 118 7 Q132 3 146 8 Q160 2 176 7 Q190 4 200 9 V14Z' fill='%23F7F9FC'/%3E%3C/svg%3E") bottom left / 200px 14px repeat-x;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 14'%3E%3Cpath d='M0 14 V9 Q12 3 26 8 Q40 1 56 7 Q70 3 84 8 Q100 0 118 7 Q132 3 146 8 Q160 2 176 7 Q190 4 200 9 V14Z' fill='%23F4F8F5'/%3E%3C/svg%3E") bottom left / 200px 14px repeat-x;
 }
 
-/* ---------- Lobby: ต้นคริสต์มาส + กล่องของขวัญหลังตัวละคร (ภาพนิ่ง) ---------- */
-:root[data-skin="christmas"] .hl-bg {
-  background:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 170'%3E%3Cpath d='M60 6 L64 16 L75 17 L66 24 L69 35 L60 29 L51 35 L54 24 L45 17 L56 16Z' fill='%23E6C26A'/%3E%3Cpath d='M60 26 L86 66 L34 66Z M60 50 L96 104 L24 104Z M60 82 L108 146 L12 146Z' fill='%231F6A4C'/%3E%3Cpath d='M60 26 L70 42 Q60 48 50 42Z M60 50 L74 72 Q60 80 46 72Z M60 82 L78 108 Q60 116 42 108Z' fill='%23F7F9FC' opacity='.92'/%3E%3Crect x='53' y='146' width='14' height='18' fill='%235A3A22'/%3E%3Cg%3E%3Ccircle cx='48' cy='60' r='3' fill='%23C63D3D'/%3E%3Ccircle cx='72' cy='88' r='3' fill='%23E6C26A'/%3E%3Ccircle cx='40' cy='96' r='3' fill='%23CFE8F7'/%3E%3Ccircle cx='84' cy='124' r='3.2' fill='%23C63D3D'/%3E%3Ccircle cx='34' cy='130' r='3.2' fill='%23E6C26A'/%3E%3Ccircle cx='62' cy='120' r='3.2' fill='%23CFE8F7'/%3E%3C/g%3E%3C/svg%3E") 2% 98% / auto 34% no-repeat,
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 50'%3E%3Crect x='6' y='18' width='36' height='30' rx='2' fill='%23C63D3D'/%3E%3Crect x='21' y='18' width='6' height='30' fill='%23E6C26A'/%3E%3Cpath d='M24 18 Q14 6 18 4 Q24 6 24 18 Q30 6 34 4 Q36 8 24 18Z' fill='%23E6C26A'/%3E%3Crect x='48' y='26' width='28' height='22' rx='2' fill='%231F6A4C'/%3E%3Crect x='59' y='26' width='6' height='22' fill='%23F7F9FC'/%3E%3Crect x='82' y='22' width='30' height='26' rx='2' fill='%23CFE8F7'/%3E%3Crect x='94' y='22' width='6' height='26' fill='%23C63D3D'/%3E%3C/svg%3E") 98% 99% / auto 11% no-repeat,
-    radial-gradient(50% 44% at 50% 55%, rgba(255, 191, 102, 0.18), transparent 70%);
+/* ------------------------------------------------- ฉากหัวหน้า (เส้นทางการเรียน · โปรไฟล์) */
+:root[data-skin="christmas"] :is(.path-hero, .pf-hero) {
+  background: linear-gradient(180deg, rgba(14, 34, 54, 0.25), rgba(15, 53, 38, 0.78)),
+    image-set(url("/img/christmas/wonderland/village.webp") type("image/webp") 1x, url("/img/christmas/wonderland/village@2x.webp") type("image/webp") 2x) center bottom / auto 70% repeat-x,
+    image-set(url("/img/christmas/wonderland/sky.webp") type("image/webp") 1x, url("/img/christmas/wonderland/sky@2x.webp") type("image/webp") 2x) center 25% / cover no-repeat, #203D57;
+  border: 1.5px solid var(--xw-gold);
 }
-:root[data-skin="christmas"] .hl-bg-rays, :root[data-skin="christmas"] .hl-bg-sparks { opacity: 0.25; }
+:root[data-skin="christmas"] .pf-hero[data-pbg] { border-color: var(--xw-gold); }   /* พื้นหลังโปรไฟล์ที่ผู้เล่นเลือก ยังใช้ภาพของผู้เล่น */
+/* ------------------------------------------------- เส้นทางการเรียน */
+:root[data-skin="christmas"] .path-node.current, :root[data-skin="christmas"] .lp-node.is-current { box-shadow: 0 0 0 3px rgba(235, 199, 125, 0.6), 0 0 18px rgba(255, 229, 173, 0.4); }
+:root[data-skin="christmas"] .path-unit.completed, :root[data-skin="christmas"] .gp-ch.passed { background: var(--xw-tex), linear-gradient(172deg, #2A7656, #1E5C43); border-color: #9BE3B6; }
 
-/* ---------- เส้นทางการเรียน: ตกแต่งเบา ๆ (ไม่รบกวนเนื้อหา) ---------- */
-:root[data-skin="christmas"] .path-node.current, :root[data-skin="christmas"] .lp-node.is-current { box-shadow: 0 0 0 3px rgba(230, 194, 106, 0.55), 0 0 18px rgba(255, 191, 102, 0.35); }
+/* ------------------------------------------------- ลดการเคลื่อนไหว = ทุกอย่างนิ่ง */
+@media (prefers-reduced-motion: reduce) {
+  :root[data-skin="christmas"] :is(#hud::before, .xw-bauble, .xw-stars i, .xw-tree-star, .xw-navlights, .xw-sleigh) { animation: none !important; }
+  #xw-scene .xw-l { transform: none !important; }
+}
 
-@media (prefers-reduced-motion: reduce) { :root[data-skin="christmas"] #hud::before { animation: none; } }
+/* ------------------------------------------------- ตัวอย่างสีในคลังธีม (ธีมถาวร christmas-2026) */
+.theme-prem-swatch.skin-christmas {
+  background: image-set(url("/img/christmas/wonderland/tree.webp") type("image/webp") 1x) center 80% / 70% auto no-repeat,
+    linear-gradient(180deg, #1A3550 0%, #203D57 55%, #174B36 56%, #12402D 100%);
+  border: 1.5px solid #EBC77D;
+}

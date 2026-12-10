@@ -24,11 +24,6 @@
   const pct = (v, of) => `${((v / of) * 100).toFixed(3)}%`;
   /** วาง SVG ชิ้นย่อยตามพิกัดเวที (x, y, w, h) */
   const piece = (cls, x, y, w, h, body, style = '') => `<svg class="xmb-pc ${cls}" viewBox="${x} ${y} ${w} ${h}" style="left:${pct(x, VW)};top:${pct(y, VH)};width:${pct(w, VW)};height:${pct(h, VH)};${style}" aria-hidden="true" focusable="false">${body}</svg>`;
-  const LIGHTS = [
-    [150, 92, '#FFD86B'], [128, 112, '#FF5A5F'], [168, 118, '#FFFFFF'], [142, 138, '#FFD86B'], [114, 156, '#FFFFFF'], [178, 160, '#FF5A5F'],
-    [100, 192, '#FFD86B'], [138, 184, '#FF5A5F'], [190, 196, '#FFD86B'], [120, 220, '#FFFFFF'], [160, 214, '#FFFFFF'], [96, 236, '#FF5A5F'], [204, 232, '#FFFFFF'],
-  ];
-  const ORN = [[132, 128, '#D7263D'], [166, 146, '#F2C14E'], [112, 184, '#F2C14E'], [176, 186, '#D7263D'], [146, 226, '#D7263D'], [104, 228, '#F2C14E'], [196, 222, '#F2C14E']];
   const GOLD = (id) => `<linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF1B8"/><stop offset=".5" stop-color="#F2C14E"/><stop offset="1" stop-color="#B7832F"/></linearGradient>`;
   let uid = 0;
   function giftPiece(x, y, w, h, body, band, cls, d) {
@@ -51,30 +46,22 @@
   }
   const RIB = ribbonPath();
   function artHtml(claimed) {
-    const k = ++uid; const gt = `xmbt${k}`; const gg = `xmbg${k}`; const gh = `xmbh${k}`;
-    const orns = ORN.map(([x, y, c]) => `<circle cx="${x}" cy="${y}" r="6" fill="${c}"/><circle cx="${x - 2}" cy="${y - 2}" r="1.8" fill="#fff" opacity=".7"/>`).join('');
-    const dim = LIGHTS.map(([x, y, c]) => `<circle cx="${x}" cy="${y}" r="3" fill="${c}" opacity=".35"/>`).join('');
-    const lit = (odd) => LIGHTS.filter((_, i) => i % 2 === odd).map(([x, y, c]) => `<circle cx="${x}" cy="${y}" r="7" fill="url(#${gh})"/><circle cx="${x}" cy="${y}" r="3.3" fill="${c}"/>`).join('');
+    const k = ++uid; const gt = `xmbt${k}`; const gg = `xmbg${k}`;
     const base = `<svg class="xmb-pc xmb-base" viewBox="0 0 ${VW} ${VH}" aria-hidden="true" focusable="false">
       <defs>
         <radialGradient id="${gg}" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#FFE7A3" stop-opacity=".5"/><stop offset="1" stop-color="#FFE7A3" stop-opacity="0"/></radialGradient>
-        <linearGradient id="${gt}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2E8B57"/><stop offset=".55" stop-color="#16603C"/><stop offset="1" stop-color="#0B3D26"/></linearGradient>
-        ${GOLD(`${gt}g`)}
       </defs>
       <ellipse cx="160" cy="170" rx="130" ry="120" fill="url(#${gg})"/>
       <ellipse cx="250" cy="272" rx="190" ry="14" fill="#04140C" opacity=".45"/>
-      <rect x="142" y="246" width="18" height="24" rx="3" fill="#5B3A1E"/>
-      <path d="M151 52 L96 132 H118 L72 196 H98 L54 256 H248 L204 196 H230 L184 132 H206 Z" fill="url(#${gt})"/>
-      <path d="M151 52 L96 132 H118 L72 196 H98 L54 256 H151 Z" fill="#000" opacity=".12"/>
-      <path d="M108 128 Q150 146 196 124 M86 190 Q150 214 218 186 M66 250 Q150 270 238 246" fill="none" stroke="url(#${gt}g)" stroke-width="3" stroke-linecap="round"/>
-      ${orns}${dim}
       <path d="M30 0 V26 M54 0 V18" stroke="#E9C46A" stroke-width="1.5"/>
     </svg>`;
-    const halo = `<defs><radialGradient id="${gh}"><stop offset="0" stop-color="#FFF3C4" stop-opacity=".9"/><stop offset="1" stop-color="#FFF3C4" stop-opacity="0"/></radialGradient></defs>`;
-    // ไฟกะพริบ: ครอบเฉพาะกรอบต้นไม้ (เลเยอร์เล็ก) แบ่ง 2 ชุดกะพริบสลับกัน
-    const lightsA = piece('xmb-lights a', 86, 82, 128, 164, `${halo}${lit(0)}`);
-    const lightsB = piece('xmb-lights b', 86, 82, 128, 164, `<defs><radialGradient id="${gh}b"><stop offset="0" stop-color="#FFF3C4" stop-opacity=".9"/><stop offset="1" stop-color="#FFF3C4" stop-opacity="0"/></radialGradient></defs>${lit(1).split(`url(#${gh})`).join(`url(#${gh}b)`)}`);
-    const star = piece('xmb-star', 129, 26, 44, 44, `<defs>${GOLD(`${gt}s`)}</defs><circle cx="151" cy="48" r="20" fill="#FFE7A3" opacity=".25"/><path d="M151 31 L156 43 L168 43 L158 51 L162 64 L151 56 L140 64 L144 51 L134 43 L146 43 Z" fill="url(#${gt}s)" stroke="#FFF4C7" stroke-width="1.2"/>`);
+    // v1.33.0 ต้นคริสต์มาสแบบละเอียด (ภาพจาก scripts/xmas-wonderland · เดิมเป็นสามเหลี่ยมซ้อน) + ไฟ 2 ชุดกะพริบสลับ + แสงดาวบนยอด
+    const at = `left:${pct(55, VW)};top:${pct(22, VH)};width:${pct(193, VW)};height:${pct(262, VH)}`;
+    const W = '/img/christmas/wonderland/';
+    const treeImg = `<picture class="xmb-pc xmb-treeimg" style="${at}"><source type="image/avif" srcset="${W}tree-banner.avif 1x, ${W}tree-banner@2x.avif 2x"><img src="${W}tree-banner.webp" srcset="${W}tree-banner.webp 1x, ${W}tree-banner@2x.webp 2x" alt="" decoding="async"></picture>`;
+    const lightsA = `<img class="xmb-pc xmb-lights a" style="${at}" src="${W}tree-banner-lights-a.svg" alt="" decoding="async">`;
+    const lightsB = `<img class="xmb-pc xmb-lights b" style="${at}" src="${W}tree-banner-lights-b.svg" alt="" decoding="async">`;
+    const star = `<img class="xmb-pc xmb-star" style="${at}" src="${W}tree-banner-star.svg" alt="" decoding="async">`;
     const bells = piece('xmb-bells', 10, 16, 64, 46, `<defs>${GOLD(`${gt}b`)}</defs>
       <path d="M30 26 c-12 0 -14 12 -14 22 l-4 6 h36 l-4 -6 c0 -10 -2 -22 -14 -22z" fill="url(#${gt}b)"/><circle cx="30" cy="57" r="4" fill="#B7832F"/>
       <path d="M54 18 c-10 0 -12 10 -12 18 l-3 5 h30 l-3 -5 c0 -8 -2 -18 -12 -18z" fill="url(#${gt}b)"/><circle cx="54" cy="44" r="3.4" fill="#B7832F"/>
@@ -88,7 +75,7 @@
       ${piece('xmb-obox', 262, 210, 76, 58, `<rect x="266" y="214" width="68" height="50" rx="4" fill="#C1121F"/><rect x="266" y="214" width="24" height="50" rx="4" fill="#fff" opacity=".14"/><rect x="296" y="214" width="8" height="50" fill="#F2C14E"/>`)}
       ${piece('xmb-lid', 254, 150, 92, 34, `<rect x="258" y="168" width="84" height="14" rx="3" fill="#E63946"/><rect x="296" y="168" width="8" height="14" fill="#F2C14E"/>
         <path d="M300 168 c-14 -16 -28 -6 -16 0z M300 168 c14 -16 28 -6 16 0z" fill="#F2C14E"/>`)}`;
-    return `<div class="xmb-stage">${base}${lightsA}${lightsB}${star}${bells}${ribbon}${claimed ? opened : gifts}</div>`;
+    return `<div class="xmb-stage">${base}${treeImg}${star}${lightsA}${lightsB}${bells}${ribbon}${claimed ? opened : gifts}</div>`;
   }
   const SPARKS = [[8, 18, 0], [22, 70, 0.8], [38, 30, 1.6], [56, 12, 0.4], [64, 62, 2.1], [78, 24, 1.2], [88, 74, 2.6], [94, 40, 0.2], [46, 82, 1.9]];
   function fxHtml() {
@@ -201,7 +188,7 @@
     </div>`;
     document.body.appendChild(ov);
     App().makeDialog(ov, { label: 'ได้รับรางวัลธีมคริสต์มาส' });
-    if (window.EQAudio) { try { window.EQAudio.sfx('promotion'); setTimeout(() => window.EQAudio.sfx('badge_unlock'), 700); } catch (_) { /* - */ } }
+    if (window.EQAudio) { try { window.EQAudio.sfx('gift_open'); setTimeout(() => window.EQAudio.sfx('xmas_magic'), 650); } catch (_) { /* - */ } }
     requestAnimationFrame(() => requestAnimationFrame(() => ov.querySelector('.ev-gift').classList.add('opened')));
     ov.addEventListener('click', async (e) => {
       const b = e.target.closest('[data-xmb-gift]'); if (!b) return;

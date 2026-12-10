@@ -631,6 +631,11 @@
     rank_progress: (t) => [76, 79, 84].forEach((n, i) => osc('sine', mtof(n), t + i * 0.07, 0.2, sfxBus, { gain: 0.07 })),
     promotion: (t) => [67, 72, 76, 79, 84].forEach((n, i) => { osc('triangle', mtof(n), t + i * 0.09, 0.35, sfxBus, { gain: 0.08 }); }),
     badge_unlock: (t) => [88, 91, 96].forEach((n, i) => I.bell(sfxBus, n, t + 0.4 + i * 0.06, 0.04)),
+    // v1.33.0 Christmas Wonderland (สังเคราะห์สด · ต้นฉบับ · ผ่าน sfxBus = เคารพระดับเสียง/ปิดเสียงของผู้เล่น)
+    xmas_bell: (t) => { [84, 88, 91].forEach((n, i) => I.bell(sfxBus, n, t + i * 0.11, 0.05)); },
+    xmas_sleigh: (t) => { for (let k = 0; k < 10; k++) { const tt = t + k * 0.11 + (k % 2) * 0.03; noise(tt, 0.06, sfxBus, { gain: 0.035, type: 'bandpass', freq: 7200 + (k % 3) * 900, q: 3 }); osc('sine', mtof(96 + (k % 3)), tt, 0.08, sfxBus, { gain: 0.018, a: 0.001 }); } },
+    xmas_magic: (t) => { [84, 88, 91, 96, 100].forEach((n, i) => I.bell(sfxBus, n, t + i * 0.06, 0.035)); noise(t, 0.5, sfxBus, { gain: 0.012, type: 'highpass', freq: 9000 }); },
+    gift_open: (t) => { noise(t, 0.18, sfxBus, { gain: 0.05, type: 'bandpass', freq: 2400, q: 0.8 }); noise(t + 0.12, 0.14, sfxBus, { gain: 0.04, type: 'bandpass', freq: 3600, q: 0.8 }); [79, 84, 88, 91].forEach((n, i) => osc('triangle', mtof(n), t + 0.3 + i * 0.08, 0.32, sfxBus, { gain: 0.07 })); },
   };
   function sfx(name) {
     if (!unlocked || !ensureCtx() || settings.muted || !SFX[name]) return;

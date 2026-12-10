@@ -91,6 +91,26 @@
   - แอนิเมชันใช้ transform/opacity · หยุดเมื่อพ้นจอ สไลด์ไม่แสดง หรือแท็บถูกซ่อน · prefers-reduced-motion = ภาพนิ่ง
 - **หมายเหตุ:** เดิมไม่มีปุ่ม Magic Words แบบเก่าในเกม จึงไม่มีอะไรต้องลบ (สไลด์ "คริสต์มาสมหัศจรรย์ 2026" เดิมยังอยู่ตามปกติ)
 
+## 6. Christmas Wonderland 2026 (ธีมคริสต์มาสโฉมใหม่ทั้งหมด)
+- **ต้นเหตุที่ธีมเดิมดูเหมือนธีมมืด (ตรวจแล้ว):**
+  1. ชั้นธีมวางทับ `data-theme="dark"` และใช้โทน Navy (#0B1830/#152A49) ซึ่งสว่าง/อิ่มสีใกล้ธีมมืด
+  2. ปรับแค่ HUD/เมนู/การ์ดไม่กี่ชนิด — ปุ่มรอง แถบความคืบหน้า Toast Modal Input แชท ยังเป็นค่าธีมมืด
+  3. สีฝังตายตัวในไฟล์อื่น: `game-ui.css --g-plate` (Navy) · `christmas.css` · `podium.css #1F2552` · `.dash-continue #4F46E5` · ครอสเวิร์ด · ชื่อในแชท ฯลฯ
+- **แก้ที่ต้นเหตุ:** Design Tokens ชุดใหม่ (`--xw-*`) map เข้า token กลาง (`--color-*`, `--g-*`, `--rd-*`, `--lbp-top`) · แก้ค่าตายตัวในไฟล์ต้นทางเป็น token
+  (ธีมมืดหน้าตาเหมือนเดิมทุกจุด) · `data-theme="dark"` คงไว้เป็นสัญญา "พื้นเข้ม/ตัวอักษรสว่าง" เท่านั้น
+- **ชุดสี:** Pine #174B36 · Red #B52B3C · Gold #EBC77D · Snow #F4F8F5 · Winter Blue #203D57 · Warm #FFE5AD
+- **ฉากหลังหลายชั้น** (ท้องฟ้า/ภูเขา → หมู่บ้าน → ต้นคริสต์มาส → หิมะ+กิ่งสนหน้า) Parallax ตามการเลื่อน · หน้าเรียน/แบบฝึก = ฉากสงบ (จาง ไม่มีต้นไม้/ชั้นหน้า)
+- **ภาพทั้งหมดวาดด้วยโค้ดเอง** (`scripts/xmas-wonderland/art.js` → `build.js` → `raster.py`) ไม่มีภาพจากแหล่งอื่น · WebP + AVIF · 1x/2x · รวม ~1.2 MB (โหลดเฉพาะตอนใช้ธีมคริสต์มาส)
+- **ส่วนประกอบ:** HUD/แถบข้าง/เมนูล่าง (สนขอบทอง ไฟประดับ ลูกบอลแกว่ง ใบฮอลลี่ เมนูที่เลือก = แดงขอบทอง) · การ์ด (สน/แดง ขอบทอง หิมะเกาะขอบบางใบ)
+  · ปุ่มหลักแดงขอบทอง (ประกายตอนชี้) · ปุ่มรองสน · ปุ่มรางวัลทองเรืองแสง · สถานะ Disabled/Focus/Active/Loading(aria-busy)/Success/Error
+  · Modal · Dropdown · Tooltip · Toast · Loading/Skeleton · Progress (ลายลูกกวาด) · Input · Scrollbar · Raid · Podium · แชทโลก (หัวแดง ไฟ ใบสน · ฟองข้อความอวยพรสีทองมีประกาย)
+- **เอฟเฟกต์:** ดาวระยิบ · ดาวบนยอดต้นไม้เรืองแสง · ไฟกะพริบ · ลูกบอลแกว่ง · ประกายทองที่เหรียญ/ปุ่มรางวัล · ซานตาคลอส+รถเลื่อนบินผ่านล็อบบี้เป็นครั้งคราว · หิมะเดิม (ทุกธีม) ทำงานเหมือนเดิม
+- **ระดับเอฟเฟกต์ ต่ำ/กลาง/สูง:** โปรไฟล์ → การแสดงผล (เก็บในเครื่อง `eq_xm_level`) · ปิดเอฟเฟกต์เคลื่อนไหว / ลดการเคลื่อนไหวของเครื่อง = ภาพนิ่ง
+- **เสียง (สังเคราะห์สด ต้นฉบับ ผ่านตัวปรับเสียงเดิม):** `xmas_bell` `xmas_sleigh` `xmas_magic` `gift_open` — ไม่เล่นถ้าผู้เล่นปิดเสียง/ยังไม่แตะหน้าจอ · เพลงคริสต์มาส 3 เพลงเดิมยังเป็นแบบกดเปิดเอง
+- **เปลี่ยนธีม:** ทรานซิชันเกล็ดหิมะ+แสงทอง เปลี่ยนทุกส่วนทันทีไม่ต้องรีเฟรช · บันทึกลงบัญชีตามระบบเดิม (`PUT /api/themes/current`)
+- **ผู้ที่มีธีมคริสต์มาสอยู่แล้ว:** ธีมเทศกาลอัตโนมัติและธีมถาวร `christmas-2026` ใช้ skin เดียวกัน → ได้โฉมใหม่ทันที ไม่ต้องรับ/ซื้อใหม่ · ไม่มี migration
+- **แบนเนอร์ Magic Words:** ต้นไม้ใหม่ (ภาพเดียวกับฉาก) · ภาพตัวอย่างธีมถ่ายใหม่จากธีม Wonderland · **มือถือเป็นผืนผ้า 2:1 + ข้อความด้านล่าง** (เดิมสูง 440px ทำให้สไลด์อื่นสูงตามและมีที่ว่าง)
+
 ## Migration (อัตโนมัติ · ไม่ลบหรือแก้ข้อมูลเดิม)
 - `098_profile_visitors.sql`
   - ตารางใหม่: `profile_visits` (PK + index)
@@ -111,10 +131,12 @@
   - `services/visitors.js` · `public/js/visitors.js` · `public/css/profile-media.css`
   - Migration: `migrations/098_*`
   - ทดสอบ: `test/profile-visitors.test.js` · `test/e2e/profile_visitors_e2e.py`
+  - Wonderland: `public/js/xmas-wonderland.js` · `public/img/christmas/wonderland/*` · `scripts/xmas-wonderland/*` · `test/e2e/xmas_wonderland_e2e.py`
   - Magic Words: `services/xmasMagic.js` · `public/js/magic-banner.js` · `public/css/magic-banner.css` · `public/assets/events/xmas-theme-preview{.webp,-1x.webp,.avif}` · `migrations/099_*` · `test/xmas-magic-words.test.js` · `test/e2e/magic_words_e2e.py`
 - **แก้:**
   - Backend: `server.js` (ลบประวัติเก่า) · `routes/profile.js` · `services/privacy.js` (`titleOf`, `readRank`, `visitHistory`) · `config/privacy.js` · `services/cosmetics.js` (ส่งฉายา)
   - กรอบ: `config/cosmetics.js` (anim) · `scripts/build-frames.js` · `public/assets/frames/frames.svg` · `public/css/cosmetics.css`
   - Frontend: `public/js/avatar3d.js` (กรอบกล้อง) · `public/js/avatar.js` · `public/js/profile-bg.js` · `public/index.html` (ลิงก์ใต้ฟอร์มเข้าสู่ระบบ) · `config/changelog.js`
   - `app.js` (mount หน้าสาธารณะ) · `services/phrases/index.js` (export `SEP_TH`)
+  - Wonderland: `public/css/theme-christmas.css` (เขียนใหม่) · `game-ui.css` · `christmas.css` · `podium.css` · `public/js/app.js` · `audio.js` · `worldchat.js` · `index.html` · `test/e2e/eventcarousel_e2e.py`
   - Magic Words: `config/christmas.js` (flag + `MAGIC`) · `config/events.js` (ธีม `christmas-2026`) · `services/worldChat.js` (hook หลังบันทึกข้อความ) · `routes/christmas.js` (`GET /api/christmas/magic-words`) · `services/eventCarousel.js` (สไลด์ `magicwords`) · `public/js/eventcarousel.js` · `public/js/worldchat.js` (`open({prefill})`) · `public/js/christmas.js` · `public/js/app.js` (`PREMIUM_SKINS`) · `public/js/raid.js` (เลิกใช้ `onerror` แบบ inline ที่ CSP บล็อก)
