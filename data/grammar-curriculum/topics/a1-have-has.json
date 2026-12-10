@@ -1,0 +1,430 @@
+{
+  "id": "a1-have-has",
+  "summaryTh": "ใช้ have / has บอกว่าใครมีอะไร (เป็นเจ้าของ ลักษณะ ครอบครัว)",
+  "concept": {
+    "what": "Have / has แปลว่า \"มี\" ในความหมายว่าเป็นเจ้าของหรือมีอยู่ในตัว: I have a bike. She has long hair. ประธาน he / she / it และคำนามเอกพจน์ใช้ has ส่วนประธานอื่นใช้ have",
+    "when": [
+      "บอกสิ่งที่เป็นเจ้าของ (I have a new phone.)",
+      "บอกคนในครอบครัวหรือเพื่อน (She has two brothers.)",
+      "บอกลักษณะของร่างกาย (He has brown eyes.)",
+      "บอกว่าสถานที่หรือสิ่งของมีอะไร (My school has a big library. The hotel has a pool.)"
+    ],
+    "why": "ภาษาไทยใช้ \"มี\" คำเดียวกับทุกประธาน แต่ภาษาอังกฤษต้องเปลี่ยนเป็น has เมื่อประธานเป็น he / she / it — และปฏิเสธ/คำถามต้องใช้ do / does ช่วย ถ้าใช้ผิด ผู้ฟังจะรู้ทันทีว่าไวยากรณ์ไม่ถูก"
+  },
+  "structure": {
+    "formula": "I / you / we / they + have · he / she / it + has",
+    "rows": [
+      { "label": "บอกเล่า (Positive)", "formula": "I / you / we / they have · he / she / it has", "example": "My sister [[has]] long hair." },
+      { "label": "ปฏิเสธ (Negative)", "formula": "don't have / doesn't have", "example": "He [[doesn't have]] a car." },
+      { "label": "คำถาม (Question)", "formula": "Do / Does + Subject + have …?", "example": "[[Does]] your school [[have]] a pool?" },
+      { "label": "ตอบสั้น (Short answer)", "formula": "Yes, Subject + do/does. · No, Subject + don't/doesn't.", "example": "Yes, it [[does]]. / No, it [[doesn't]]." },
+      { "label": "have got (แบบบริติช)", "formula": "have got / has got (ความหมายเดียวกัน)", "example": "She [[has got]] two cats." }
+    ],
+    "notes": [
+      "หลัง doesn't / does ใช้ have เสมอ ไม่ใช้ has: She doesn't have … · Does he have …?",
+      "คำนามเอกพจน์เป็นประธาน (my mum, the dog, our school) ใช้ has",
+      "have got / has got ใช้ได้เหมือน have / has ในภาษาอังกฤษแบบบริติช",
+      "บอกว่ามีอะไรอยู่ที่ไหน (ไม่มีเจ้าของ) ใช้ There is / There are แทน"
+    ]
+  },
+  "examples": [
+    { "en": "I [[have]] a little brother.", "th": "ฉันมีน้องชายหนึ่งคน" },
+    { "en": "My sister [[has]] long hair.", "th": "พี่สาวของฉันผมยาว" },
+    { "en": "We [[have]] English on Monday.", "th": "พวกเรามีเรียนภาษาอังกฤษวันจันทร์" },
+    { "en": "He [[doesn't have]] a car.", "th": "เขาไม่มีรถ" },
+    { "en": "[[Do]] you [[have]] a pen?", "th": "คุณมีปากกาไหม" },
+    { "en": "[[Does]] your school [[have]] a swimming pool?", "th": "โรงเรียนของคุณมีสระว่ายน้ำไหม" },
+    { "en": "They [[have]] a big garden.", "th": "พวกเขามีสวนใหญ่" },
+    { "en": "The hotel [[has]] free Wi-Fi.", "th": "โรงแรมมี Wi-Fi ฟรี" }
+  ],
+  "mistakes": [
+    { "wrong": "She have a cat.", "right": "She has a cat.", "whyTh": "she / he / it ใช้ has — ภาษาไทยใช้ \"มี\" คำเดียว จึงลืมเปลี่ยนบ่อย" },
+    { "wrong": "He doesn't has a phone.", "right": "He doesn't have a phone.", "whyTh": "does / doesn't แสดงบุรุษที่ 3 ไปแล้ว กริยาหลังจากนั้นกลับเป็น have" },
+    { "wrong": "Does she has a bike?", "right": "Does she have a bike?", "whyTh": "คำถามที่ขึ้นต้นด้วย Does ใช้ have เสมอ" },
+    { "wrong": "I has a question.", "right": "I have a question.", "whyTh": "I ใช้ have เสมอ (has ใช้กับ he / she / it เท่านั้น)" },
+    { "wrong": "In my house has three bedrooms.", "right": "My house has three bedrooms.", "whyTh": "แปลตรงจาก \"ในบ้านมี…\" ประโยคจึงไม่มีประธาน — ให้บ้านเป็นประธาน (My house has …) หรือใช้ There are three bedrooms in my house." }
+  ],
+  "compare": {
+    "title": "have / has vs there is / there are",
+    "with": ["a1-there-is-are"],
+    "rows": [
+      { "label": "ความหมาย", "a": "ประธานเป็นเจ้าของ หรือมีสิ่งนั้นอยู่ในตัว", "b": "บอกว่ามีอะไรอยู่ที่ไหน (ไม่พูดถึงเจ้าของ)" },
+      { "label": "ประธาน", "a": "คน/สิ่งที่เป็นเจ้าของ: I, she, my house", "b": "There + is / are" },
+      { "label": "ตัวอย่าง", "a": "My house has a big garden.", "b": "There is a big garden behind my house." },
+      { "label": "ห้ามทำ", "a": "In my house have … (ไม่มีประธาน)", "b": "There has … (There ไม่ใช้กับ has)" }
+    ],
+    "tipTh": "ถามตัวเองว่า \"ใครเป็นเจ้าของ?\" — ถ้ามีเจ้าของเป็นประธาน ใช้ have/has · ถ้าแค่บอกว่ามีอะไรอยู่ตรงไหน ใช้ There is/are"
+  },
+  "contexts": [
+    {
+      "kind": "message", "title": "Party invitation",
+      "lines": [
+        { "text": "Hi Jen! Can you come to my house on Saturday? My dad [[has]] a new barbecue, and my mum [[has]] a big cake for my birthday. We [[don't have]] any chairs in the garden, so please bring one! Thanks, Tom" }
+      ]
+    },
+    {
+      "kind": "dialogue", "title": "New friends",
+      "lines": [
+        { "speaker": "Lin", "text": "[[Do]] you [[have]] any brothers or sisters?" },
+        { "speaker": "Pete", "text": "Yes, I [[have]] one sister. She [[has]] a cute dog. And you?" },
+        { "speaker": "Lin", "text": "I [[don't have]] any brothers or sisters, but I [[have]] two cats." }
+      ]
+    }
+  ],
+  "terms": [
+    { "en": "have / has", "th": "มี (เป็นเจ้าของ) — has ใช้กับ he / she / it" },
+    { "en": "Third person singular", "th": "บุรุษที่ 3 เอกพจน์ — he, she, it หรือคำนาม 1 สิ่ง" },
+    { "en": "Auxiliary (do / does)", "th": "กริยาช่วย ใช้ทำประโยคปฏิเสธและคำถาม" },
+    { "en": "have got", "th": "มี (แบบบริติช) ความหมายเหมือน have" }
+  ],
+  "practice": [
+    {
+      "id": "a1-have-has-01", "type": "mc", "difficulty": 1,
+      "question": "My brother ___ a new bike.",
+      "choices": ["have", "has", "is", "haves"], "answer": 1,
+      "whyNot": { "0": "my brother = he ต้องใช้ has", "2": "is แปลว่า \"เป็น/อยู่\" ไม่ได้แปลว่า \"มี\"", "3": "has เป็นรูปพิเศษของ have ไม่มีคำว่า haves" },
+      "explainTh": "ประธานเอกพจน์ (my brother = he) → has",
+      "structure": "he / she / it + has", "example": "My brother has a new bike."
+    },
+    {
+      "id": "a1-have-has-02", "type": "mc", "difficulty": 1,
+      "question": "We ___ a cat and a dog.",
+      "choices": ["have", "has", "are", "is have"], "answer": 0,
+      "whyNot": { "1": "has ใช้กับ he / she / it ไม่ใช้กับ we", "2": "are แปลว่า \"เป็น/อยู่\" ไม่ได้แปลว่า \"มี\"", "3": "ไม่ใช้ is กับ have ร่วมกัน และ we ต้องใช้ are ไม่ใช่ is" },
+      "explainTh": "we ใช้ have",
+      "structure": "I / you / we / they + have", "example": "We have a cat and a dog."
+    },
+    {
+      "id": "a1-have-has-03", "type": "fill", "difficulty": 1,
+      "question": "She ___ blue eyes. (have)",
+      "accepted": ["has", "has got"],
+      "explainTh": "she ใช้ has (หรือ has got แบบบริติช)",
+      "structure": "she + has", "example": "She has blue eyes."
+    },
+    {
+      "id": "a1-have-has-04", "type": "fill", "difficulty": 2,
+      "question": "My parents ___ a car. They go everywhere by bus. (not / have)",
+      "accepted": ["don't have", "do not have", "haven't got", "have not got"],
+      "explainTh": "my parents = they ปฏิเสธใช้ don't have (หรือ haven't got แบบบริติช)",
+      "structure": "they + don't have", "example": "My parents don't have a car."
+    },
+    {
+      "id": "a1-have-has-05", "type": "match", "difficulty": 2,
+      "prompt": "จับคู่คำถามกับคำตอบสั้นที่ถูกต้อง",
+      "pairs": [["Do you have a pen?", "Yes, I do."], ["Does she have a car?", "No, she doesn't."], ["Do they have a dog?", "Yes, they do."], ["Does the hotel have Wi-Fi?", "No, it doesn't."]],
+      "explainTh": "ตอบสั้นใช้ do / does ตามคำถาม: Do you …? → I do · Does she …? → she doesn't · Do they …? → they do · Does the hotel …? → it doesn't"
+    },
+    {
+      "id": "a1-have-has-06", "type": "error", "difficulty": 1,
+      "sentence": "He have two sisters.",
+      "errorPart": "have",
+      "accepted": ["He has two sisters.", "He has got two sisters."],
+      "explainTh": "he ใช้ has ไม่ใช่ have",
+      "structure": "he + has"
+    },
+    {
+      "id": "a1-have-has-07", "type": "error", "difficulty": 2,
+      "sentence": "Does Mai has a dog?",
+      "errorPart": "has",
+      "accepted": ["Does Mai have a dog?", "Has Mai got a dog?"],
+      "explainTh": "คำถามที่ขึ้นต้นด้วย Does ใช้ have เสมอ (does แสดงบุรุษที่ 3 ไปแล้ว)",
+      "structure": "Does + Subject + have …?"
+    },
+    {
+      "id": "a1-have-has-08", "type": "error", "difficulty": 2,
+      "sentence": "I doesn't have time today.",
+      "errorPart": "doesn't",
+      "accepted": ["I don't have time today.", "I haven't got time today."],
+      "explainTh": "I ใช้ don't (do not) — doesn't ใช้กับ he / she / it เท่านั้น",
+      "structure": "I + don't have"
+    },
+    {
+      "id": "a1-have-has-09", "type": "order", "difficulty": 1,
+      "tokens": ["has", "a", "Ben", "big", "dog"],
+      "accepted": ["Ben has a big dog."],
+      "explainTh": "Ben (เอกพจน์) + has + a big dog"
+    },
+    {
+      "id": "a1-have-has-10", "type": "order", "difficulty": 2,
+      "tokens": ["you", "do", "brothers", "any", "have"],
+      "accepted": ["Do you have any brothers?"],
+      "explainTh": "คำถาม: Do + you + have + any + คำนามพหูพจน์?"
+    },
+    {
+      "id": "a1-have-has-11", "type": "transform", "difficulty": 2,
+      "source": "I have a red bag.",
+      "instruction": "เขียนใหม่โดยเปลี่ยนประธานเป็น She",
+      "accepted": ["She has a red bag.", "She has got a red bag."],
+      "explainTh": "ประธาน she → have เปลี่ยนเป็น has",
+      "structure": "she + has", "example": "She has a red bag."
+    },
+    {
+      "id": "a1-have-has-12", "type": "transform", "difficulty": 3,
+      "source": "Lisa has a laptop.",
+      "instruction": "เปลี่ยนเป็นคำถาม Yes/No โดยขึ้นต้นด้วย Does",
+      "accepted": ["Does Lisa have a laptop?"],
+      "explainTh": "คำถาม: Does + Subject + have …? — has กลับเป็น have เพราะ does แสดงบุรุษที่ 3 แล้ว",
+      "structure": "Does + Subject + have …?", "example": "Does Lisa have a laptop?"
+    },
+    {
+      "id": "a1-have-has-13", "type": "choose", "difficulty": 2,
+      "question": "เลือกประโยคที่ถูกต้อง",
+      "choices": ["My cat has green eyes.", "My cat have green eyes.", "My cat haves green eyes.", "My cat is have green eyes."], "answer": 0,
+      "whyNot": { "1": "my cat = it ต้องใช้ has", "2": "ไม่มีคำว่า haves — รูปของ he / she / it คือ has", "3": "ไม่ใช้ is กับ have ร่วมกัน" },
+      "explainTh": "my cat = it → has",
+      "structure": "it + has", "example": "My cat has green eyes."
+    },
+    {
+      "id": "a1-have-has-14", "type": "dialogue", "difficulty": 3,
+      "context": { "kind": "dialogue", "lines": [
+        { "speaker": "A", "text": "___ you have a sister?" },
+        { "speaker": "B", "text": "No, I don't. But I have two brothers." }
+      ] },
+      "choices": ["Are", "Do", "Does", "Have"], "answer": 1,
+      "whyNot": { "0": "Are ใช้กับ be ไม่ใช้ถามด้วยกริยา have", "2": "Does ใช้กับ he / she / it แต่ประธานคือ you", "3": "ประโยคมี have อยู่แล้ว ขึ้นต้นด้วย Have ซ้ำไม่ได้ และคำตอบ No, I don't. บอกว่าคำถามใช้ Do" },
+      "explainTh": "คำถาม have กับ you → Do you have …? และคำตอบ No, I don't. ยืนยันว่าใช้ Do",
+      "structure": "Do + you + have …?", "example": "Do you have a sister?"
+    },
+    {
+      "id": "a1-have-has-15", "type": "context", "difficulty": 3,
+      "context": { "kind": "message", "title": "Party invitation", "lines": [
+        { "text": "Hi Jen! Can you come to my house on Saturday? My dad has a new barbecue, and my mum has a big cake for my birthday. We don't have any chairs in the garden, so please bring one! Thanks, Tom" }
+      ] },
+      "question": "What does Tom's family NOT have?",
+      "choices": ["a barbecue", "a cake", "chairs in the garden", "a house"], "answer": 2,
+      "whyNot": { "0": "My dad has a new barbecue — มีเตาบาร์บีคิว", "1": "my mum has a big cake — มีเค้ก", "3": "Tom ชวนมาที่ my house — มีบ้าน" },
+      "explainTh": "\"We don't have any chairs in the garden\" — don't have = ไม่มี"
+    },
+    {
+      "id": "a1-have-has-16", "type": "mc", "difficulty": 3,
+      "question": "The new hotel ___ a pool, but it has a gym.",
+      "choices": ["doesn't have", "don't have", "doesn't has", "isn't have"], "answer": 0,
+      "whyNot": { "1": "the hotel = it ต้องใช้ doesn't ไม่ใช่ don't", "2": "หลัง doesn't ใช้ have ไม่ใช่ has", "3": "ปฏิเสธ have ใช้ doesn't ไม่ใช้ isn't" },
+      "explainTh": "the hotel = it → ปฏิเสธใช้ doesn't + have",
+      "structure": "it + doesn't have", "example": "The new hotel doesn't have a pool."
+    },
+    {
+      "id": "a1-have-has-17", "type": "write", "difficulty": 3,
+      "task": "เขียน 3 ประโยคเกี่ยวกับสิ่งที่คุณและคนในครอบครัวมี ใช้ทั้ง have และ has (Write 3 sentences about what you and your family have. Use have and has.)",
+      "minSentences": 3,
+      "checks": [
+        { "re": "\\bhave\\b", "flags": "i", "msgTh": "ใช้ have อย่างน้อย 1 ครั้ง (กับ I / you / we / they)" },
+        { "re": "\\bhas\\b", "flags": "i", "msgTh": "ใช้ has อย่างน้อย 1 ครั้ง (กับ he / she / it หรือคำนามเอกพจน์)" }
+      ],
+      "sample": "I have a small black cat. My brother has a new bike. We have a big garden behind our house.",
+      "explainTh": "I / we / they + have · he / she / it / คำนามเอกพจน์ + has · ปฏิเสธใช้ don't / doesn't + have"
+    }
+  ],
+  "quiz": [
+    {
+      "id": "a1-have-has-q01",
+      "type": "mc",
+      "difficulty": 1,
+      "question": "Our teacher ___ a black car.",
+      "choices": [
+        "have",
+        "has",
+        "haves",
+        "having"
+      ],
+      "answer": 1,
+      "explainTh": "Our teacher เป็นคำนามเอกพจน์ (= he / she) จึงใช้ has",
+      "whyNot": {
+        "0": "have ใช้กับ I / you / we / they แต่ our teacher เป็นเอกพจน์",
+        "2": "haves ไม่มีในภาษาอังกฤษ รูปของ he / she คือ has",
+        "3": "having ใช้เป็นกริยาหลักในประโยคนี้ไม่ได้"
+      },
+      "structure": "Singular noun + has",
+      "example": "My aunt has a small shop."
+    },
+    {
+      "id": "a1-have-has-q02",
+      "type": "mc",
+      "difficulty": 1,
+      "question": "I ___ two brothers and one sister.",
+      "choices": [
+        "have",
+        "has",
+        "haves",
+        "am have"
+      ],
+      "answer": 0,
+      "explainTh": "ประธาน I ใช้ have เสมอ → I have two brothers",
+      "whyNot": {
+        "1": "has ใช้กับ he / she / it เท่านั้น ไม่ใช้กับ I",
+        "2": "haves ไม่มีในภาษาอังกฤษ",
+        "3": "ไม่ต้องใส่ am หน้า have"
+      },
+      "structure": "I / you / we / they + have",
+      "example": "I have a cousin in Korat."
+    },
+    {
+      "id": "a1-have-has-q03",
+      "type": "mc",
+      "difficulty": 1,
+      "question": "Ton and Nan ___ a small garden behind their house.",
+      "choices": [
+        "has",
+        "is have",
+        "have",
+        "haves"
+      ],
+      "answer": 2,
+      "explainTh": "Ton and Nan = they (หลายคน) จึงใช้ have",
+      "whyNot": {
+        "0": "has ใช้กับประธานเอกพจน์ แต่ Ton and Nan มีสองคน",
+        "1": "ไม่ต้องใส่ is หน้า have",
+        "3": "haves ไม่มีในภาษาอังกฤษ"
+      },
+      "structure": "They / plural noun + have",
+      "example": "My neighbours have three dogs."
+    },
+    {
+      "id": "a1-have-has-q04",
+      "type": "mc",
+      "difficulty": 2,
+      "question": "My sister doesn't ___ a laptop, so she uses mine.",
+      "choices": [
+        "has",
+        "haves",
+        "having",
+        "have"
+      ],
+      "answer": 3,
+      "explainTh": "หลัง doesn't ใช้ have เสมอ เพราะ does แสดงบุรุษที่ 3 ไปแล้ว → doesn't have",
+      "whyNot": {
+        "0": "หลัง doesn't ห้ามใช้ has",
+        "1": "haves ไม่มีในภาษาอังกฤษ",
+        "2": "หลัง doesn't ต้องใช้กริยาช่องที่ 1 ไม่ใช่ -ing"
+      },
+      "structure": "He / She + doesn't have …",
+      "example": "Ben doesn't have a bike."
+    },
+    {
+      "id": "a1-have-has-q05",
+      "type": "mc",
+      "difficulty": 2,
+      "question": "___ your school have a swimming pool?",
+      "choices": [
+        "Do",
+        "Does",
+        "Is",
+        "Has"
+      ],
+      "answer": 1,
+      "explainTh": "your school เป็นคำนามเอกพจน์ (= it) คำถามจึงขึ้นต้นด้วย Does แล้วตามด้วย have",
+      "whyNot": {
+        "0": "Do ใช้กับ I / you / we / they แต่ your school เป็นเอกพจน์",
+        "2": "Is ใช้กับ be ไม่ใช้ถามคู่กับกริยา have",
+        "3": "มี have อยู่แล้ว ขึ้นต้นด้วย Has ซ้ำไม่ได้"
+      },
+      "structure": "Does + singular subject + have …?",
+      "example": "Does your phone have a good camera?"
+    },
+    {
+      "id": "a1-have-has-q06",
+      "type": "mc",
+      "difficulty": 2,
+      "question": "A: Do you have a pen?\nB: Sorry, I ___. Ask Mint. She has two.",
+      "choices": [
+        "doesn't",
+        "don't",
+        "hasn't",
+        "not have"
+      ],
+      "answer": 1,
+      "explainTh": "คำถามใช้ Do you have …? คำตอบสั้นกับ I จึงเป็น I don't",
+      "whyNot": {
+        "0": "doesn't ใช้กับ he / she / it ไม่ใช้กับ I",
+        "2": "hasn't ใช้กับ he / she / it และไม่ใช่คำตอบของ Do …?",
+        "3": "คำตอบสั้นต้องใช้ don't ไม่ใช่ not have"
+      },
+      "structure": "Do you have …? — Yes, I do. / No, I don't.",
+      "example": "Do you have a ruler? — No, I don't."
+    },
+    {
+      "id": "a1-have-has-q07",
+      "type": "mc",
+      "difficulty": 2,
+      "question": "My grandparents ___ a TV in their bedroom. They read books before bed.",
+      "choices": [
+        "don't have",
+        "doesn't have",
+        "hasn't",
+        "don't has"
+      ],
+      "answer": 0,
+      "explainTh": "My grandparents เป็นพหูพจน์ (= they) ปฏิเสธจึงใช้ don't have (ประโยคหลังบอกว่าอ่านหนังสือแทน)",
+      "whyNot": {
+        "1": "doesn't ใช้กับประธานเอกพจน์ แต่ grandparents เป็นพหูพจน์",
+        "2": "hasn't ใช้กับเอกพจน์ และปฏิเสธ have ใช้ don't / doesn't have",
+        "3": "หลัง don't ต้องใช้ have ไม่ใช่ has"
+      },
+      "structure": "They + don't have …",
+      "example": "We don't have a car."
+    },
+    {
+      "id": "a1-have-has-q08",
+      "type": "mc",
+      "difficulty": 3,
+      "question": "Our school ___ a new computer room, and there are thirty computers in it.",
+      "choices": [
+        "have",
+        "is",
+        "has",
+        "there is"
+      ],
+      "answer": 2,
+      "explainTh": "ประธาน Our school เป็นเอกพจน์และเป็น \"เจ้าของ\" ห้องคอมพิวเตอร์ → has (ส่วน there are ใช้บอกว่ามีอะไรอยู่ในห้อง)",
+      "whyNot": {
+        "0": "Our school เป็นเอกพจน์ ต้องใช้ has ไม่ใช่ have",
+        "1": "is ทำให้แปลว่า \"โรงเรียนเป็นห้องคอมพิวเตอร์\" ผิดความหมาย",
+        "3": "ประโยคมีประธาน Our school แล้ว ใส่ there is ต่อไม่ได้ (แปลตรงจาก \"โรงเรียนมี…\")"
+      },
+      "structure": "Singular noun + has · There are + noun + place",
+      "example": "Our village has a market, and there are many stalls in it."
+    },
+    {
+      "id": "a1-have-has-q09",
+      "type": "mc",
+      "difficulty": 3,
+      "question": "My brother and I share a bedroom because our flat ___ only two bedrooms.",
+      "choices": [
+        "have",
+        "there are",
+        "is having",
+        "has"
+      ],
+      "answer": 3,
+      "explainTh": "ประธานของส่วนหลังคือ our flat (เอกพจน์) ไม่ใช่ My brother and I → our flat has",
+      "whyNot": {
+        "0": "have ดูตาม My brother and I ซึ่งผิด ประธานของ because … คือ our flat (เอกพจน์)",
+        "1": "มีประธาน our flat แล้ว ใช้ there are ต่อท้ายไม่ได้",
+        "2": "have ที่แปลว่า \"มี/เป็นเจ้าของ\" ไม่ใช้รูป -ing"
+      },
+      "structure": "Singular noun + has",
+      "example": "We cook a lot because our house has a big kitchen."
+    },
+    {
+      "id": "a1-have-has-q10",
+      "type": "mc",
+      "difficulty": 3,
+      "question": "Which of these questions about a car is correct?",
+      "choices": [
+        "Does your brothers have a car?",
+        "Do your brother have a car?",
+        "Do your brothers have a car?",
+        "Does your brother has a car?"
+      ],
+      "answer": 2,
+      "explainTh": "your brothers เป็นพหูพจน์ (= they) จึงใช้ Do + have → Do your brothers have a car?",
+      "whyNot": {
+        "0": "brothers เป็นพหูพจน์ ต้องใช้ Do ไม่ใช่ Does",
+        "1": "brother เป็นเอกพจน์ ต้องใช้ Does ไม่ใช่ Do",
+        "3": "หลัง Does ต้องใช้ have ไม่ใช่ has"
+      },
+      "structure": "Do + plural subject + have …? · Does + singular subject + have …?",
+      "example": "Do your parents have a car? / Does your dad have a car?"
+    }
+  ]
+}

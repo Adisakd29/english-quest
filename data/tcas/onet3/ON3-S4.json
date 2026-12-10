@@ -1,0 +1,652 @@
+{
+ "exam": "onet3",
+ "setId": "ON3-S4",
+ "title": "O-NET ม.3 ชุดฝึกที่ 4",
+ "version": 1,
+ "original": true,
+ "level": 1,
+ "sections": [
+  {
+   "id": "listening_speaking",
+   "groups": [
+    {
+     "id": "ON3-S4-G01",
+     "type": "o3_conv",
+     "instructionTh": "อ่านสถานการณ์และบทสนทนา แล้วเลือกคำตอบที่เหมาะสมที่สุดเติมในช่องว่าง",
+     "title": "A student is asking the computer teacher about joining the coding club.",
+     "dialogue": [
+      {
+       "speaker": "Beam",
+       "text": "Excuse me, Ms Orn. ___1___"
+      },
+      {
+       "speaker": "Ms Orn",
+       "text": "Yes, we still have two places left. Have you ever written any code before?"
+      },
+      {
+       "speaker": "Beam",
+       "text": "Not really. I've only played games on the computer."
+      },
+      {
+       "speaker": "Ms Orn",
+       "text": "___2___ Most of our members started with no experience at all."
+      },
+      {
+       "speaker": "Beam",
+       "text": "That's good to hear. What will we make this term?"
+      },
+      {
+       "speaker": "Ms Orn",
+       "text": "A simple game that teaches young children how to count."
+      },
+      {
+       "speaker": "Beam",
+       "text": "___3___ Where do I sign up?"
+      },
+      {
+       "speaker": "Ms Orn",
+       "text": "Just write your name on this list."
+      }
+     ],
+     "items": [
+      {
+       "id": "ON3-S4-001",
+       "blank": 1,
+       "stem": "",
+       "options": [
+        "Could you fix my computer, please?",
+        "Is the coding club still open?",
+        "What time does the library close?",
+        "Did you enjoy the club last year?"
+       ],
+       "answer": 1,
+       "skill": "functional_language",
+       "explanationTh": "ครูตอบว่า “Yes, we still have two places left.” (ยังเหลือที่ว่างสองที่) แสดงว่าบีมถามว่าชมรมยังรับสมาชิกอยู่ไหม ตัวเลือกอื่นตอบด้วยประโยคนี้ไม่ได้"
+      },
+      {
+       "id": "ON3-S4-002",
+       "blank": 2,
+       "stem": "",
+       "options": [
+        "You should stop playing.",
+        "That's a real shame.",
+        "Then you can't join.",
+        "That doesn't matter."
+       ],
+       "answer": 3,
+       "skill": "social_response",
+       "explanationTh": "ครูพูดต่อว่าสมาชิกส่วนใหญ่ก็เริ่มจากไม่มีประสบการณ์ จึงเป็นการให้กำลังใจว่า “That doesn't matter.” (ไม่เป็นไร ไม่สำคัญ) ส่วน “Then you can't join.” และ “That's a real shame.” ขัดกับประโยคที่ตามมา"
+      },
+      {
+       "id": "ON3-S4-003",
+       "blank": 3,
+       "stem": "",
+       "options": [
+        "That sounds boring.",
+        "No, thank you.",
+        "That sounds like fun!",
+        "I already have one."
+       ],
+       "answer": 2,
+       "skill": "social_response",
+       "explanationTh": "บีมถามต่อทันทีว่า “Where do I sign up?” แสดงว่าสนใจ จึงต้องแสดงความรู้สึกด้านบวก “That sounds like fun!” ส่วน “That sounds boring.” และ “No, thank you.” ขัดกับการขอสมัคร"
+      }
+     ]
+    },
+    {
+     "id": "ON3-S4-G02",
+     "type": "o3_conv",
+     "instructionTh": "อ่านสถานการณ์และบทสนทนา แล้วเลือกคำตอบที่เหมาะสมที่สุดเติมในช่องว่าง",
+     "title": "Two friends are getting ready for bed on an overnight train to the north of Thailand.",
+     "dialogue": [
+      {
+       "speaker": "Kai",
+       "text": "Which bed do you want, the upper one or the lower one?"
+      },
+      {
+       "speaker": "Pim",
+       "text": "___1___ I like looking out of the window."
+      },
+      {
+       "speaker": "Kai",
+       "text": "OK. I'll climb up, then. Wow, this ladder is narrow!"
+      },
+      {
+       "speaker": "Pim",
+       "text": "Be careful. ___2___"
+      },
+      {
+       "speaker": "Kai",
+       "text": "Don't worry, I'm fine. By the way, what time do we arrive?"
+      },
+      {
+       "speaker": "Pim",
+       "text": "At about seven in the morning, if the train isn't late."
+      },
+      {
+       "speaker": "Kai",
+       "text": "___3___ I want to see the mountains when the sun comes up."
+      },
+      {
+       "speaker": "Pim",
+       "text": "Me too. Let's set an alarm for six."
+      }
+     ],
+     "items": [
+      {
+       "id": "ON3-S4-004",
+       "blank": 1,
+       "stem": "",
+       "options": [
+        "Neither, thanks.",
+        "The upper one, please.",
+        "The lower one, please.",
+        "I've never been on a train."
+       ],
+       "answer": 2,
+       "skill": "functional_language",
+       "explanationTh": "พิมชอบมองออกนอกหน้าต่าง (เตียงล่างอยู่ติดหน้าต่าง) และไก่ตอบว่า “I'll climb up, then.” คือไก่จะนอนเตียงบน พิมจึงเลือกเตียงล่าง ส่วนเตียงบนขัดกับคำตอบของไก่ และอีกสองตัวเลือกไม่ได้ตอบคำถาม"
+      },
+      {
+       "id": "ON3-S4-005",
+       "blank": 2,
+       "stem": "",
+       "options": [
+        "Hold on tight.",
+        "Close your eyes.",
+        "Let go of it.",
+        "Jump down quickly."
+       ],
+       "answer": 0,
+       "skill": "functional_language",
+       "explanationTh": "พิมเตือนไก่ที่กำลังปีนบันไดแคบ ๆ ว่า “Be careful.” จึงตามด้วยคำแนะนำให้ปลอดภัย “Hold on tight.” (จับไว้แน่น ๆ) ตัวเลือกอื่นเป็นการกระทำที่อันตราย"
+      },
+      {
+       "id": "ON3-S4-006",
+       "blank": 3,
+       "stem": "",
+       "options": [
+        "Let's sleep until noon.",
+        "I hope it's very late.",
+        "I've seen them before.",
+        "I hope it's on time."
+       ],
+       "answer": 3,
+       "skill": "functional_language",
+       "explanationTh": "ไก่อยากเห็นภูเขาตอนพระอาทิตย์ขึ้น จึงหวังว่ารถไฟจะมาถึงตรงเวลา “I hope it's on time.” ส่วนการหวังให้รถไฟสายมาก หรือนอนถึงเที่ยงขัดกับความตั้งใจ และพิมตอบว่า “Me too” ซึ่งต้องตามความหวังเดียวกัน"
+      }
+     ]
+    },
+    {
+     "id": "ON3-S4-G03",
+     "type": "o3_conv",
+     "instructionTh": "อ่านสถานการณ์และบทสนทนา แล้วเลือกคำตอบที่เหมาะสมที่สุดเติมในช่องว่าง",
+     "title": "A grandmother is teaching her grandson to weave a bamboo basket.",
+     "dialogue": [
+      {
+       "speaker": "Tee",
+       "text": "Grandma, my bamboo strips keep slipping out of place. ___1___"
+      },
+      {
+       "speaker": "Grandma Bua",
+       "text": "Let me see. Ah, you're pulling them too tight. Gently, like this."
+      },
+      {
+       "speaker": "Tee",
+       "text": "Oh, I see. That's much easier. How long did it take you to learn?"
+      },
+      {
+       "speaker": "Grandma Bua",
+       "text": "Many years, dear. I was about your age when my mother taught me."
+      },
+      {
+       "speaker": "Tee",
+       "text": "___2___ I'm not sure I'll ever be as good as you."
+      },
+      {
+       "speaker": "Grandma Bua",
+       "text": "___3___ Your first row is already very neat."
+      },
+      {
+       "speaker": "Tee",
+       "text": "Really? Thanks, Grandma. I'll keep practising."
+      }
+     ],
+     "items": [
+      {
+       "id": "ON3-S4-007",
+       "blank": 1,
+       "stem": "",
+       "options": [
+        "Why are you so slow?",
+        "What am I doing wrong?",
+        "Where did you get them?",
+        "Can I buy one instead?"
+       ],
+       "answer": 1,
+       "skill": "functional_language",
+       "explanationTh": "คุณยายตอบโดยดูวิธีสานแล้วบอกว่า “you're pulling them too tight” คือบอกว่าทีทำผิดตรงไหน คำถามจึงต้องเป็น “What am I doing wrong?” ตัวเลือกอื่นไม่สอดคล้องกับคำตอบของคุณยาย"
+      },
+      {
+       "id": "ON3-S4-008",
+       "blank": 2,
+       "stem": "",
+       "options": [
+        "That's a long time!",
+        "Me neither.",
+        "What a pity!",
+        "That's so quick!"
+       ],
+       "answer": 0,
+       "skill": "social_response",
+       "explanationTh": "คุณยายบอกว่าใช้เวลา “Many years” ทีจึงแสดงความประหลาดใจว่า “That's a long time!” และกังวลว่าตัวเองจะเก่งไม่เท่า ส่วน “That's so quick!” ขัดกับข้อมูล และ “What a pity!” ไม่เหมาะกับเรื่องที่ไม่ได้น่าเสียดาย"
+      },
+      {
+       "id": "ON3-S4-009",
+       "blank": 3,
+       "stem": "",
+       "options": [
+        "Let's stop for today.",
+        "Don't be so hard on yourself.",
+        "I'm afraid you're right.",
+        "You're right about that."
+       ],
+       "answer": 1,
+       "skill": "social_response",
+       "explanationTh": "คุณยายชมต่อว่า “Your first row is already very neat.” จึงเป็นการให้กำลังใจว่า “Don't be so hard on yourself.” (อย่าตำหนิตัวเองนัก) ส่วนการเห็นด้วยว่าทีจะเก่งไม่ได้ขัดกับคำชม และการหยุดพักไม่สัมพันธ์กับทีที่บอกว่าจะฝึกต่อ"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "reading",
+   "groups": [
+    {
+     "id": "ON3-S4-G04",
+     "type": "o3_instructions",
+     "instructionTh": "อ่านขั้นตอนต่อไปนี้ แล้วเลือกลำดับขั้นตอนที่ถูกต้อง",
+     "title": "How to change the password of your school account",
+     "text": "Our computer teacher says we should change our school account password every term. Here are the steps, but they are mixed up.\nA. Click 'Change password' on your account settings page.\nB. Log in to your account with your old password.\nC. Type your new password a second time to confirm it.\nD. Type a new password with at least 12 letters, numbers and symbols.\nE. Log out, then log in again with your new password to check that it works.\nF. Open the school website and go to the login page.",
+     "items": [
+      {
+       "id": "ON3-S4-010",
+       "stem": "What is the correct order of the steps?",
+       "options": [
+        "F – A – B – D – C – E",
+        "F – B – A – C – D – E",
+        "B – F – A – D – E – C",
+        "F – B – A – D – C – E"
+       ],
+       "answer": 3,
+       "skill": "coherence",
+       "explanationTh": "ต้องเปิดเว็บไซต์ไปหน้าเข้าสู่ระบบ (F) เข้าสู่ระบบด้วยรหัสเดิม (B) กด Change password (A) พิมพ์รหัสใหม่ (D) พิมพ์ซ้ำเพื่อยืนยัน (C) แล้วออกและเข้าใหม่เพื่อทดสอบ (E) ลำดับอื่นกดเปลี่ยนรหัสก่อนเข้าสู่ระบบ หรือยืนยันรหัสก่อนพิมพ์รหัสใหม่"
+      }
+     ]
+    },
+    {
+     "id": "ON3-S4-G05",
+     "type": "o3_description",
+     "instructionTh": "อ่านข้อความ แล้วเลือกสิ่งที่ตรงกับคำบรรยายมากที่สุด",
+     "text": "This traditional decoration is woven by hand from dried palm leaves. The biggest piece is shaped like a fish with a long tail and two fins, and it is painted bright red and gold. Seven smaller fish of the same colours hang below it on thin strings. Families often hang it above a baby's bed, where it turns slowly in the breeze.",
+     "items": [
+      {
+       "id": "ON3-S4-011",
+       "stem": "Which of the following is described above?",
+       "options": [
+        "A big red and gold palm-leaf fish with three small fish hanging beside it",
+        "A big green palm-leaf fish with seven small fish hanging below it",
+        "A big red and gold palm-leaf fish with seven small fish hanging below it",
+        "A big red and gold paper bird with seven small birds hanging below it"
+       ],
+       "answer": 2,
+       "skill": "detail",
+       "explanationTh": "ข้อความบอกว่าสานจากใบลาน (palm leaves) เป็นรูปปลา สีแดงและทอง และมีปลาตัวเล็กเจ็ดตัวห้อยอยู่ด้านล่าง (below) ตัวเลือกอื่นผิดเรื่องวัสดุและรูปร่าง (paper bird) สี (green) หรือจำนวนและตำแหน่ง (three … beside)"
+      }
+     ]
+    },
+    {
+     "id": "ON3-S4-G06",
+     "type": "o3_story",
+     "instructionTh": "อ่านเรื่องต่อไปนี้ แล้วตอบคำถาม",
+     "title": "The Ten-Minute Prize",
+     "text": "Dao was always helping her grandfather with his phone. She showed him how to make video calls, how to send photos and how to make the letters bigger. 'Grandpa, you'd be lost without me,' she often joked.\nOne evening, Dao's laptop made a happy sound. A message appeared on the screen: 'Congratulations! You are the winner of a free SkyTab tablet! Click here and enter your school email and password within 10 minutes to get your prize.'\nDao jumped up. 'Grandpa, look! I've won a tablet!'\nHer grandfather put on his glasses and read the message slowly. 'Which competition did you enter?' he asked.\nDao opened her mouth, then closed it again. She had not entered any competition.\n'And why do they need your password to send you a present?' he went on. 'When I was a boy, a man came to our village selling magic seeds. He said they would grow mangoes in one week. Many people paid him. Nothing grew.'\nDao looked at the message again. A small clock was counting down: 9:58, 9:57, 9:56…\n'They want you to hurry so that you don't have time to think,' Grandpa said.\nDao deleted the message and told her computer teacher about it the next day. That evening, she showed her grandfather how to block messages from strangers. 'Now we're even,' he said with a smile.",
+     "items": [
+      {
+       "id": "ON3-S4-012",
+       "stem": "What do we learn about Dao at the beginning of the story?",
+       "options": [
+        "She often helped her grandfather use his phone.",
+        "She had entered a competition on the internet.",
+        "She did not know how to make video calls.",
+        "She thought her grandfather was good at technology."
+       ],
+       "answer": 0,
+       "skill": "detail",
+       "explanationTh": "ประโยคแรกบอกว่า “Dao was always helping her grandfather with his phone.” ส่วนดาวเป็นคนสอนวิดีโอคอล เธอล้อว่าคุณตาจะแย่ถ้าไม่มีเธอ และเธอไม่เคยสมัครแข่งขันอะไรเลย"
+      },
+      {
+       "id": "ON3-S4-013",
+       "stem": "Why did Grandpa ask, 'Which competition did you enter?'",
+       "options": [
+        "To ask Dao to enter a competition for him",
+        "To find out how many prizes Dao had won",
+        "To help Dao see that the prize was not real",
+        "To check whether Dao had told her teacher"
+       ],
+       "answer": 2,
+       "skill": "purpose_tone",
+       "explanationTh": "คุณตารู้ว่าคนจะได้รางวัลต้องเคยร่วมแข่งขัน เมื่อดาวนึกได้ว่า “She had not entered any competition” เธอจึงเริ่มเห็นว่ารางวัลนี้เป็นของปลอม ตัวเลือกอื่นไม่ใช่จุดประสงค์ของคำถามนี้"
+      },
+      {
+       "id": "ON3-S4-014",
+       "stem": "Which of the following is TRUE according to the story?",
+       "options": [
+        "Grandpa once grew mangoes from magic seeds.",
+        "Dao typed her password before Grandpa saw the message.",
+        "The message gave Dao only a short time to act.",
+        "Dao's teacher sent her the message about the tablet."
+       ],
+       "answer": 2,
+       "skill": "detail",
+       "explanationTh": "ข้อความให้เวลา “within 10 minutes” และมีนาฬิกานับถอยหลัง จึงถูก ส่วนดาวไม่ได้กรอกรหัสผ่าน เมล็ดวิเศษไม่งอกเลย (Nothing grew) และดาวเพิ่งไปเล่าให้ครูฟังวันรุ่งขึ้น"
+      },
+      {
+       "id": "ON3-S4-015",
+       "stem": "What is the best lesson from the story?",
+       "options": [
+        "Old stories are better than new gadgets.",
+        "Young people know more than older people.",
+        "Never use a laptop alone in the evening.",
+        "Stop and think before trusting a prize offer."
+       ],
+       "answer": 3,
+       "skill": "main_idea",
+       "explanationTh": "เรื่องสอนว่าข้อเสนอที่ดีเกินจริงและเร่งให้รีบตัดสินใจอาจเป็นการหลอกลวง ควรหยุดคิดก่อน ส่วนตอนจบแสดงว่าทั้งเด็กและผู้ใหญ่ต่างสอนกันได้ (Now we're even) ตัวเลือกอื่นจึงไม่ใช่ข้อคิดของเรื่อง"
+      }
+     ]
+    },
+    {
+     "id": "ON3-S4-G07",
+     "type": "o3_news",
+     "instructionTh": "อ่านข่าวและเอกสารข้อเท็จจริง แล้วตอบคำถาม",
+     "title": "Electric Boats Bring Island Students to School Faster",
+     "text": "KOH MAI NGAM — For the 86 students who live on the small island of Koh Mai Ngam, the trip to Tha Sai Ngam School on the mainland used to start at 5.30 a.m. They travelled in old fishing boats that were noisy, slow and often cancelled when the sea was rough.\nSince 1 November, the students have travelled on two new electric boats called Dolphin 1 and Dolphin 2. The boats were paid for by the Tha Sai Ngam District Office and a local fishing group. Each boat carries 50 passengers, and every seat has a life jacket under it.\nThe new boats are quieter and faster. The trip now takes 25 minutes instead of 50, so students can leave home much later. 'I used to fall asleep in my first class,' said Wanida, a Grade 9 student. 'Now I can actually listen to the teacher.'\nThe boats are charged by solar panels on the roof of the pier office. District officer Prasit Kaewmanee said the boats save about 40,000 baht a month in fuel. However, the service still stops when the waves are higher than two metres. On those days, students join their lessons online from the island's community centre.\n\nFact Sheet: Dolphin School Boat Service\n• Monday–Friday: leaves Koh Mai Ngam at 6.45 a.m. / leaves Tha Sai Ngam Pier at 4.15 p.m.\n• Free for students and teachers with a school ID card\n• Wear your life jacket for the whole trip\n• Bad weather: check the school's web page by 6.00 a.m.",
+     "items": [
+      {
+       "id": "ON3-S4-016",
+       "stem": "What is the news report mainly about?",
+       "options": [
+        "How solar panels are used on a small island",
+        "Why fishing boats are dangerous in bad weather",
+        "How new boats have improved students' trips",
+        "Why island students prefer to study online"
+       ],
+       "answer": 2,
+       "skill": "main_idea",
+       "explanationTh": "ข่าวเล่าว่าเรือไฟฟ้าลำใหม่ทำให้นักเรียนบนเกาะเดินทางไปโรงเรียนได้เร็วและสบายขึ้น ส่วนแผงโซลาร์และการเรียนออนไลน์เป็นรายละเอียดย่อย และข่าวไม่ได้บอกว่านักเรียนชอบเรียนออนไลน์มากกว่า"
+      },
+      {
+       "id": "ON3-S4-017",
+       "stem": "How does the fact sheet help students?",
+       "options": [
+        "It explains who paid for the new boats.",
+        "It lists the names of the boat drivers.",
+        "It shows how much fuel the boats save.",
+        "It tells them when the boats leave each day."
+       ],
+       "answer": 3,
+       "skill": "purpose_tone",
+       "explanationTh": "Fact Sheet บอกเวลาเรือออก (6.45 a.m. และ 4.15 p.m.) กฎการใส่เสื้อชูชีพ และวิธีเช็กเมื่ออากาศไม่ดี ส่วนผู้ออกเงินและเงินค่าน้ำมันที่ประหยัดได้อยู่ในตัวข่าว และไม่มีชื่อคนขับเรือ"
+      },
+      {
+       "id": "ON3-S4-018",
+       "stem": "Which of the following is TRUE?",
+       "options": [
+        "The trip to school is now twice as fast as before.",
+        "Each boat can carry all 86 students at once.",
+        "The boats run even when the waves are very high.",
+        "Students must pay a small fare for each trip."
+       ],
+       "answer": 0,
+       "skill": "detail",
+       "explanationTh": "ข่าวบอกว่า “25 minutes instead of 50” คือเร็วขึ้นสองเท่า จึงถูก ส่วนเรือหยุดเมื่อคลื่นสูงเกินสองเมตร เรือแต่ละลำจุได้ 50 คน และ Fact Sheet บอกว่านักเรียนนั่งฟรี (Free for students)"
+      },
+      {
+       "id": "ON3-S4-019",
+       "stem": "What can be inferred about the students on a very stormy day?",
+       "options": [
+        "They will not have any lessons at all.",
+        "They will probably study from the island.",
+        "They will travel to school in fishing boats.",
+        "They must catch a boat at 5.30 a.m."
+       ],
+       "answer": 1,
+       "skill": "inference",
+       "explanationTh": "ข่าวบอกว่าเมื่อคลื่นสูงเกินสองเมตรเรือจะหยุดวิ่ง และนักเรียน “join their lessons online from the island's community centre” จึงอนุมานได้ว่าจะเรียนอยู่บนเกาะ ส่วนเรือประมงเก่าก็มักถูกยกเลิกเมื่อทะเลมีคลื่นแรง และนักเรียนยังมีเรียนออนไลน์"
+      }
+     ]
+    },
+    {
+     "id": "ON3-S4-G08",
+     "type": "o3_feature",
+     "instructionTh": "อ่านบทความต่อไปนี้ แล้วตอบคำถาม",
+     "title": "Paper from Tree Bark",
+     "text": "In the small northern village of Ban Pa Sa, the morning sun shines on hundreds of wooden frames standing in rows along the road. Each one holds a thin white sheet drying in the warm air. This is sa paper, a handmade paper that families here have made for more than a hundred years.\nSa paper comes from the inner bark of the paper mulberry tree. First, workers soak the bark in water and boil it until it becomes soft. Then they beat it with wooden hammers for about an hour until it turns into a thick paste. Next, they put the paste into a large tank of water and spread it evenly over a frame with their hands. When the frame is lifted out and dried in the sun, the paste becomes a sheet of paper.\nBecause its fibres are long, sa paper is surprisingly strong. It does not tear easily, even when it gets a little wet. Some makers press small flowers and leaves into the paper before it dries, so every sheet looks a little different.\nIn the past, sa paper was used mainly for writing and for making kites. Today, young people in Ban Pa Sa are finding new ideas. Nineteen-year-old Kanya Inta sells notebooks, gift boxes and lampshades made from sa paper through her online shop. 'My grandmother taught me the old method,' she says. 'I just found new customers for it.'",
+     "items": [
+      {
+       "id": "ON3-S4-020",
+       "stem": "What is the passage mainly about?",
+       "options": [
+        "Why paper mulberry trees grow well in the North",
+        "The history of kite-making in northern Thailand",
+        "How to start an online shop in a small village",
+        "A traditional paper and how it is made and used"
+       ],
+       "answer": 3,
+       "skill": "main_idea",
+       "explanationTh": "บทความเล่าว่ากระดาษสาคืออะไร ทำอย่างไร และปัจจุบันนำไปใช้ทำสินค้าอะไรบ้าง ส่วนร้านออนไลน์และว่าวเป็นเพียงรายละเอียดย่อย และไม่ได้อธิบายว่าทำไมต้นปอสาโตดีในภาคเหนือ"
+      },
+      {
+       "id": "ON3-S4-021",
+       "stem": "Why do some makers press flowers and leaves into the paper?",
+       "options": [
+        "To make each sheet look different",
+        "To help the paper dry more quickly",
+        "To stop the paper from getting wet",
+        "To make the paper much stronger"
+       ],
+       "answer": 0,
+       "skill": "purpose_tone",
+       "explanationTh": "บทความบอกว่า “so every sheet looks a little different” คือเพื่อให้แต่ละแผ่นดูไม่เหมือนกัน ส่วนความแข็งแรงมาจากเส้นใยที่ยาว (Because its fibres are long) ไม่ใช่จากดอกไม้"
+      },
+      {
+       "id": "ON3-S4-022",
+       "stem": "Which of the following is TRUE according to the passage?",
+       "options": [
+        "Kanya learned to make paper at a university.",
+        "The frames are dried inside the workers' houses.",
+        "The bark is beaten until it becomes a paste.",
+        "Sa paper tears easily when it gets wet."
+       ],
+       "answer": 2,
+       "skill": "detail",
+       "explanationTh": "บทความบอกว่าตีเปลือกไม้ด้วยค้อนไม้ “until it turns into a thick paste” จึงถูก ส่วนกระดาษสาไม่ขาดง่ายแม้เปียกเล็กน้อย กรอบตากแดดริมถนน และกัญญาเรียนวิธีทำจากคุณยาย"
+      },
+      {
+       "id": "ON3-S4-023",
+       "stem": "Which question can be answered from the passage?",
+       "options": [
+        "How much does one sheet of sa paper cost?",
+        "When did Kanya open her online shop?",
+        "How many families in Ban Pa Sa make paper?",
+        "What part of the tree is used to make sa paper?"
+       ],
+       "answer": 3,
+       "skill": "detail",
+       "explanationTh": "บทความบอกว่ากระดาษสาทำจาก “the inner bark of the paper mulberry tree” (เปลือกชั้นในของต้นปอสา) จึงตอบได้ ส่วนราคา จำนวนครอบครัว และเวลาที่เปิดร้านไม่มีในบทความ"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "writing",
+   "groups": [
+    {
+     "id": "ON3-S4-G09",
+     "type": "o3_text_completion",
+     "instructionTh": "อ่านประกาศ แล้วเลือกคำที่เหมาะสมที่สุดเติมในช่องว่าง",
+     "title": "Coding Club: New Members Wanted!",
+     "text": "Do you enjoy games and puzzles? Then the Coding Club is for you! We meet every Wednesday ___1___ 3.30 to 5.00 p.m. in Computer Room 2. Next month, we ___2___ a small robot car that can follow a black line on the floor. You don't need any experience ___3___ our older members will help you step by step. Remember: ___4___ you practise, the more confident you will become! To join, write your name on the list outside the computer room before Friday.",
+     "items": [
+      {
+       "id": "ON3-S4-024",
+       "blank": 1,
+       "stem": "",
+       "options": [
+        "from",
+        "on",
+        "in",
+        "at"
+       ],
+       "answer": 0,
+       "skill": "grammar",
+       "explanationTh": "ช่วงเวลาที่มีจุดเริ่มต้นและจุดสิ้นสุดใช้รูป “from … to …” (from 3.30 to 5.00 p.m.) ส่วน at ใช้กับเวลาจุดเดียว on ใช้กับวัน และ in ใช้กับช่วงเวลายาว เช่น เดือน"
+      },
+      {
+       "id": "ON3-S4-025",
+       "blank": 2,
+       "stem": "",
+       "options": [
+        "are going to build",
+        "have built",
+        "built",
+        "were building"
+       ],
+       "answer": 0,
+       "skill": "grammar",
+       "explanationTh": "มีคำบอกเวลาในอนาคต “Next month” และเป็นแผนที่ตั้งใจไว้แล้ว จึงใช้ “are going to build” ส่วน built, have built และ were building เป็นรูปอดีตหรือปัจจุบันสมบูรณ์"
+      },
+      {
+       "id": "ON3-S4-026",
+       "blank": 3,
+       "stem": "",
+       "options": [
+        "unless",
+        "so",
+        "because",
+        "although"
+       ],
+       "answer": 2,
+       "skill": "connector",
+       "explanationTh": "ส่วนหลังเป็นเหตุผลที่ไม่ต้องมีประสบการณ์ (รุ่นพี่จะช่วยสอน) จึงใช้ because ส่วน unless (ถ้าไม่) และ although (แม้ว่า) ทำให้ความหมายขัดกัน และ so แสดงผล ไม่ใช่เหตุ"
+      },
+      {
+       "id": "ON3-S4-027",
+       "blank": 4,
+       "stem": "",
+       "options": [
+        "most",
+        "the more",
+        "the most",
+        "more"
+       ],
+       "answer": 1,
+       "skill": "grammar",
+       "explanationTh": "โครงสร้าง “the more …, the more …” (ยิ่ง…ยิ่ง…) ต้องมี the ทั้งสองส่วน ประโยคหลังมี “the more confident” แล้ว ช่องนี้จึงเป็น “the more” ส่วน most/the most เป็นขั้นสุดซึ่งใช้ในโครงสร้างนี้ไม่ได้"
+      }
+     ]
+    },
+    {
+     "id": "ON3-S4-G10",
+     "type": "o3_review",
+     "instructionTh": "อ่านบทวิจารณ์ แล้วเลือกคำที่เหมาะสมที่สุดเติมในช่องว่าง",
+     "title": "Café Review: Carriage 9",
+     "text": "Carriage 9 Café, ___1___ next to the old railway station in Nong Rang, is one of the most unusual cafés I have ever visited. It is inside a real 1960s train carriage ___2___ the owner, Mr Chai, bought and repaired himself. The seats are the original ones, and old tickets and maps cover the walls. The coconut cake was ___3___, and the iced tea tasted fresh. ___4___, the café is quite small, so it can get crowded at weekends. If you love trains, you will enjoy every minute in this ___5___.",
+     "items": [
+      {
+       "id": "ON3-S4-028",
+       "blank": 1,
+       "stem": "",
+       "options": [
+        "locating",
+        "located",
+        "to locate",
+        "locates"
+       ],
+       "answer": 1,
+       "skill": "grammar",
+       "explanationTh": "ร้านกาแฟ “ตั้งอยู่” ข้างสถานีรถไฟ ซึ่งเป็นความหมายเชิงถูกกระทำ จึงใช้ past participle “located” (ย่อจาก which is located) ส่วน locating และ to locate หมายถึง ค้นหาตำแหน่ง และ locates เป็นกริยาแท้ที่ใช้ตรงนี้ไม่ได้"
+      },
+      {
+       "id": "ON3-S4-029",
+       "blank": 2,
+       "stem": "",
+       "options": [
+        "which",
+        "whose",
+        "who",
+        "where"
+       ],
+       "answer": 0,
+       "skill": "grammar",
+       "explanationTh": "ช่องว่างขยาย “train carriage” ซึ่งเป็นสิ่งของ และเป็นกรรมของ bought and repaired (เจ้าของซื้อตู้รถไฟ) จึงใช้ which ส่วน where ใช้ไม่ได้เพราะประโยคหลังขาดกรรม who ใช้กับคน และ whose ต้องตามด้วยคำนาม"
+      },
+      {
+       "id": "ON3-S4-030",
+       "blank": 3,
+       "stem": "",
+       "options": [
+        "delicious",
+        "delicacy",
+        "deliciousness",
+        "deliciously"
+       ],
+       "answer": 0,
+       "skill": "vocabulary",
+       "explanationTh": "หลัง verb to be “was” ต้องใช้คุณศัพท์บรรยายเค้ก คือ delicious ส่วน deliciously เป็นกริยาวิเศษณ์ และ deliciousness กับ delicacy เป็นคำนาม (delicacy ต้องมี a นำหน้า)"
+      },
+      {
+       "id": "ON3-S4-031",
+       "blank": 4,
+       "stem": "",
+       "options": [
+        "However",
+        "Because",
+        "For example",
+        "Therefore"
+       ],
+       "answer": 0,
+       "skill": "connector",
+       "explanationTh": "ประโยคก่อนหน้าชมอาหาร ส่วนประโยคนี้บอกข้อเสีย (ร้านเล็ก คนแน่น) จึงใช้คำเชื่อมแสดงความขัดแย้ง However ส่วน Therefore แสดงผล For example ยกตัวอย่าง และ Because ไม่ใช้ขึ้นต้นแล้วตามด้วยจุลภาคแบบนี้"
+      },
+      {
+       "id": "ON3-S4-032",
+       "blank": 5,
+       "stem": "",
+       "options": [
+        "café charming little",
+        "little charming café",
+        "charming café little",
+        "charming little café"
+       ],
+       "answer": 3,
+       "skill": "grammar",
+       "explanationTh": "ลำดับคุณศัพท์คือ ความคิดเห็น (charming) + ขนาด (little) + คำนาม (café) จึงเป็น “charming little café” ตัวเลือกอื่นเรียงคุณศัพท์ผิดลำดับหรือวางคุณศัพท์ไว้หลังคำนาม"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "review": {
+  "passed": true,
+  "method": "validator + independent blind-solve (AI reviewer ไม่เห็นเฉลย) — ยังไม่ได้ตรวจโดยครูผู้สอน · รูปแบบวิเคราะห์จากข้อสอบจริง O-NET ม.3 ปีการศึกษา 2559–2568 (ไม่ได้ใช้ตัวข้อสอบ)",
+  "date": "2026-12-03",
+  "rounds": 1,
+  "agree": 32,
+  "keyMatch": 32,
+  "total": 32
+ }
+}

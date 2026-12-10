@@ -1,0 +1,130 @@
+/* v1.33.0 Christmas Magic Words — แบนเนอร์กราฟิกเคลื่อนไหว (public/js/magic-banner.js)
+   เลเยอร์: .xmb-bg (พื้นหลัง) → .xmb-art (ภาพประกอบ) → .xmb-fx (หิมะ/ประกาย) → .xmb-text (ข้อความ) → .xmb-hit (พื้นที่กดทั้งแบนเนอร์)
+   แอนิเมชันใช้ transform/opacity เท่านั้น (คอมโพสิตบน GPU) · หยุดเมื่อพ้นจอ (.xmb-paused) · reduced-motion = ภาพนิ่ง */
+.xmb { --px: 0; --py: 0; --xmb-h: 300px; position: relative; isolation: isolate; overflow: hidden; color: #fff; container-type: inline-size;
+  min-height: 100%; width: 100%; border-radius: inherit; contain: layout paint;
+  background: #07291A; font-family: inherit; }
+.xmb-bg, .xmb-art, .xmb-fx { position: absolute; inset: 0; pointer-events: none; }
+/* พารัลแลกซ์ทำงานเฉพาะตอนเมาส์อยู่บนแบนเนอร์ → โปรโมตเลเยอร์เฉพาะตอนนั้น (ไม่วาดซ้ำทุกเฟรม; ปกติไม่มีเลเยอร์ใหญ่ค้าง) */
+@media (hover: hover) { .xmb:hover .xmb-bg, .xmb:hover .xmb-art, .xmb:hover .xmb-fx { will-change: transform; } }
+.xmb-bg { z-index: 0; background:
+    radial-gradient(120% 90% at 78% 30%, rgba(46, 139, 87, .55), transparent 60%),
+    radial-gradient(80% 70% at 10% 110%, rgba(193, 18, 31, .45), transparent 60%),
+    linear-gradient(135deg, #0B3D26 0%, #072417 55%, #05180F 100%);
+  transform: translate(calc(var(--px) * -6px), calc(var(--py) * -4px)) scale(1.04); transition: transform .5s ease-out; }
+.xmb-aurora { position: absolute; inset: -20% -10% auto 30%; height: 80%; background: radial-gradient(50% 50% at 50% 50%, rgba(242, 193, 78, .26), transparent 72%); }   /* นิ่ง: เลเยอร์ใหญ่ที่ขยับทุกเฟรมกินแรงคอมโพสิตมาก (วัดแล้ว) */
+.xmb-bokeh { position: absolute; inset: 0; opacity: .55; background:
+    radial-gradient(circle at 62% 18%, rgba(255, 216, 107, .35) 0 6px, transparent 7px),
+    radial-gradient(circle at 86% 64%, rgba(255, 90, 95, .3) 0 9px, transparent 10px),
+    radial-gradient(circle at 54% 76%, rgba(255, 255, 255, .18) 0 5px, transparent 6px),
+    radial-gradient(circle at 94% 14%, rgba(255, 255, 255, .22) 0 4px, transparent 5px),
+    radial-gradient(circle at 30% 12%, rgba(255, 216, 107, .2) 0 4px, transparent 5px); }
+/* ภาพประกอบ: ฝั่งขวา (จอกว้าง) */
+.xmb-art { z-index: 1; left: 40%; transform: translate(calc(var(--px) * 12px), calc(var(--py) * 8px)); transition: transform .45s ease-out; }
+.xmb-stage { position: absolute; left: 0; bottom: 0; width: min(76%, calc(var(--xmb-h) * 1.4)); aspect-ratio: 420 / 300; transform-origin: 50% 100%; transition: transform .45s cubic-bezier(.2, .8, .2, 1); }
+.xmb-pc { position: absolute; display: block; overflow: visible; }
+.xmb-base { inset: 0; width: 100%; height: 100%; }
+.xmb-ribbon { overflow: hidden; }
+.xmb-ribbon svg { display: block; width: 200%; height: 100%; animation: xmb-wave 9s linear infinite; }
+.xmb-phone { position: absolute; margin: 0; right: 15%; top: 8%; width: 22%; max-width: 168px; aspect-ratio: 390 / 500; border-radius: 14px; padding: 4px; background: linear-gradient(160deg, #F2C14E, #8B6A1F 40%, #F2C14E 70%, #7A5A17);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, .45), 0 0 0 1px rgba(255, 255, 255, .15) inset; transform: rotate(5deg); transform-origin: 50% 80%; transition: transform .45s cubic-bezier(.2, .8, .2, 1); }
+.xmb-phone picture, .xmb-phone img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; border-radius: 10px; }
+.xmb-phone-tag { position: absolute; z-index: 1; left: 50%; bottom: -10px; transform: translateX(-50%); white-space: nowrap; font-size: .62rem; font-weight: 700; letter-spacing: .02em; padding: 3px 8px; border-radius: 999px; background: #C1121F; color: #fff; box-shadow: 0 3px 8px rgba(0, 0, 0, .35); }
+/* เอฟเฟกต์ */
+.xmb-fx { z-index: 2; overflow: hidden; transform: translate(calc(var(--px) * 20px), calc(var(--py) * 12px)); transition: transform .4s ease-out; }
+.xmb-flake { position: absolute; left: var(--x); top: -12px; width: var(--s); height: var(--s); border-radius: 50%; background: #fff; opacity: var(--o); will-change: transform;
+  animation: xmb-fall var(--t) linear var(--dl) infinite; }
+.xmb-spark { position: absolute; left: var(--x); top: var(--y); width: 18px; height: 18px; opacity: 0; animation: xmb-twinkle 3.2s ease-in-out var(--d) infinite; }
+/* ข้อความ: ฝั่งซ้าย */
+.xmb-text { position: relative; z-index: 3; display: flex; flex-direction: column; justify-content: center; gap: 6px; width: 48%; min-height: 100%; padding: 22px 0 22px 26px; pointer-events: none; }
+.xmb-text > * { margin: 0; }
+.xmb-kicker span { display: inline-block; font-size: .7rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: #F2C14E; padding: 3px 10px; border: 1px solid rgba(242, 193, 78, .55); border-radius: 999px; background: rgba(0, 0, 0, .25); }
+.xmb-title { font-size: clamp(1.4rem, 5.2cqw, 2.5rem); line-height: .98; font-weight: 900; letter-spacing: .01em;
+  background: linear-gradient(180deg, #FFF6D5 0%, #F2C14E 55%, #C68A22 100%); -webkit-background-clip: text; background-clip: text; color: transparent;
+  filter: drop-shadow(0 2px 0 #6B1010) drop-shadow(0 6px 14px rgba(0, 0, 0, .45)); }
+.xmb-title span { display: block; }
+.xmb-th { font-size: clamp(.9rem, 2.1cqw, 1.12rem); font-weight: 700; color: #fff; text-shadow: 0 2px 6px rgba(0, 0, 0, .5); }
+.xmb-reward { align-self: flex-start; position: relative; overflow: hidden; padding: 6px 14px; border-radius: 10px; font-weight: 900; font-size: clamp(.98rem, 2.5cqw, 1.3rem); color: #3A1600;
+  background: linear-gradient(180deg, #FFE38A, #F2C14E 60%, #D99A2B); box-shadow: 0 3px 0 #8B5A12, 0 8px 18px rgba(0, 0, 0, .35); }
+.xmb-reward::after { content: ''; position: absolute; inset: -40% auto -40% -60%; width: 40%; transform: translateX(0) skewX(-20deg); background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .85), transparent); animation: xmb-shine 4.5s ease-in-out 1s infinite; }
+.xmb-reward.is-done { color: #fff; background: linear-gradient(180deg, #2E8B57, #16603C); box-shadow: 0 3px 0 #0B3D26, 0 8px 18px rgba(0, 0, 0, .35); font-size: clamp(.84rem, 2cqw, 1.02rem); }
+.xmb-reward.is-done::after { display: none; }
+.xmb-sub { font-size: clamp(.8rem, 1.8cqw, .95rem); color: rgba(255, 255, 255, .88); }
+.xmb-hint { display: inline-flex; align-items: center; gap: 6px; font-size: .78rem; color: #FFE7A3; }
+.xmb-hint b { color: #fff; }
+.xmb-hit { position: absolute; inset: 0; z-index: 4; width: 100%; height: 100%; border: 0; margin: 0; padding: 0; background: transparent; cursor: pointer; border-radius: inherit; -webkit-tap-highlight-color: transparent; }
+.xmb-hit:focus-visible { outline: 3px solid #fff; outline-offset: -4px; box-shadow: inset 0 0 0 7px rgba(242, 193, 78, .7); }
+/* โฮเวอร์: ซูมภาพประกอบเล็กน้อย + พารัลแลกซ์ (ตั้ง --px/--py จาก JS เฉพาะเมาส์) */
+@media (hover: hover) {
+  .xmb:hover .xmb-stage { transform: scale(1.04); will-change: transform; }
+  .xmb:hover .xmb-phone { transform: rotate(2deg) scale(1.05); }
+}
+.xmb:active .xmb-stage { transform: scale(.99); }
+/* ส่วนประกอบเคลื่อนไหว: ขยับทั้งชิ้น (transform/opacity) */
+.xmb-lights { animation: xmb-blink 1.8s ease-in-out infinite; }
+.xmb-lights.b { animation-delay: -.9s; }
+.xmb-star { animation: xmb-star 3s ease-in-out infinite; transform-origin: 50% 50%; }
+.xmb-gift { transform-origin: 50% 100%; animation: xmb-bob 3.2s ease-in-out var(--d) infinite; }
+.xmb-bells { transform-origin: 40% 0; animation: xmb-swing 2.6s ease-in-out infinite; }
+.xmb-lid { transform-origin: 50% 100%; animation: xmb-lid 3s ease-in-out infinite; }
+.xmb-rays { transform-origin: 46% 100%; animation: xmb-rays 4s ease-in-out infinite; }
+@keyframes xmb-fall { from { transform: translate3d(0, 0, 0); } 50% { transform: translate3d(var(--sw), calc(var(--xmb-h) * .55), 0); } to { transform: translate3d(0, calc(var(--xmb-h) + 24px), 0); } }
+@keyframes xmb-twinkle { 0%, 100% { opacity: 0; transform: scale(.4) rotate(0); } 45% { opacity: 1; transform: scale(1) rotate(45deg) translateY(-4px); } 70% { opacity: .2; } }
+@keyframes xmb-blink { 0%, 100% { opacity: 1; } 50% { opacity: .08; } }
+@keyframes xmb-wave { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(-50%, 0, 0); } }
+@keyframes xmb-star { 0%, 100% { transform: scale(1) rotate(0); } 50% { transform: scale(1.12) rotate(8deg); } }
+@keyframes xmb-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+@keyframes xmb-swing { 0%, 100% { transform: rotate(-7deg); } 50% { transform: rotate(7deg); } }
+@keyframes xmb-lid { 0%, 100% { transform: translateY(0) rotate(-8deg); } 50% { transform: translateY(-6px) rotate(-12deg); } }
+@keyframes xmb-rays { 0%, 100% { opacity: .65; transform: scale(1); } 50% { opacity: 1; transform: scale(1.06); } }
+@keyframes xmb-shine { 0%, 62% { transform: translateX(0) skewX(-20deg); } 100% { transform: translateX(420%) skewX(-20deg); } }
+/* หยุดเมื่อพ้นจอ/สไลด์ไม่ได้แสดง/แท็บซ่อน */
+.xmb-paused *, .xmb-paused *::after { animation-play-state: paused !important; }
+@media (prefers-reduced-motion: reduce) {
+  .xmb *, .xmb *::after { animation: none !important; transition: none !important; }
+  .xmb-flake:nth-child(n + 9) { display: none; }
+  .xmb-spark { opacity: .8; }
+  .xmb-lights.b { opacity: .5; }
+  .xmb-bg, .xmb-art, .xmb-fx { transform: none !important; }
+}
+
+/* ---------- ใน Event Carousel ---------- */
+.evc-slide.evc-magic { display: block; padding: 0; background: #07291A; min-height: 0; }
+.evc-slide.evc-magic .xmb { position: absolute; inset: 0; min-height: 0; }
+@media (min-width: 700px) { .evc-slide.evc-magic { aspect-ratio: 3 / 1; min-height: 230px; } }
+/* แท็บเล็ต (820): แบนเนอร์ 3:1 สูงพอสำหรับข้อความ */
+@media (min-width: 700px) and (max-width: 1099px) { .evc-slide.evc-magic { aspect-ratio: 2.6 / 1; } }
+
+/* มือถือ / คอนเทนเนอร์แคบ: ภาพประกอบด้านบน ข้อความด้านล่าง */
+@container (max-width: 559px) {
+  .xmb-art { left: 0; bottom: 47%; }
+  .xmb-stage { left: 4%; width: min(72%, calc(var(--xmb-h) * .74)); }
+  .xmb-phone { right: 5%; top: 43%; width: 25%; transform: rotate(4deg); }   /* ใต้ปุ่มเลื่อนสไลด์ (มือถืออยู่ที่ ~20cqw) */
+  .xmb-hub .xmb-phone { top: 14%; }   /* หน้ากิจกรรมไม่มีปุ่มเลื่อนสไลด์ */
+  .xmb-text { width: 100%; justify-content: flex-end; padding: 0 16px 16px; gap: 5px; }
+  .xmb-text::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, transparent 50%, rgba(5, 24, 15, .7) 60%, #05180F 74%); }
+  .xmb-title { font-size: clamp(1.35rem, 8cqw, 1.9rem); }
+  .xmb-title span { display: inline; }
+  .xmb-th { font-size: .92rem; }
+  .xmb-reward { font-size: 1.05rem; padding: 5px 12px; }
+  .xmb-sub { font-size: .8rem; }
+  .xmb-kicker span { font-size: .62rem; }
+}
+.evc-slide.evc-magic { min-height: var(--evc-magic-min, 0); }
+@media (max-width: 699px) { .evc-slide.evc-magic { min-height: 440px; } }
+@media (max-width: 360px) { .evc-slide.evc-magic { min-height: 420px; } }
+
+/* ---------- หน้ากิจกรรมคริสต์มาส ---------- */
+.xmb-host { margin: 0 0 16px; border-radius: 20px; overflow: hidden; box-shadow: 0 12px 30px rgba(0, 0, 0, .3); position: relative; aspect-ratio: 3 / 1; min-height: 240px; }
+.xmb-host[hidden] { display: none; }
+.xmb-host .xmb { position: absolute; inset: 0; min-height: 0; }
+@media (max-width: 699px) { .xmb-host { aspect-ratio: auto; height: 420px; } }
+
+/* ---------- ป๊อปอัปเปิดกล่องของขวัญ ---------- */
+.xmb-gift-card .ev-gift-stage { background: radial-gradient(60% 60% at 50% 55%, rgba(242, 193, 78, .25), transparent 70%); border-radius: 16px; }
+.xmb-gs { background: var(--c, #F2C14E) !important; }
+.xmb-reveal { width: 118px !important; }
+.xmb-reveal img { display: block; width: 100%; height: auto; border-radius: 12px; border: 3px solid #F2C14E; box-shadow: 0 10px 24px rgba(0, 0, 0, .4); }
+.modal-overlay.xmb-modal { z-index: 1400; }   /* เหนือแผงแชทโลก (.gcp-wrap z-index 1200) */
+/* แท็บเล็ต: ปุ่มเลื่อนสไลด์อยู่มุมขวาล่าง — ยกภาพตัวอย่างธีมขึ้นไม่ให้ซ้อนป้าย */
+@media (min-width: 700px) and (max-width: 1099px) { .evc-magic .xmb-phone { width: 19%; top: 5%; } }

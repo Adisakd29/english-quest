@@ -1,0 +1,809 @@
+{
+ "bank": "collocations",
+ "version": 1,
+ "license": "EnglishQuest (เขียนเอง)",
+ "sets": [
+  {
+   "id": "col-daily",
+   "title": "ชีวิตประจำวัน",
+   "titleEn": "Daily Life",
+   "tier": "basic",
+   "items": [
+    {
+     "id": "col-make-the-bed",
+     "phrase": "make the bed",
+     "key": "make",
+     "th": "จัดที่นอน (ปูเตียง)",
+     "example": "I make the bed every morning.",
+     "exampleTh": "ฉันจัดที่นอนทุกเช้า",
+     "blank": "I ___ the bed every morning.",
+     "accept": [
+      "make"
+     ],
+     "wrong": [
+      "do",
+      "put",
+      "take"
+     ],
+     "note": "ใช้ make ไม่ใช่ do"
+    },
+    {
+     "id": "col-do-the-dishes",
+     "phrase": "do the dishes",
+     "key": "do",
+     "th": "ล้างจาน",
+     "example": "Can you do the dishes after dinner?",
+     "exampleTh": "ล้างจานหลังมื้อเย็นได้ไหม",
+     "blank": "Can you ___ the dishes after dinner?",
+     "accept": [
+      "do",
+      "wash"
+     ],
+     "wrong": [
+      "make",
+      "take",
+      "have"
+     ],
+     "note": null
+    },
+    {
+     "id": "col-do-homework",
+     "phrase": "do homework",
+     "key": "do",
+     "th": "ทำการบ้าน",
+     "example": "I do my homework after school.",
+     "exampleTh": "ฉันทำการบ้านหลังเลิกเรียน",
+     "blank": "I ___ my homework after school.",
+     "accept": [
+      "do",
+      "finish"
+     ],
+     "wrong": [
+      "make",
+      "take",
+      "play"
+     ],
+     "note": "ใช้ do your homework ไม่ใช่ make"
+    },
+    {
+     "id": "col-have-breakfast",
+     "phrase": "have breakfast",
+     "key": "have",
+     "th": "กินอาหารเช้า",
+     "example": "We have breakfast at seven.",
+     "exampleTh": "เรากินอาหารเช้าตอนเจ็ดโมง",
+     "blank": "We ___ breakfast at seven.",
+     "accept": [
+      "have",
+      "eat"
+     ],
+     "wrong": [
+      "do",
+      "drink",
+      "give"
+     ],
+     "note": null
+    },
+    {
+     "id": "col-take-a-shower",
+     "phrase": "take a shower",
+     "key": "take",
+     "th": "อาบน้ำ (ฝักบัว)",
+     "example": "I take a shower before bed.",
+     "exampleTh": "ฉันอาบน้ำก่อนนอน",
+     "blank": "I ___ a shower before bed.",
+     "accept": [
+      "take",
+      "have"
+     ],
+     "wrong": [
+      "do",
+      "make",
+      "wash"
+     ],
+     "note": "อังกฤษแบบบริติชนิยม have a shower"
+    },
+    {
+     "id": "col-brush-your-teeth",
+     "phrase": "brush your teeth",
+     "key": "brush",
+     "th": "แปรงฟัน",
+     "example": "Don't forget to brush your teeth.",
+     "exampleTh": "อย่าลืมแปรงฟันนะ",
+     "blank": "Don't forget to ___ your teeth.",
+     "accept": [
+      "brush",
+      "clean"
+     ],
+     "wrong": [
+      "wash",
+      "comb",
+      "sweep"
+     ],
+     "note": null
+    },
+    {
+     "id": "col-catch-the-bus",
+     "phrase": "catch the bus",
+     "key": "catch",
+     "th": "ขึ้นรถเมล์ (ให้ทัน)",
+     "example": "I have to catch the bus at half past seven.",
+     "exampleTh": "ฉันต้องขึ้นรถเมล์ให้ทันตอนเจ็ดโมงครึ่ง",
+     "blank": "I have to ___ the bus at half past seven.",
+     "accept": [
+      "catch",
+      "take",
+      "get"
+     ],
+     "wrong": [
+      "win",
+      "throw",
+      "fold"
+     ],
+     "note": null
+    },
+    {
+     "id": "col-make-a-mistake",
+     "phrase": "make a mistake",
+     "key": "make",
+     "th": "ทำผิดพลาด",
+     "example": "Don't worry if you make a mistake.",
+     "exampleTh": "ไม่ต้องกังวลถ้าทำผิด",
+     "blank": "Don't worry if you ___ a mistake.",
+     "accept": [
+      "make"
+     ],
+     "wrong": [
+      "do",
+      "take",
+      "give"
+     ],
+     "note": "ใช้ make a mistake ไม่ใช่ do a mistake"
+    },
+    {
+     "id": "col-make-friends",
+     "phrase": "make friends",
+     "key": "make",
+     "th": "ผูกมิตร (ได้เพื่อนใหม่)",
+     "example": "It is easy to make friends at a new school.",
+     "exampleTh": "การหาเพื่อนใหม่ที่โรงเรียนใหม่ไม่ยาก",
+     "blank": "It is easy to ___ friends at a new school.",
+     "accept": [
+      "make"
+     ],
+     "wrong": [
+      "do",
+      "take",
+      "play"
+     ],
+     "note": null
+    },
+    {
+     "id": "col-heavy-rain",
+     "phrase": "heavy rain",
+     "key": "heavy",
+     "th": "ฝนตกหนัก",
+     "example": "The match was cancelled because of heavy rain.",
+     "exampleTh": "การแข่งขันถูกยกเลิกเพราะฝนตกหนัก",
+     "blank": "The match was cancelled because of ___ rain.",
+     "accept": [
+      "heavy"
+     ],
+     "wrong": [
+      "big",
+      "thick",
+      "tall"
+     ],
+     "note": "ใช้ heavy rain ไม่ใช่ strong rain"
+    }
+   ],
+   "tierTh": "พื้นฐาน"
+  },
+  {
+   "id": "col-study",
+   "title": "การเรียน",
+   "titleEn": "Study",
+   "tier": "basic",
+   "items": [
+    {
+     "id": "col-take-notes",
+     "phrase": "take notes",
+     "key": "take",
+     "th": "จดโน้ต",
+     "example": "Students take notes during the lecture.",
+     "exampleTh": "นักศึกษาจดโน้ตระหว่างการบรรยาย",
+     "blank": "Students ___ notes during the lecture.",
+     "accept": [
+      "take",
+      "make"
+     ],
+     "wrong": [
+      "do",
+      "give",
+      "catch"
+     ],
+     "note": null
+    },
+    {
+     "id": "col-pass-an-exam",
+     "phrase": "pass an exam",
+     "key": "pass",
+     "th": "สอบผ่าน",
+     "example": "She studied hard to pass the exam.",
+     "exampleTh": "เธอตั้งใจเรียนเพื่อให้สอบผ่าน",
+     "blank": "She studied hard to ___ the exam.",
+     "accept": [
+      "pass"
+     ],
+     "wrong": [
+      "win",
+      "make",
+      "gain"
+     ],
+     "note": "take an exam = เข้าสอบ · pass an exam = สอบผ่าน"
+    },
+    {
+     "id": "col-do-research",
+     "phrase": "do research",
+     "key": "do",
+     "th": "ทำวิจัย (ค้นคว้า)",
+     "example": "We need to do some research before we write the report.",
+     "exampleTh": "เราต้องค้นคว้าก่อนเขียนรายงาน",
+     "blank": "We need to ___ some research before we write the report.",
+     "accept": [
+      "do",
+      "conduct"
+     ],
+     "wrong": [
+      "make",
+      "take",
+      "play"
+     ],
+     "note": null
+    },
+    {
+     "id": "col-pay-attention",
+     "phrase": "pay attention",
+     "key": "pay",
+     "th": "ตั้งใจ (ใส่ใจ)",
+     "example": "Please pay attention to the teacher.",
+     "exampleTh": "โปรดตั้งใจฟังครู",
+     "blank": "Please ___ attention to the teacher.",
+     "accept": [
+      "pay"
+     ],
+     "wrong": [
+      "take",
+      "make",
+      "do"
+     ],
+     "note": null
+    },
+    {
+     "id": "col-make-progress",
+     "phrase": "make progress",
+     "key": "make",
+     "th": "มีความก้าวหน้า",
+     "example": "You are making good progress with your English.",
+     "exampleTh": "ภาษาอังกฤษของคุณก้าวหน้าไปมาก",
+     "blank": "You are ___ good progress with your English.",
+     "accept": [
+      "making"
+     ],
+     "wrong": [
+      "doing",
+      "taking",
+      "giving"
+     ],
+     "note": null
+    },
+    {
+     "id": "col-ask-a-question",
+     "phrase": "ask a question",
+     "key": "ask",
+     "th": "ถามคำถาม",
+     "example": "Can I ask a question about the homework?",
+     "exampleTh": "ขอถามเรื่องการบ้านได้ไหม",
+     "blank": "Can I ___ a question about the homework?",
+     "accept": [
+      "ask"
+     ],
+     "wrong": [
+      "make",
+      "do",
+      "say"
+     ],
+     "note": "ใช้ ask a question ไม่ใช่ make a question"
+    },
+    {
+     "id": "col-give-a-presentation",
+     "phrase": "give a presentation",
+     "key": "give",
+     "th": "นำเสนองาน",
+     "example": "I have to give a presentation tomorrow.",
+     "exampleTh": "พรุ่งนี้ฉันต้องนำเสนองาน",
+     "blank": "I have to ___ a presentation tomorrow.",
+     "accept": [
+      "give",
+      "make",
+      "do"
+     ],
+     "wrong": [
+      "say",
+      "take",
+      "speak"
+     ],
+     "note": null
+    },
+    {
+     "id": "col-attend-a-class",
+     "phrase": "attend a class",
+     "key": "attend",
+     "th": "เข้าเรียน",
+     "example": "She attends an English class every Saturday.",
+     "exampleTh": "เธอเข้าเรียนภาษาอังกฤษทุกวันเสาร์",
+     "blank": "She ___ an English class every Saturday.",
+     "accept": [
+      "attends",
+      "takes",
+      "teaches"
+     ],
+     "wrong": [
+      "assists",
+      "visits",
+      "goes"
+     ],
+     "note": null
+    },
+    {
+     "id": "col-write-an-essay",
+     "phrase": "write an essay",
+     "key": "write",
+     "th": "เขียนเรียงความ",
+     "example": "I have to write an essay about my family.",
+     "exampleTh": "ฉันต้องเขียนเรียงความเกี่ยวกับครอบครัว",
+     "blank": "I have to ___ an essay about my family.",
+     "accept": [
+      "write"
+     ],
+     "wrong": [
+      "make",
+      "do",
+      "say"
+     ],
+     "note": "ใช้ write an essay ไม่ใช่ make an essay"
+    },
+    {
+     "id": "col-get-a-good-grade",
+     "phrase": "get a good grade",
+     "key": "get",
+     "th": "ได้เกรดดี",
+     "example": "She worked hard to get a good grade.",
+     "exampleTh": "เธอทำงานหนักเพื่อให้ได้เกรดดี",
+     "blank": "She worked hard to ___ a good grade.",
+     "accept": [
+      "get",
+      "earn",
+      "receive",
+      "achieve"
+     ],
+     "wrong": [
+      "take",
+      "make",
+      "win"
+     ],
+     "note": null
+    }
+   ],
+   "tierTh": "พื้นฐาน"
+  },
+  {
+   "id": "col-work",
+   "title": "การทำงาน",
+   "titleEn": "Work",
+   "tier": "mid",
+   "items": [
+    {
+     "id": "col-meet-a-deadline",
+     "phrase": "meet a deadline",
+     "key": "meet",
+     "th": "ทำงานเสร็จทันกำหนด",
+     "example": "We worked late to meet the deadline.",
+     "exampleTh": "เราทำงานดึกเพื่อให้ทันกำหนดส่ง",
+     "blank": "We worked late to ___ the deadline.",
+     "accept": [
+      "meet",
+      "make",
+      "hit"
+     ],
+     "wrong": [
+      "win",
+      "do",
+      "take"
+     ],
+     "note": null
+    },
+    {
+     "id": "col-attend-a-meeting",
+     "phrase": "attend a meeting",
+     "key": "attend",
+     "th": "เข้าประชุม",
+     "example": "All staff must attend the meeting.",
+     "exampleTh": "พนักงานทุกคนต้องเข้าประชุม",
+     "blank": "All staff must ___ the meeting.",
+     "accept": [
+      "attend",
+      "join"
+     ],
+     "wrong": [
+      "assist",
+      "visit",
+      "watch"
+     ],
+     "note": "attend ไม่ต้องมี to · assist = ช่วยเหลือ (คนละความหมาย)"
+    },
+    {
+     "id": "col-make-a-phone-call",
+     "phrase": "make a phone call",
+     "key": "make",
+     "th": "โทรศัพท์ (โทรออก)",
+     "example": "I need to make a phone call.",
+     "exampleTh": "ฉันต้องโทรศัพท์หน่อย",
+     "blank": "I need to ___ a phone call.",
+     "accept": [
+      "make"
+     ],
+     "wrong": [
+      "do",
+      "say",
+      "play"
+     ],
+     "note": null
+    },
+    {
+     "id": "col-do-business",
+     "phrase": "do business",
+     "key": "do",
+     "th": "ทำธุรกิจ (ค้าขาย)",
+     "example": "We do business with companies in Japan.",
+     "exampleTh": "เราทำธุรกิจกับบริษัทในญี่ปุ่น",
+     "blank": "We ___ business with companies in Japan.",
+     "accept": [
+      "do"
+     ],
+     "wrong": [
+      "make",
+      "work",
+      "take"
+     ],
+     "note": null
+    },
+    {
+     "id": "col-earn-a-living",
+     "phrase": "earn a living",
+     "key": "earn",
+     "th": "หาเลี้ยงชีพ",
+     "example": "He earns a living as a taxi driver.",
+     "exampleTh": "เขาหาเลี้ยงชีพด้วยการขับแท็กซี่",
+     "blank": "He ___ a living as a taxi driver.",
+     "accept": [
+      "earns",
+      "makes"
+     ],
+     "wrong": [
+      "wins",
+      "takes",
+      "pays"
+     ],
+     "note": null
+    },
+    {
+     "id": "col-take-a-day-off",
+     "phrase": "take a day off",
+     "key": "take",
+     "th": "ลางาน (หยุด 1 วัน)",
+     "example": "I am going to take a day off next Friday.",
+     "exampleTh": "วันศุกร์หน้าฉันจะลาหยุดหนึ่งวัน",
+     "blank": "I am going to ___ a day off next Friday.",
+     "accept": [
+      "take",
+      "have"
+     ],
+     "wrong": [
+      "make",
+      "do",
+      "give"
+     ],
+     "note": null
+    },
+    {
+     "id": "col-run-a-business",
+     "phrase": "run a business",
+     "key": "run",
+     "th": "บริหารกิจการ",
+     "example": "My aunt runs a small business.",
+     "exampleTh": "น้าของฉันบริหารธุรกิจเล็ก ๆ",
+     "blank": "My aunt ___ a small business.",
+     "accept": [
+      "runs",
+      "owns",
+      "manages",
+      "has",
+      "starts"
+     ],
+     "wrong": [
+      "drives",
+      "walks",
+      "plays"
+     ],
+     "note": null
+    },
+    {
+     "id": "col-make-an-appointment",
+     "phrase": "make an appointment",
+     "key": "make",
+     "th": "นัดหมาย",
+     "example": "I'd like to make an appointment with the doctor.",
+     "exampleTh": "ฉันอยากนัดพบแพทย์",
+     "blank": "I'd like to ___ an appointment with the doctor.",
+     "accept": [
+      "make",
+      "book",
+      "schedule",
+      "arrange",
+      "set"
+     ],
+     "wrong": [
+      "do",
+      "take",
+      "put"
+     ],
+     "note": null
+    },
+    {
+     "id": "col-reach-an-agreement",
+     "phrase": "reach an agreement",
+     "key": "reach",
+     "th": "บรรลุข้อตกลง",
+     "example": "The two companies finally reached an agreement.",
+     "exampleTh": "สองบริษัทบรรลุข้อตกลงในที่สุด",
+     "blank": "The two companies finally ___ an agreement.",
+     "accept": [
+      "reached",
+      "made",
+      "signed"
+     ],
+     "wrong": [
+      "arrived",
+      "caught",
+      "won"
+     ],
+     "note": null
+    },
+    {
+     "id": "col-take-responsibility",
+     "phrase": "take responsibility",
+     "key": "take",
+     "th": "รับผิดชอบ",
+     "example": "You need to take responsibility for your work.",
+     "exampleTh": "คุณต้องรับผิดชอบงานของตัวเอง",
+     "blank": "You need to ___ responsibility for your work.",
+     "accept": [
+      "take",
+      "accept"
+     ],
+     "wrong": [
+      "make",
+      "do",
+      "give"
+     ],
+     "note": null
+    }
+   ],
+   "tierTh": "กลาง"
+  },
+  {
+   "id": "col-travel",
+   "title": "การเดินทาง",
+   "titleEn": "Travel",
+   "tier": "mid",
+   "items": [
+    {
+     "id": "col-book-a-room",
+     "phrase": "book a room",
+     "key": "book",
+     "th": "จองห้องพัก",
+     "example": "We booked a room near the beach.",
+     "exampleTh": "เราจองห้องพักใกล้ชายหาด",
+     "blank": "We ___ a room near the beach.",
+     "accept": [
+      "booked",
+      "reserved",
+      "found",
+      "rented",
+      "got",
+      "took"
+     ],
+     "wrong": [
+      "cooked",
+      "ordered",
+      "paid"
+     ],
+     "note": null
+    },
+    {
+     "id": "col-catch-a-flight",
+     "phrase": "catch a flight",
+     "key": "catch",
+     "th": "ขึ้นเครื่องบิน (ให้ทัน)",
+     "example": "I have to catch an early flight tomorrow.",
+     "exampleTh": "พรุ่งนี้ฉันต้องขึ้นเครื่องเที่ยวเช้า",
+     "blank": "I have to ___ an early flight tomorrow.",
+     "accept": [
+      "catch",
+      "take",
+      "get",
+      "book"
+     ],
+     "wrong": [
+      "win",
+      "fold",
+      "drive"
+     ],
+     "note": null
+    },
+    {
+     "id": "col-miss-the-bus",
+     "phrase": "miss the bus",
+     "key": "miss",
+     "th": "ตกรถเมล์ (ไม่ทัน)",
+     "example": "Hurry up, or we'll miss the bus!",
+     "exampleTh": "รีบหน่อย ไม่งั้นจะตกรถเมล์",
+     "blank": "Hurry up, or we'll ___ the bus!",
+     "accept": [
+      "miss"
+     ],
+     "wrong": [
+      "lose",
+      "fail",
+      "drop"
+     ],
+     "note": "ตกรถ = miss ไม่ใช่ lose"
+    },
+    {
+     "id": "col-heavy-traffic",
+     "phrase": "heavy traffic",
+     "key": "heavy",
+     "th": "รถติดมาก",
+     "example": "We were late because of heavy traffic.",
+     "exampleTh": "เรามาสายเพราะรถติดมาก",
+     "blank": "We were late because of ___ traffic.",
+     "accept": [
+      "heavy",
+      "bad"
+     ],
+     "wrong": [
+      "strong",
+      "fat",
+      "tall"
+     ],
+     "note": "ใช้ heavy traffic ไม่ใช่ strong traffic"
+    },
+    {
+     "id": "col-pack-your-bags",
+     "phrase": "pack your bags",
+     "key": "pack",
+     "th": "จัดกระเป๋า",
+     "example": "Pack your bags; we're leaving at six.",
+     "exampleTh": "จัดกระเป๋าได้แล้ว เราจะออกตอนหกโมง",
+     "blank": "___ your bags; we're leaving at six.",
+     "accept": [
+      "pack"
+     ],
+     "wrong": [
+      "make",
+      "do",
+      "cook"
+     ],
+     "note": null
+    },
+    {
+     "id": "col-take-a-trip",
+     "phrase": "take a trip",
+     "key": "take",
+     "th": "ไปเที่ยว (เดินทางไปที่ใดที่หนึ่ง)",
+     "example": "We took a trip to Chiang Mai last summer.",
+     "exampleTh": "หน้าร้อนที่แล้วเราไปเที่ยวเชียงใหม่",
+     "blank": "We ___ a trip to Chiang Mai last summer.",
+     "accept": [
+      "took",
+      "made",
+      "planned"
+     ],
+     "wrong": [
+      "did",
+      "went",
+      "gave"
+     ],
+     "note": null
+    },
+    {
+     "id": "col-take-a-photo",
+     "phrase": "take a photo",
+     "key": "take",
+     "th": "ถ่ายรูป",
+     "example": "Can you take a photo of us?",
+     "exampleTh": "ช่วยถ่ายรูปให้เราหน่อยได้ไหม",
+     "blank": "Can you ___ a photo of us?",
+     "accept": [
+      "take",
+      "snap"
+     ],
+     "wrong": [
+      "make",
+      "do",
+      "draw"
+     ],
+     "note": "ใช้ take a photo ไม่ใช่ make a photo"
+    },
+    {
+     "id": "col-strong-wind",
+     "phrase": "strong wind",
+     "key": "strong",
+     "th": "ลมแรง",
+     "example": "A strong wind blew my umbrella away.",
+     "exampleTh": "ลมแรงพัดร่มของฉันปลิวไป",
+     "blank": "A ___ wind blew my umbrella away.",
+     "accept": [
+      "strong",
+      "sudden",
+      "cold"
+     ],
+     "wrong": [
+      "fat",
+      "tall",
+      "thick"
+     ],
+     "note": null
+    },
+    {
+     "id": "col-make-a-reservation",
+     "phrase": "make a reservation",
+     "key": "make",
+     "th": "จองล่วงหน้า (โต๊ะ ห้อง)",
+     "example": "I'd like to make a reservation for two people.",
+     "exampleTh": "ฉันขอจองสำหรับสองท่าน",
+     "blank": "I'd like to ___ a reservation for two people.",
+     "accept": [
+      "make"
+     ],
+     "wrong": [
+      "do",
+      "give",
+      "put"
+     ],
+     "note": null
+    },
+    {
+     "id": "col-travel-light",
+     "phrase": "travel light",
+     "key": "light",
+     "th": "เดินทางแบบพกของน้อย",
+     "example": "I always travel light, with just one small bag.",
+     "exampleTh": "ฉันเดินทางแบบพกของน้อยเสมอ มีแค่กระเป๋าใบเล็กใบเดียว",
+     "blank": "I always travel ___, with just one small bag.",
+     "accept": [
+      "light"
+     ],
+     "wrong": [
+      "thin",
+      "small",
+      "short"
+     ],
+     "note": null
+    }
+   ],
+   "tierTh": "กลาง"
+  }
+ ]
+}

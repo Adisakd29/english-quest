@@ -1,0 +1,568 @@
+{
+ "corpus": "Word Atlas examples (Wiktionary CC BY-SA) + NLTK Brown/Gutenberg/Reuters/Webtext/MovieReviews/ABC",
+ "words": 8514558,
+ "collocations": {
+  "col-make-the-bed": {
+   "hits": 13,
+   "wrongHits": {
+    "do": 1,
+    "put": 1,
+    "take": 0
+   }
+  },
+  "col-do-the-dishes": {
+   "hits": 7,
+   "wrongHits": {
+    "make": 1,
+    "take": 0,
+    "have": 0
+   }
+  },
+  "col-do-homework": {
+   "hits": 9,
+   "wrongHits": {
+    "make": 0,
+    "take": 0,
+    "play": 0
+   }
+  },
+  "col-have-breakfast": {
+   "hits": 20,
+   "wrongHits": {
+    "do": 1,
+    "drink": 0,
+    "give": 0
+   }
+  },
+  "col-take-a-shower": {
+   "hits": 11,
+   "wrongHits": {
+    "do": 0,
+    "make": 1,
+    "wash": 0
+   }
+  },
+  "col-brush-your-teeth": {
+   "hits": 15,
+   "wrongHits": {
+    "wash": 0,
+    "comb": 0,
+    "sweep": 0
+   }
+  },
+  "col-catch-the-bus": {
+   "hits": 2,
+   "wrongHits": {
+    "win": 0,
+    "throw": 0,
+    "fold": 0
+   }
+  },
+  "col-make-a-mistake": {
+   "hits": 69,
+   "wrongHits": {
+    "do": 0,
+    "take": 0,
+    "give": 0
+   }
+  },
+  "col-make-friends": {
+   "hits": 26,
+   "wrongHits": {
+    "do": 0,
+    "take": 2,
+    "play": 0
+   }
+  },
+  "col-heavy-rain": {
+   "hits": 44,
+   "wrongHits": {
+    "big": 1,
+    "thick": 1,
+    "tall": 0
+   }
+  },
+  "col-take-notes": {
+   "hits": 6,
+   "wrongHits": {
+    "do": 0,
+    "give": 0,
+    "catch": 0
+   }
+  },
+  "col-pass-an-exam": {
+   "hits": 5,
+   "wrongHits": {
+    "win": 0,
+    "make": 0,
+    "gain": 0
+   }
+  },
+  "col-do-research": {
+   "hits": 28,
+   "wrongHits": {
+    "make": 2,
+    "take": 0,
+    "play": 0
+   }
+  },
+  "col-pay-attention": {
+   "hits": 119,
+   "wrongHits": {
+    "take": 0,
+    "make": 0,
+    "do": 0
+   }
+  },
+  "col-make-progress": {
+   "hits": 47,
+   "wrongHits": {
+    "doing": 0,
+    "taking": 0,
+    "giving": 0
+   }
+  },
+  "col-ask-a-question": {
+   "hits": 86,
+   "wrongHits": {
+    "make": 2,
+    "do": 0,
+    "say": 6
+   }
+  },
+  "col-give-a-presentation": {
+   "hits": 2,
+   "wrongHits": {
+    "say": 0,
+    "take": 0,
+    "speak": 0
+   }
+  },
+  "col-attend-a-class": {
+   "hits": 3,
+   "wrongHits": {
+    "assists": 0,
+    "visits": 0,
+    "goes": 0
+   }
+  },
+  "col-write-an-essay": {
+   "hits": 2,
+   "wrongHits": {
+    "make": 0,
+    "do": 0,
+    "say": 0
+   }
+  },
+  "col-get-a-good-grade": {
+   "hits": 3,
+   "wrongHits": {
+    "take": 0,
+    "make": 0,
+    "win": 0
+   }
+  },
+  "col-meet-a-deadline": {
+   "hits": 4,
+   "wrongHits": {
+    "win": 0,
+    "do": 0,
+    "take": 0
+   }
+  },
+  "col-attend-a-meeting": {
+   "hits": 25,
+   "wrongHits": {
+    "assist": 0,
+    "visit": 0,
+    "watch": 0
+   }
+  },
+  "col-make-a-phone-call": {
+   "hits": 7,
+   "wrongHits": {
+    "do": 0,
+    "say": 0,
+    "play": 0
+   }
+  },
+  "col-do-business": {
+   "hits": 63,
+   "wrongHits": {
+    "make": 2,
+    "work": 0,
+    "take": 0
+   }
+  },
+  "col-earn-a-living": {
+   "hits": 2,
+   "wrongHits": {
+    "wins": 0,
+    "takes": 0,
+    "pays": 0
+   }
+  },
+  "col-take-a-day-off": {
+   "hits": 6,
+   "wrongHits": {
+    "make": 0,
+    "do": 0,
+    "give": 1
+   }
+  },
+  "col-run-a-business": {
+   "hits": 17,
+   "wrongHits": {
+    "drives": 0,
+    "walks": 0,
+    "plays": 0
+   }
+  },
+  "col-make-an-appointment": {
+   "hits": 5,
+   "wrongHits": {
+    "do": 0,
+    "take": 0,
+    "put": 0
+   }
+  },
+  "col-reach-an-agreement": {
+   "hits": 70,
+   "wrongHits": {
+    "arrived": 0,
+    "caught": 0,
+    "won": 0
+   }
+  },
+  "col-take-responsibility": {
+   "hits": 17,
+   "wrongHits": {
+    "make": 0,
+    "do": 0,
+    "give": 0
+   }
+  },
+  "col-book-a-room": {
+   "hits": 1,
+   "wrongHits": {
+    "cooked": 0,
+    "ordered": 0,
+    "paid": 0
+   }
+  },
+  "col-catch-a-flight": {
+   "hits": 1,
+   "wrongHits": {
+    "win": 0,
+    "fold": 0,
+    "drive": 0
+   }
+  },
+  "col-miss-the-bus": {
+   "hits": 1,
+   "wrongHits": {
+    "lose": 0,
+    "fail": 0,
+    "drop": 0
+   }
+  },
+  "col-heavy-traffic": {
+   "hits": 9,
+   "wrongHits": {
+    "strong": 1,
+    "fat": 0,
+    "tall": 0
+   }
+  },
+  "col-pack-your-bags": {
+   "hits": 1,
+   "wrongHits": {
+    "make": 0,
+    "do": 0,
+    "cook": 0
+   }
+  },
+  "col-take-a-trip": {
+   "hits": 9,
+   "wrongHits": {
+    "did": 0,
+    "went": 0,
+    "gave": 0
+   }
+  },
+  "col-take-a-photo": {
+   "hits": 4,
+   "wrongHits": {
+    "make": 0,
+    "do": 0,
+    "draw": 0
+   }
+  },
+  "col-strong-wind": {
+   "hits": 26,
+   "wrongHits": {
+    "fat": 0,
+    "tall": 0,
+    "thick": 0
+   }
+  },
+  "col-make-a-reservation": {
+   "hits": 1,
+   "wrongHits": {
+    "do": 0,
+    "give": 0,
+    "put": 0
+   }
+  },
+  "col-travel-light": {
+   "hits": 2,
+   "wrongHits": {
+    "thin": 0,
+    "small": 0,
+    "short": 0
+   }
+  }
+ },
+ "phrasal": {
+  "pv-wake-up": {
+   "hits": 156,
+   "atlasLemma": "wake up",
+   "atlasSenses": 3,
+   "atlasRef": "WA-63d75e7f225e"
+  },
+  "pv-get-up": {
+   "hits": 328,
+   "atlasLemma": "get up",
+   "atlasSenses": 5,
+   "atlasRef": "WA-810ece23b382"
+  },
+  "pv-turn-on": {
+   "hits": 178,
+   "atlasLemma": "turn on",
+   "atlasSenses": 5,
+   "atlasRef": "WA-fd81eda009ef"
+  },
+  "pv-turn-off": {
+   "hits": 100,
+   "atlasLemma": "turn off",
+   "atlasSenses": 5,
+   "atlasRef": "WA-898841648be0"
+  },
+  "pv-turn-down-volume": {
+   "hits": 75,
+   "atlasLemma": "turn down",
+   "atlasSenses": 3,
+   "atlasRef": "WA-6064f8c7bd4c"
+  },
+  "pv-put-on": {
+   "hits": 732,
+   "atlasLemma": "put on",
+   "atlasSenses": 5,
+   "atlasRef": "WA-26abdecedb33"
+  },
+  "pv-take-off-clothes": {
+   "hits": 281,
+   "atlasLemma": "take off",
+   "atlasSenses": 5,
+   "atlasRef": "WA-86c8b80bd9ea"
+  },
+  "pv-look-for": {
+   "hits": 769,
+   "atlasLemma": "look for",
+   "atlasSenses": 1,
+   "atlasRef": "WA-102c46025dff"
+  },
+  "pv-pick-up-lift": {
+   "hits": 503,
+   "atlasLemma": "pick up",
+   "atlasSenses": 5,
+   "atlasRef": "WA-970e1729bad3"
+  },
+  "pv-throw-away": {
+   "hits": 74,
+   "atlasLemma": "throw away",
+   "atlasSenses": 4,
+   "atlasRef": "WA-d293b9071498"
+  },
+  "pv-look-up": {
+   "hits": 221,
+   "atlasLemma": "look up",
+   "atlasSenses": 5,
+   "atlasRef": "WA-c80efd1980b2"
+  },
+  "pv-hand-in": {
+   "hits": 229,
+   "atlasLemma": "hand in",
+   "atlasSenses": 1,
+   "atlasRef": "WA-dbabd25e0bcc"
+  },
+  "pv-go-over": {
+   "hits": 259,
+   "atlasLemma": "go over",
+   "atlasSenses": 5,
+   "atlasRef": "WA-49c7dafa1312"
+  },
+  "pv-figure-out": {
+   "hits": 180,
+   "atlasLemma": "figure out",
+   "atlasSenses": 2,
+   "atlasRef": "WA-5cf6375a0a8c"
+  },
+  "pv-fill-in": {
+   "hits": 92,
+   "atlasLemma": "fill in",
+   "atlasSenses": 5,
+   "atlasRef": "WA-8e5c285d9a8d"
+  },
+  "pv-write-down": {
+   "hits": 44,
+   "atlasLemma": "write down",
+   "atlasSenses": 5,
+   "atlasRef": "WA-1c00f7e10179"
+  },
+  "pv-catch-up": {
+   "hits": 112,
+   "atlasLemma": "catch up",
+   "atlasSenses": 5,
+   "atlasRef": "WA-fcccd28d9b5a"
+  },
+  "pv-give-up": {
+   "hits": 355,
+   "atlasLemma": "give up",
+   "atlasSenses": 5,
+   "atlasRef": "WA-656b3763929f"
+  },
+  "pv-find-out": {
+   "hits": 511,
+   "atlasLemma": "find out",
+   "atlasSenses": 4,
+   "atlasRef": "WA-512bdb2c10bd"
+  },
+  "pv-point-out": {
+   "hits": 233,
+   "atlasLemma": "point out",
+   "atlasSenses": 2,
+   "atlasRef": "WA-55c86d3504be"
+  },
+  "pv-turn-down-offer": {
+   "hits": 75,
+   "atlasLemma": "turn down",
+   "atlasSenses": 3,
+   "atlasRef": "WA-6064f8c7bd4c"
+  },
+  "pv-set-up": {
+   "hits": 553,
+   "atlasLemma": "set up",
+   "atlasSenses": 5,
+   "atlasRef": "WA-bbdd5fb1f0b6"
+  },
+  "pv-carry-out": {
+   "hits": 266,
+   "atlasLemma": "carry out",
+   "atlasSenses": 3,
+   "atlasRef": "WA-1bedddf507dc"
+  },
+  "pv-call-back": {
+   "hits": 40,
+   "atlasLemma": "call back",
+   "atlasSenses": 3,
+   "atlasRef": "WA-0aeb18c85b73"
+  },
+  "pv-put-off": {
+   "hits": 93,
+   "atlasLemma": "put off",
+   "atlasSenses": 5,
+   "atlasRef": "WA-b7ae48df67cd"
+  },
+  "pv-take-over": {
+   "hits": 320,
+   "atlasLemma": "take over",
+   "atlasSenses": 5,
+   "atlasRef": "WA-dc57de4bd53b"
+  },
+  "pv-deal-with": {
+   "hits": 673,
+   "atlasLemma": "deal with",
+   "atlasSenses": 5,
+   "atlasRef": "WA-7314dd5bc134"
+  },
+  "pv-come-up-with": {
+   "hits": 201,
+   "atlasLemma": "come up with",
+   "atlasSenses": 3,
+   "atlasRef": "WA-5ebabf4f4a4a"
+  },
+  "pv-run-out-of": {
+   "hits": 100,
+   "atlasLemma": "run out",
+   "atlasSenses": 5,
+   "atlasRef": "WA-5851537ec3e4"
+  },
+  "pv-follow-up": {
+   "hits": 46,
+   "atlasLemma": "follow up",
+   "atlasSenses": 1,
+   "atlasRef": "WA-b4bd3d4df6b6"
+  },
+  "pv-check-in": {
+   "hits": 44,
+   "atlasLemma": "check in",
+   "atlasSenses": 5,
+   "atlasRef": "WA-55a03db52265"
+  },
+  "pv-check-out": {
+   "hits": 86,
+   "atlasLemma": "check out",
+   "atlasSenses": 5,
+   "atlasRef": "WA-14bcf2380505"
+  },
+  "pv-set-off": {
+   "hits": 118,
+   "atlasLemma": "set off",
+   "atlasSenses": 5,
+   "atlasRef": "WA-337f3b576a25"
+  },
+  "pv-get-on": {
+   "hits": 480,
+   "atlasLemma": "get on",
+   "atlasSenses": 5,
+   "atlasRef": "WA-1b82d6d3a27d"
+  },
+  "pv-get-off": {
+   "hits": 219,
+   "atlasLemma": "get off",
+   "atlasSenses": 5,
+   "atlasRef": "WA-01c357579ef3"
+  },
+  "pv-take-off-plane": {
+   "hits": 281,
+   "atlasLemma": "take off",
+   "atlasSenses": 5,
+   "atlasRef": "WA-86c8b80bd9ea"
+  },
+  "pv-pick-up-person": {
+   "hits": 503,
+   "atlasLemma": "pick up",
+   "atlasSenses": 5,
+   "atlasRef": "WA-970e1729bad3"
+  },
+  "pv-drop-off": {
+   "hits": 43,
+   "atlasLemma": "drop off",
+   "atlasSenses": 5,
+   "atlasRef": "WA-251640ac6f1e"
+  },
+  "pv-look-forward-to": {
+   "hits": 84,
+   "atlasLemma": "look forward to",
+   "atlasSenses": 1,
+   "atlasRef": "WA-6b7d6f8c54cb"
+  },
+  "pv-get-around": {
+   "hits": 61,
+   "atlasLemma": "get around",
+   "atlasSenses": 5,
+   "atlasRef": "WA-7cad0d94eed1"
+  }
+ }
+}
