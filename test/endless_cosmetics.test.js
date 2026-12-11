@@ -286,7 +286,7 @@ test('กรอบรุ่นแรก (เลิกขาย): เจ้าข
   assert.ok(ids.includes('pf_mint') && ids.includes('cf_sakura'), 'เจ้าของเห็นกรอบรุ่นแรกของตัวเอง');
   assert.ok(!ids.includes('pf_sun'), 'ไม่เห็นรุ่นแรกที่ไม่ได้เป็นเจ้าของ');
   assert.strictEqual(mine.body.items.find((x) => x.id === 'pf_mint').source, 'retired');
-  assert.deepStrictEqual(mine.body.equipped, { pframe: 'pf_mint', cframe: 'cf_sakura', pbg: null });
+  assert.deepStrictEqual(mine.body.equipped, { pframe: 'pf_mint', cframe: 'cf_sakura', pbg: null, title: null });   // v1.35.0 + ฉายาจากร้าน
   const theirs = await req('GET', '/api/cosmetics', { token: other.token });
   assert.ok(!theirs.body.items.some((x) => x.source === 'retired'), 'คนอื่นไม่เห็นกรอบรุ่นแรกในร้าน');
   assert.strictEqual((await req('POST', '/api/cosmetics/purchase', { token: other.token, body: { itemId: 'pf_mint' } })).body.code, 'RETIRED');

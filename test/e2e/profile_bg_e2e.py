@@ -57,7 +57,7 @@ async def run(b, w, h):
   if w in (390, 1280): await pg.screenshot(path=f'{OUT}/pbg_default_{w}.png')
   await click(pg, '[data-pbg-open]'); await pg.wait_for_selector('#pbg-panel .pbg-card', timeout=8000)
   cards = await pg.locator('#pbg-panel .pbg-card:not(.pbg-upload)').count()   # v1.33.0 ไม่นับช่องอัปโหลดภาพ
-  ok(cards == 5 and 'กำลังใช้งาน' in await pg.locator('#pbg-panel').inner_text(), f'{tag} แถบเลือก: ค่าเริ่มต้น + 4 ในร้าน ({cards}) · ป้ายกำลังใช้งาน')
+  ok(cards == 7 and 'กำลังใช้งาน' in await pg.locator('#pbg-panel').inner_text(), f'{tag} แถบเลือก: ค่าเริ่มต้น + 6 ในร้าน ({cards}) · ป้ายกำลังใช้งาน')   # v1.35.0 + Christmas Village · Cozy Christmas
   # ตัวอย่างบนหัวโปรไฟล์จริง
   await click(pg, '[data-pbg-pick="pb_night_library"]')
   hb = await hero_bg(pg)

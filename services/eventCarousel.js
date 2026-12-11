@@ -118,7 +118,7 @@ function baseOf(row, season) {
     defaultTitle = `Ranked ${row.name}`; titleEn = season ? season.theme || season.name : row.name; art = 'ranked';
   } else if (id === XMAS_ID) {
     type = 'festival'; start = new Date(row.starts_at).getTime(); end = new Date(row.ends_at).getTime(); route = 'christmas';
-    defaultTitle = 'คริสต์มาสมหัศจรรย์ 2026'; titleEn = 'A Magical Christmas 2026'; art = 'christmas';
+    defaultTitle = 'คริสต์มาสมหัศจรรย์ 2569'; titleEn = 'A Magical Christmas 2026'; art = 'christmas';
   } else if (id === MAGIC_ID) {
     type = 'festival'; start = new Date(row.starts_at).getTime(); end = new Date(row.ends_at).getTime(); route = 'christmas';
     defaultTitle = 'Christmas Magic Words'; titleEn = 'Christmas Magic Words'; art = 'christmas';

@@ -19,7 +19,7 @@ module.exports = [
   { id: 'c2_scholar', name: 'C2 Scholar', nameTh: 'นักปราชญ์ C2', desc: 'จบบทเรียนคำศัพท์ C2 ครบ 3 Unit', icon: 'crown',
     metric: 'c2_units', target: 3, coins: 150, item: 'back_cape_c2' },
   // ป้ายกิจกรรม: มอบตอนรับรางวัลเควสต์ "Festival Champion" (services/eventFestival.js) — metric 'event_badge' ไม่ถูกนับอัตโนมัติ
-  { id: 'halloween_festival_2026', name: 'Halloween Festival Champion 2026', nameTh: 'แชมป์เทศกาลฮาโลวีน 2026', desc: 'ทำเควสต์การเรียนครบใน Halloween Costume Festival 2026', icon: 'award',
+  { id: 'halloween_festival_2026', name: 'Halloween Festival Champion 2026', nameTh: 'แชมป์เทศกาลฮาโลวีน 2569', desc: 'ทำเควสต์การเรียนครบใน Halloween Costume Festival 2026', icon: 'award',
     metric: 'event_badge', target: 1, coins: 0, event: 'halloween-costume-2026' },
   { id: 'loykrathong_festival_2026', name: 'Loy Krathong Festival Champion 2026', nameTh: 'แชมป์เทศกาลลอยกระทง 2569', desc: 'ทำเควสต์การเรียนครบในเทศกาลลอยกระทง 2569', icon: 'award',
     metric: 'event_badge', target: 1, coins: 0, event: 'loykrathong-2026' },

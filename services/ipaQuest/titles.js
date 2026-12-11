@@ -21,7 +21,7 @@ async function equip(userId, id) {
   if (!TITLE_OF[id]) throw new IpaqError('NOT_FOUND', 'ไม่พบฉายานี้', 404);
   const has = (await pool.query('SELECT 1 FROM user_achievements WHERE user_id = $1 AND achievement_id = $2', [userId, id])).rows[0];
   if (!has) throw new IpaqError('LOCKED', 'ยังไม่ได้ปลดล็อกฉายานี้', 403);
-  await pool.query('UPDATE users SET ipa_title = $2 WHERE id = $1', [userId, id]);
+  await pool.query('UPDATE users SET ipa_title = $2, shop_title = NULL WHERE id = $1', [userId, id]);   // v1.35.0 ฉายาติดได้ครั้งละ 1 (ถอดฉายาร้าน)
   return { title: { id, name: TITLE_OF[id] } };
 }
 const nameOf = (id) => TITLE_OF[id] || null;

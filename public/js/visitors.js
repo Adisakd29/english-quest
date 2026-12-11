@@ -83,7 +83,7 @@
   function rowHtml(v) {
     return `<li class="vis-item${v.isNew ? ' is-new' : ''}">${pic(v, 'vis-item-av')}
       <span class="vis-item-main"><span class="vis-item-head"><b class="vis-item-name">${esc(v.username)}</b>${v.isNew ? '<span class="vis-dot" role="img" aria-label="ใหม่"></span>' : ''}</span>
-        ${v.title ? `<small class="vis-item-title">${ICON('award', 'icon icon-xs')} ${esc(v.title)}</small>` : ''}
+        ${v.title ? (v.titleStyle === 'xmas' ? `<small class="vis-item-title title-style-xmas">${ICON('snowflake', 'icon icon-xs')} <span>${esc(v.title)}</span></small>` : `<small class="vis-item-title">${ICON('award', 'icon icon-xs')} ${esc(v.title)}</small>`) : ''}
         <span class="vis-item-chips">${v.level ? `<span class="vis-chip">เลเวล ${fmt(v.level)}</span>` : ''}${v.rank ? `<span class="vis-chip is-rank">${ICON('trophy', 'icon icon-xs')} ${esc(v.rank)}</span>` : ''}${v.friend ? '<span class="vis-chip is-friend">เพื่อน</span>' : ''}</span>
         <small class="vis-item-time">${ICON('clock', 'icon icon-xs')} ${esc(ago(v.lastAt))}${v.count > 1 ? ` · ${fmt(v.count)} ครั้ง` : ''}</small></span>
       <button class="btn btn-secondary btn-sm vis-item-go" type="button" data-vis-go="${Number(v.id)}" aria-label="ดูโปรไฟล์ ${esc(v.username)}">ดูโปรไฟล์</button></li>`;

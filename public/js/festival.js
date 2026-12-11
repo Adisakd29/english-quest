@@ -20,7 +20,7 @@
     claimed: ['รับแล้ว', 'circle-check'], available: ['รับได้วันนี้', 'gift'], tomorrow: ['รับได้พรุ่งนี้', 'clock'],
     upcoming: ['ยังไม่ถึง', 'lock'], expired: ['หมดเวลา', 'hourglass'],
   };
-  const THEME_TH = { 'loykrathong-2026': 'ลอยกระทง 2569', 'halloween-2026': 'ฮาโลวีน 2026', astronomy: 'ดาราศาสตร์' };
+  const THEME_TH = { 'loykrathong-2026': 'ลอยกระทง 2569', 'halloween-2026': 'ฮาโลวีน 2569', astronomy: 'ดาราศาสตร์' };
   const themeName = (id) => THEME_TH[id] || id;
   const fmtTime = (iso) => new Date(iso).toLocaleString('th-TH', { timeZone: 'Asia/Bangkok', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
   const name = (id) => { const it = AV() && AV().itemInfo(id); return it ? (it.nameTh || it.name) : id; };

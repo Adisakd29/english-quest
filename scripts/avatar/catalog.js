@@ -238,6 +238,29 @@ module.exports = [
     ['back_xm26_candycane', 'back', 'Candy Cane Staff', 'ไม้เท้าลูกกวาด', 'rare'],
   ].map(([id, slot, name, nameTh, rarity]) => I(id, slot, name, nameTh, rarity, 0,
     { purchasable: false, eventId: 'christmas-2026', collection: 'christmas26' })),
+  // ---- Christmas Collection 2569 (v1.35.0) — ขายใน Coin Shop เท่านั้น · ช่วงขายถึง 31 ธ.ค. 2569 23:59 น. (แอดมินปรับได้: app_settings xmas2569_shop)
+  //      ซื้อแล้วเป็นของถาวร · โมเดล 3D: scripts/avatar3d/blender/items_xc69.py · 2D: art_xc69.js · กรอบ/พื้นหลัง/ฉายา: config/cosmetics.js
+  ...[
+    ['top_xc69_tee_merry', 'top', 'Merry Christmas Tee', 'เสื้อยืดขาว Merry Christmas', 'uncommon', 160],
+    ['top_xc69_tee_santa', 'top', 'Santa Face Tee', 'เสื้อยืดแดงลายซานต้า', 'uncommon', 220],
+    ['top_xc69_tee_tree', 'top', 'Christmas Tree Tee', 'เสื้อยืดเขียวลายต้นคริสต์มาส', 'uncommon', 180],
+    ['top_xc69_tee_cat', 'top', 'Santa Hat Cat Tee', 'เสื้อยืดครีมลายแมวใส่หมวกซานต้า', 'uncommon', 250],
+    ['top_xc69_tee_snowman', 'top', 'Snowman Tee', 'เสื้อยืดฟ้าลายมนุษย์หิมะ', 'uncommon', 200],
+    ['top_xc69_knit_reindeer', 'top', 'Reindeer Knit Sweater', 'สเวตเตอร์ถักลายกวางเรนเดียร์', 'rare', 420],
+    ['top_xc69_knit_nordic', 'top', 'Christmas Pattern Knit', 'สเวตเตอร์ถักลายคริสต์มาส', 'rare', 450],
+    ['outer_xc69_santa_suit', 'outerwear', 'Santa Suit', 'ชุดซานต้า', 'rare', 550],
+    ['face_xc69_rosy', 'face', 'Rosy Winter Cheeks', 'หน้าแก้มแดงฤดูหนาว', 'common', 120],
+    ['face_xc69_stars', 'face', 'Golden Star Eyes', 'หน้าดวงตาประกายดาวสีทอง', 'uncommon', 180],
+    ['face_xc69_rudolph', 'face', 'Reindeer Nose', 'หน้าจมูกเรนเดียร์', 'uncommon', 150],
+    ['hat_xc69_santa', 'hat', 'Santa Hat', 'หมวกซานต้า', 'uncommon', 240],
+    ['hat_xc69_bell_antlers', 'hat', 'Jingle Antler Headband', 'ที่คาดเขากวางพร้อมกระดิ่ง', 'uncommon', 280],
+    ['hat_xc69_flake_beanie', 'hat', 'Snowflake Knit Beanie', 'หมวกไหมพรมลายเกล็ดหิมะ', 'uncommon', 220],
+    ['acc_xc69_scarf', 'accessory', 'Christmas Scarf', 'ผ้าพันคอคริสต์มาส', 'uncommon', 220],
+    ['acc_xc69_giftbag', 'accessory', 'Gift Box Bag', 'กระเป๋ากล่องของขวัญ', 'rare', 360],
+    ['acc_xc69_bell_necklace', 'accessory', 'Golden Bell Necklace', 'สร้อยกระดิ่งทอง', 'uncommon', 280],
+    ['fx_xc69_snow_aura', 'effect', 'Snowflake Aura', 'ออร่าเกล็ดหิมะ', 'rare', 550],
+    ['fx_xc69_magic', 'effect', 'Christmas Magic', 'Christmas Magic ดาวทองและไฟประดับ', 'epic', 780],
+  ].map(([id, slot, name, nameTh, rarity, price]) => I(id, slot, name, nameTh, rarity, price, { collection: 'xmas2569' })),
 ];
 
 // ธีมคอลเลกชัน (ลำดับที่แสดงในร้าน)
@@ -246,7 +269,8 @@ module.exports.COLLECTIONS = [
   ['sport', 'Sportwear', 'ชุดกีฬา'], ['school', 'School & Campus', 'โรงเรียนและมหาวิทยาลัย'], ['minimal', 'Minimal Fashion', 'มินิมอล'],
   ['vintage', 'Vintage', 'วินเทจ'], ['fantasy', 'Fantasy Adventure', 'แฟนตาซีผจญภัย'], ['cyber', 'Cyber / Techwear', 'ไซเบอร์ / เทคแวร์'],
   ['winter', 'Winter Fashion', 'แฟชั่นฤดูหนาว'], ['summer', 'Summer Fashion', 'แฟชั่นฤดูร้อน'], ['seasonal', 'Seasonal Events', 'เทศกาล'],
-  ['halloween26', 'Halloween Costume Festival 2026', 'เทศกาลชุดฮาโลวีน 2026'],
+  ['halloween26', 'Halloween Costume Festival 2026', 'เทศกาลชุดฮาโลวีน 2569'],
   ['loykrathong26', 'Loy Krathong Festival 2026', 'เทศกาลลอยกระทง 2569'],
-  ['christmas26', 'A Magical Christmas 2026', 'คริสต์มาส 2569'],
+  ['christmas26', 'A Magical Christmas 2026', 'คริสต์มาส 2569 · รางวัลกิจกรรม'],
+  ['xmas2569', 'Christmas Collection 2569', 'คริสต์มาส 2569'],
 ].map(([id, name, nameTh]) => ({ id, name, nameTh }));

@@ -10,6 +10,7 @@ import items_loykrathong as LK
 import items_lkadv as LA
 import items_wear as W
 import items_christmas as XM
+import items_xc69 as XC   # v1.35.0 Christmas Collection 2569 (Coin Shop)
 
 ITEMS = [
     # ---------- HAIR (เดิม 5 + ใหม่ 5) ----------
@@ -187,4 +188,21 @@ ITEMS = [
     ('ACC_XM26Gloves_01', 'acc_xm26_gloves', 'accessory', XM.A_xm_gloves, {}),
     ('SHOE_XM26Boots_01', 'shoes_xm26_boots', 'shoes', XM.S_xm_boots, {'mask': ['foot']}),   # บูทครอบเท้า: ซ่อนเท้า Base แบบเดียวกับบูทเดิม
     ('BACK_XM26CandyCane_01', 'back_xm26_candycane', 'back', XM.K_xm_candycane, {}),
+    # ---------- v1.35.0 Christmas Collection 2569 (Coin Shop · ใบหน้า 3 แบบอยู่ใน build_avatar3d.py FACE_ITEMS) ----------
+    ('TOP_XC69Merry_01', 'top_xc69_tee_merry', 'top', XC.T_xc_merry, {}),
+    ('TOP_XC69Santa_01', 'top_xc69_tee_santa', 'top', XC.T_xc_santa, {}),
+    ('TOP_XC69Tree_01', 'top_xc69_tee_tree', 'top', XC.T_xc_tree, {}),
+    ('TOP_XC69Cat_01', 'top_xc69_tee_cat', 'top', XC.T_xc_cat, {}),
+    ('TOP_XC69Snowman_01', 'top_xc69_tee_snowman', 'top', XC.T_xc_snowman, {}),
+    ('TOP_XC69KnitDeer_01', 'top_xc69_knit_reindeer', 'top', XC.T_xc_knit_reindeer, {}),
+    ('TOP_XC69KnitNordic_01', 'top_xc69_knit_nordic', 'top', XC.T_xc_knit_fairisle, {}),
+    ('OUT_XC69SantaSuit_01', 'outer_xc69_santa_suit', 'outerwear', XC.O_xc_santa_suit, {}),
+    ('HAT_XC69Santa_01', 'hat_xc69_santa', 'hat', XC.C_xc_santa, {}),
+    ('HAT_XC69BellAntlers_01', 'hat_xc69_bell_antlers', 'hat', XC.C_xc_bell_antlers, {}),
+    ('HAT_XC69FlakeBeanie_01', 'hat_xc69_flake_beanie', 'hat', XC.C_xc_flake_beanie, {}),
+    ('ACC_XC69Scarf_01', 'acc_xc69_scarf', 'accessory', XC.A_xc_scarf, {}),
+    ('ACC_XC69GiftBag_01', 'acc_xc69_giftbag', 'accessory', XC.A_xc_giftbag, {}),
+    ('ACC_XC69BellNeck_01', 'acc_xc69_bell_necklace', 'accessory', XC.A_xc_bellneck, {}),
+    ('FX_XC69SnowAura_01', 'fx_xc69_snow_aura', 'effect', XC.E_xc_snow_aura, {}),
+    ('FX_XC69Magic_01', 'fx_xc69_magic', 'effect', XC.E_xc_magic, {}),
 ]

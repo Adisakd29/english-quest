@@ -6,6 +6,7 @@
   ไม่มี endpoint ใดให้หน้าเว็บกำหนดจำนวน Coin หรือราคาเอง · Coin ไม่มีทางเปลี่ยนเป็น EXP / Rank / คะแนน
 */
 const express = require('express');
+const SALE = require('../services/seasonSale');
 const pool = require('../config/db');
 const { authRequired } = require('../middleware/auth');
 const { createLimiter } = require('../utils/rateLimit');
@@ -146,11 +147,16 @@ avatar.get('/shop', wrap('shop', async (req) => {
     coins.wallet(req.userId),
   ]);
   const owned = new Set(inv.rows.map((r) => r.item_id));
-  const known = (c.collections || []).some((x) => x.id === col);
+  // v1.35.0 คอลเลกชันตามเทศกาล: สถานะช่วงขาย · หมดช่วง/ยังไม่เปิด = ซ่อนชิ้นที่ยังไม่มี (ของที่มีแล้วยังเห็น "มีแล้ว")
+  const sales = {};
+  for (const sid of new Set(Object.values(SALE.COLLECTION_SALE))) sales[sid] = await SALE.status(sid);   // eslint-disable-line no-await-in-loop
+  const saleOpen = (it) => { const sid = SALE.saleOfCollection(it.collection); return !sid || !sales[sid] || sales[sid].open; };
+  const collections = (c.collections || []).filter((x) => saleOpen({ collection: x.id }) || c.list.some((it) => it.collection === x.id && owned.has(it.id)));
+  const known = collections.some((x) => x.id === col);
   // เลือกคอลเลกชัน = แสดงทุกหมวดของธีมนั้น (เสื้อ/กางเกง/รองเท้า/เครื่องประดับ) · ไม่เลือก = ตามหมวด
-  const all = c.list.filter((it) => it.active && !it.starter && (it.purchasable || it.achievementId) && (known ? it.collection === col : SECTIONS[section](it)));
-  const items = all.slice((page - 1) * size, page * size).map((it) => ({ ...pub(it), owned: owned.has(it.id) }));
-  return { section, collection: known ? col : null, collections: c.collections || [], sections: Object.keys(SECTIONS), page, size, total: all.length, more: page * size < all.length, items, balance: w.balance };
+  const all = c.list.filter((it) => it.active && !it.starter && (it.purchasable || it.achievementId) && (saleOpen(it) || owned.has(it.id)) && (known ? it.collection === col : SECTIONS[section](it)));
+  const items = all.slice((page - 1) * size, page * size).map((it) => ({ ...pub(it), owned: owned.has(it.id), ...(SALE.saleOfCollection(it.collection) ? { sale: SALE.saleOfCollection(it.collection) } : {}) }));
+  return { section, collection: known ? col : null, collections, sales, sections: Object.keys(SECTIONS), page, size, total: all.length, more: page * size < all.length, items, balance: w.balance };
 }));
 
 avatar.get('/looks', wrap('looks', async (req) => {

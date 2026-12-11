@@ -443,6 +443,42 @@ const IPAF = {
 };
 Object.assign(DESIGNS, IPAF);
 
+/* v1.35.0 Christmas Collection 2569 (Coin Shop) — ออกแบบเอง */
+const XC_BULBS = ['#FF3B4A', '#FFD23A', '#3BC4FF', '#5BE37A', '#FF6BE0'];
+const XC_N = 15;
+function xcBulb(a, r, c, X) {
+  const [x, y] = pt(a, r); const rot = a + 90;
+  return `<g transform="translate(${x} ${y}) rotate(${r2(rot)})"><rect x="-1.25" y="-2.2" width="2.5" height="2" rx=".5" fill="#2E3B33" stroke="#111" stroke-width=".3"/>`
+    + `<path d="M-1.9,0C-2.4,2.4 -1.4,4.6 0,4.9C1.4,4.6 2.4,2.4 1.9,0Z" fill="${X.lin([light(c, 0.55), c, dark(c, 0.3)], 0, 1)}" stroke="${dark(c, 0.5)}" stroke-width=".4"/>`
+    + '<ellipse cx="-.6" cy="1.6" rx=".45" ry=".9" fill="#fff" opacity=".75"/></g>';
+}
+function goldFlake(X, x, y, s, rot = 0) {
+  const g = X.lin(['#FFF8D6', '#F8D45C', '#B07A12']);
+  let arms = '';
+  for (let i = 0; i < 6; i += 1) {
+    arms += `<g transform="rotate(${i * 60})"><path d="M0,0L0,${r2(-s)}" stroke="#7A5410" stroke-width="${r2(s * 0.34)}" stroke-linecap="round"/><path d="M0,0L0,${r2(-s)}M0,${r2(-s * 0.55)}L${r2(s * 0.3)},${r2(-s * 0.82)}M0,${r2(-s * 0.55)}L${r2(-s * 0.3)},${r2(-s * 0.82)}" stroke="${g}" stroke-width="${r2(s * 0.2)}" stroke-linecap="round"/></g>`;
+  }
+  return `<g transform="translate(${r2(x)} ${r2(y)}) rotate(${rot})">${arms}<circle r="${r2(s * 0.22)}" fill="#FFF3B0" stroke="#7A5410" stroke-width=".35"/></g>`;
+}
+const XC69 = {
+  pf_xc69_lights: (X) => {
+    // พวงสนเขียวเข้ม + สายไฟ + หลอดไฟหลากสี 15 ดวง (แอนิเมชัน 'lights' ทำให้กะพริบสลับกลุ่ม)
+    let s = `<circle cx="50" cy="50" r="43" fill="none" stroke="#0B3020" stroke-width="8.6"/><circle cx="50" cy="50" r="43" fill="none" stroke="${X.lin(['#3E9A62', '#1F6A42', '#123F28'])}" stroke-width="7"/>`;
+    for (let a = 0; a < 360; a += 9) { const [x0, y0] = pt(a, 40.2); const [x1, y1] = pt(a + 6, 46.2); s += `<path d="M${x0},${y0}L${x1},${y1}" stroke="${a % 18 ? '#2F8A55' : '#4FB377'}" stroke-width=".8" stroke-linecap="round"/>`; }
+    let d = '';
+    for (let a = 0; a <= 360; a += 6) { const [x, y] = pt(a, 44.4 + Math.sin((a / (360 / XC_N)) * Math.PI * 2) * 1.6); d += `${d ? 'L' : 'M'}${x},${y}`; }
+    s += `<path d="${d}" fill="none" stroke="#1B2620" stroke-width=".8"/>`;
+    for (let i = 0; i < XC_N; i += 1) s += xcBulb((360 / XC_N) * i - 90 + 12, 45.6, XC_BULBS[i % XC_BULBS.length], X);
+    return s + goldFlake(X, 50, 5, 3.2) + twinkle(14, 14, 1.8) + twinkle(86, 86, 1.8);
+  },
+  pf_xc69_goldflake: (X) => {
+    let s = ring(X, METAL.gold, { w: 5.6 }) + pearls(X, 12, '#FFF7DD', 1.05, 15);
+    for (const [a, sz] of [[-90, 7], [-30, 4.8], [30, 4.8], [90, 5.6], [150, 4.8], [210, 4.8]]) { const [x, y] = pt(a, 44.6); s += goldFlake(X, x, y, sz, a); }
+    return s + twinkle(84, 14, 2.6, '#FFF6C8') + twinkle(15, 86, 2.2, '#FFF6C8') + twinkle(12, 20, 1.6, '#FFFFFF');
+  },
+};
+Object.assign(DESIGNS, XC69);
+
 /* v1.33.0 กรอบแอนิเมชัน (SMIL ในตัว symbol — ใช้ได้ทุกที่ที่ <use href="#id">) · ปิดเองเมื่อผู้ใช้ตั้ง "ลดการเคลื่อนไหว" (.pf-anim ใน cosmetics.css)
    sparkle = ประกายวิบวับรอบวง · orbit = แสงวิ่งรอบวง · flicker = เปลวไฟไหว */
 function animLayer(f) {
@@ -459,6 +495,15 @@ function animLayer(f) {
     let t = '';
     for (let a = 12; a < 360; a += 48) t += flameTongue(a, 45, 3.4, 5, '#FFE9A8');
     return `<g class="pf-anim" opacity=".2">${t}<animate attributeName="opacity" values=".15;.75;.3;.65;.15" dur="1.6s" repeatCount="indefinite"/></g>`;
+  }
+  if (f.anim === 'lights') {
+    // หลอดไฟ 2 กลุ่มสว่างสลับกัน (คี่/คู่) + แสงฟุ้งรอบหลอด
+    const grp = (k, begin) => {
+      let g = '';
+      for (let i = k; i < XC_N; i += 2) { const [x, y] = pt((360 / XC_N) * i - 90 + 12, 48); const c = XC_BULBS[i % XC_BULBS.length]; g += `<circle cx="${x}" cy="${y}" r="4.2" fill="${c}" opacity=".45"/><circle cx="${x}" cy="${y}" r="1.6" fill="#FFFFFF" opacity=".9"/>`; }
+      return `<g opacity="0">${g}<animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;.15;.45;.6;1" dur="1.8s" begin="${begin}s" repeatCount="indefinite"/></g>`;
+    };
+    return `<g class="pf-anim">${grp(0, 0)}${grp(1, 0.9)}</g>`;
   }
   throw new Error(`ไม่รู้จักแอนิเมชัน ${f.anim}`);
 }

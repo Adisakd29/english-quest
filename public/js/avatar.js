@@ -49,7 +49,8 @@
   let catP = null;
   function loadCatalog(force = false) {
     if (!force && catP) return catP;
-    catP = api('/avatar/catalog').then((c) => {
+    // v1.35.1: force = ข้าม HTTP cache (max-age=60) ด้วย query ใหม่ — เดิมแอดมินเพิ่มชิ้นใหม่แล้วลองสวมไม่ขึ้นภาพนานสูงสุด 60 วินาที
+    catP = api(force ? `/avatar/catalog?fresh=${Date.now()}` : '/avatar/catalog').then((c) => {
       S.cat = c.items; S.byId = Object.fromEntries(c.items.map((x) => [x.id, x]));
       return S.cat;
     }).catch((e) => { catP = null; throw e; });
@@ -291,6 +292,7 @@
   function setBalance(n) {
     if (n === null || n === undefined) return;
     S.balance = n;
+    if (window.EQXmasShop && window.EQXmasShop.setBalance) window.EQXmasShop.setBalance(n);
     document.querySelectorAll('[data-coin-balance]').forEach((el) => { el.textContent = fmt(n); });
     const chip = document.getElementById('hud-coins');
     if (chip) { chip.classList.remove('hidden'); chip.setAttribute('aria-label', `Coin ${fmt(n)} — เปิดร้านค้า`); }
@@ -773,7 +775,7 @@
   // =====================================================================
   // Shop (#/shop)
   // =====================================================================
-  const SH = { section: 'featured', collection: '', collections: [], items: [], page: 1, more: false, preview: null, total: 0, stage: null };
+  const SH = { section: 'featured', collection: '', collections: [], items: [], page: 1, more: false, preview: null, total: 0, stage: null, sales: {} };
   async function openShop() {
     const el = root('shop');
     App().showScreen('screen-shop'); setHash('shop');
@@ -784,15 +786,20 @@
   async function loadShop(page) {
     const r = await api(`/avatar/shop?section=${SH.section}&page=${page}&size=24${SH.collection ? `&collection=${encodeURIComponent(SH.collection)}` : ''}`);
     SH.collections = r.collections || [];
+    SH.sales = r.sales || {};   // v1.35.0 ช่วงขายคอลเลกชันตามเทศกาล (จากเซิร์ฟเวอร์)
+    if (SH.collection && !SH.collections.some((c) => c.id === SH.collection)) SH.collection = '';
     SH.items = page === 1 ? r.items : SH.items.concat(r.items);
     SH.page = page; SH.more = r.more; SH.total = r.total; setBalance(r.balance);
+    // v1.35.1: ร้านมีชิ้นที่แคตตาล็อกในเครื่องยังไม่รู้จัก (เพิ่งเพิ่ม) → โหลดแคตตาล็อกใหม่ ไม่งั้นลองสวมแล้วไม่เห็นชิ้นนั้น
+    if (S.byId && r.items.some((it) => !S.byId[it.id])) await loadCatalog(true).catch(() => {});
   }
   function renderShop(el) {
     if (SH.stage) SH.stage.dispose();
     el.innerHTML = `${topBar('ร้านค้า', 'ของตกแต่งเท่านั้น — เห็นหน้าตาและราคาก่อนซื้อเสมอ · ไม่มีกล่องสุ่ม · ไม่ใช้เงินจริง', {
       right: `<button class="coin-btn" type="button" data-av-nav="coins" aria-label="Coin ${fmt(S.balance)} — ดูประวัติ Coin">${coinChip()}</button>` })}
       <button class="home-link cos-shop-link" type="button" data-av-nav="frames">${ICON('frame')}<span><b>ใหม่! กรอบโปรไฟล์และกรอบแชท</b><small>แต่งรูปโปรไฟล์และฟองแชท · รางวัลทุก 10 เลเวล</small></span>${ICON('chevron-right')}</button>
-      <button class="home-link cos-shop-link pbg-shop-link" type="button" data-pbg-shop>${ICON('image')}<span><b>ใหม่! พื้นหลังโปรไฟล์</b><small>ห้องสมุดยามค่ำคืน · เมืองนีออน · ท้องฟ้าเหนือเมฆ · ป่าหิ่งห้อย — ซื้อด้วย Coin</small></span>${ICON('chevron-right')}</button>
+      <button class="home-link cos-shop-link pbg-shop-link" type="button" data-pbg-shop>${ICON('image')}<span><b>ใหม่! พื้นหลังโปรไฟล์</b><small>ใหม่: Christmas Village · Cozy Christmas · ห้องสมุดยามค่ำคืน · เมืองนีออน · ท้องฟ้าเหนือเมฆ · ป่าหิ่งห้อย — ซื้อด้วย Coin</small></span>${ICON('chevron-right')}</button>
+      <div id="sh-xmas-banner"></div>
       <div class="sh-layout">
         <aside class="sh-preview" id="sh-preview" aria-label="ตัวอย่าง">
           <div class="sh-stage-head">${viewToggle(want3D())}</div>
@@ -803,8 +810,10 @@
         <section class="sh-main">
           <nav class="sh-tabs" aria-label="หมวดร้านค้า"><div class="sh-tabs-scroll" id="sh-tabs"></div></nav>
           <nav class="sh-tabs sh-cols" aria-label="คอลเลกชัน (ธีมชุด)"><div class="sh-tabs-scroll" id="sh-cols"></div></nav>
+          <div id="sh-xmas-head"></div>
           <div class="sh-grid" role="list" id="sh-grid"></div>
           <div id="sh-more"></div>
+          <div id="sh-xmas-cos" class="xs-cos"></div>
           <p class="sh-note">${ICON('info', 'icon icon-xs')} ของตกแต่งไม่มีผลต่อ EXP · Rank · คะแนน หรือความสามารถใด ๆ · Coin ได้จากการเรียนเท่านั้น <button class="link-btn" type="button" data-av-nav="coins">วิธีได้ Coin</button></p>
         </section>
       </div>`;
@@ -911,6 +920,19 @@
     el.querySelector('#sh-cols').innerHTML = SH.collections.length ? `<span class="sh-cols-label">${ICON('layers', 'icon icon-xs')} ธีม:</span>` + SH.collections.map((c) => `<button type="button" class="chip-btn${SH.collection === c.id ? ' active' : ''}" data-collection="${esc(c.id)}" aria-pressed="${SH.collection === c.id}" title="${esc(c.name)}">${esc(c.nameTh || c.name)}</button>`).join('') : '';
     el.querySelector('#sh-grid').innerHTML = SH.items.map(shopCard).join('') || '<p class="av-empty">ยังไม่มีของในหมวดนี้</p>';
     el.querySelector('#sh-more').innerHTML = SH.more ? '<button class="btn btn-secondary sh-more" type="button" data-more>โหลดเพิ่ม</button>' : '';
+    // v1.35.0 Christmas Collection 2569: แบนเนอร์ (เฉพาะช่วงขาย) + ของตกแต่งโปรไฟล์เมื่อเลือกคอลเลกชันนี้
+    const X = window.EQXmasShop;
+    if (X) {
+      const sale = SH.sales[X.SALE_ID];
+      const on = SH.collection === X.SALE_ID;
+      const bn = el.querySelector('#sh-xmas-banner');
+      const html = X.bannerHtml(sale, on);
+      if (bn.dataset.html !== html) { bn.innerHTML = html; bn.dataset.html = html; }
+      el.querySelector('#sh-xmas-head').innerHTML = on ? `<h2 class="xs-h2">${ICON('shirt', 'icon icon-sm')} ชุดและเครื่องประดับอวาตาร์ <small>${SH.total} ชิ้น · กด "ลองสวม" ดูบนตัวละครของคุณก่อนซื้อ</small></h2>` : '';
+      const box = el.querySelector('#sh-xmas-cos');
+      if (on && box.dataset.on !== '1') { box.dataset.on = '1'; X.render(box, { onBalance: (b) => setBalance(b) }); }
+      else if (!on && box.dataset.on === '1') { box.dataset.on = ''; box.innerHTML = ''; }
+    }
   }
   function buyButton(it) {
     const st = itemState(it);
@@ -1173,7 +1195,7 @@
     el.innerHTML = `${userBack()}<h1 class="page-title">${esc(p.username)}</h1>
       <div class="up-head up-banner${p.profileBg ? ' has-pbg' : ''}"${p.profileBg ? ` data-pbg="${esc(p.profileBg)}"` : ''}><span class="up-pic" data-pf-uid="${Number(p.id)}">${userPic(p)}</span>
         <div class="up-meta"><h2 class="up-name">${esc(p.username)}</h2>
-          ${p.title ? `<p class="up-title">${ICON('award', 'icon icon-xs')} ${esc(p.title)}</p>` : ''}
+          ${p.title ? (p.titleStyle === 'xmas' ? `<p class="up-title title-style-xmas">${ICON('snowflake', 'icon icon-xs')} <span>${esc(p.title)}</span>${ICON('sparkles', 'icon icon-xs title-spark')}</p>` : `<p class="up-title">${ICON('award', 'icon icon-xs')} ${esc(p.title)}</p>`) : ''}
           <p class="up-chips">${rel ? `<span class="av-state st-equipped">${esc(rel)}</span>` : ''}
           ${p.fields && p.fields.level ? `<span class="profile-level">เลเวล ${p.fields.level.level}</span>` : ''}
           ${p.fields && p.fields.rank && p.fields.rank[0] ? `<span class="up-rank">${ICON('trophy', 'icon icon-xs')} ${esc(p.fields.rank[0].label)}</span>` : ''}</p></div>

@@ -129,7 +129,7 @@ const FESTIVAL = {
   retired: true,   // เลิกแสดงในแอป (v1.10.2) — ดูหมายเหตุที่ halloween-2026
   kind: 'festival',
   name: 'HALLOWEEN COSTUME FESTIVAL 2026',
-  nameTh: 'เทศกาลชุดฮาโลวีน 2026',
+  nameTh: 'เทศกาลชุดฮาโลวีน 2569',
   startsAt: env('EVENT_HCF_2026_START', '2026-10-24T00:00:00+07:00'),
   endsAt: env('EVENT_HCF_2026_END', '2026-11-01T00:00:00+07:00'),
   endsLabel: '31 ตุลาคม 2569 เวลา 23:59:59 น.',
@@ -285,10 +285,10 @@ EVENTS.push(LK_ADVENTURE);
 
 // ธีมพิเศษที่ต้องปลดล็อก (ธีมทั่วไป system/light/dark/cute ใช้ได้ทุกคน)
 const PREMIUM_THEMES = {
-  'halloween-2026': { id: 'halloween-2026', css: 'halloween', name: 'ฮาโลวีน 2026', source: 'halloween-2026', unlockTh: 'รางวัลจากกิจกรรม HALLOWEEN NIGHT 2026' },
+  'halloween-2026': { id: 'halloween-2026', css: 'halloween', name: 'ฮาโลวีน 2569', source: 'halloween-2026', unlockTh: 'รางวัลจากกิจกรรม HALLOWEEN NIGHT 2026' },
   // ของขวัญถึงแรงค์สูงสุด "ราชสีห์แสงเหนือ" (โหมดคำศัพท์หรือแกรมม่าก็ได้) — services/ranked/matchService.js
   astronomy: { id: 'astronomy', css: 'astronomy', name: 'ดาราศาสตร์', source: 'ranked:aurora-lion', unlockTh: 'ไปถึงแรงค์สูงสุด ราชสีห์แสงเหนือ ใน Ranked (โหมดใดก็ได้)' },
-  'christmas-2026': { id: 'christmas-2026', css: 'christmas', name: 'คริสต์มาส 2026', source: 'christmas-2026', unlockTh: 'รางวัลกิจกรรม Christmas Magic Words: พิมพ์คำอวยพรที่มีคำว่า "Merry Christmas" ในแชทโลกช่วงคริสต์มาส 2569' },   // v1.33.0
+  'christmas-2026': { id: 'christmas-2026', css: 'christmas', name: 'คริสต์มาส 2569', source: 'christmas-2026', unlockTh: 'รางวัลกิจกรรม Christmas Magic Words: พิมพ์คำอวยพรที่มีคำว่า "Merry Christmas" ในแชทโลกช่วงคริสต์มาส 2569' },   // v1.33.0
   'loykrathong-2026': { id: 'loykrathong-2026', css: 'loykrathong', name: 'ลอยกระทง 2569', source: 'loykrathong-2026', unlockTh: 'รางวัลเควสต์ "ฟังเรื่องลอยกระทง" ในเทศกาลลอยกระทง 2569 (18–25 พ.ย. 2569)' },
 };
 const FREE_THEMES = ['system', 'light', 'dark', 'cute'];

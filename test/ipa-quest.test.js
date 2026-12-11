@@ -163,7 +163,8 @@ test('ข้อฟัง: เมื่อไม่มีเสียงอ่า
   const q = Q.G.word2ipa(Q.makeCtx('gb', {}), { sound: 'oh' });
   const pub = Q.publicQ(q, 0);
   assert.ok(!('answer' in pub) && !('explain' in pub) && !('reveal' in pub));
-  assert.ok(q.options.every((o) => !o.text.includes('ɑːr')), 'gb ไม่มี r หลังสระ');
+  // r ก่อนสระ (เช่น /ˈsɑːri/) ออกเสียงได้ในสำเนียงบริติช — ห้ามเฉพาะ r ที่ไม่มีสระตามหลัง (แก้เทสต์ที่สุ่มพลาด ~4% ใน v1.35.0)
+  assert.ok(q.options.every((o) => !/ɑːr(?![aeiouɪʊəɛæɒɔʌɜ])/.test(o.text)), 'gb ไม่มี r หลังสระ (ที่ไม่มีสระตาม)');
 });
 
 test('ค่าเริ่มต้นเผยแพร่ทันที · เปิดโหมดต้องอนุมัติได้ · สิทธิ์ผู้ดูแล', async () => {
@@ -202,8 +203,9 @@ test('รอบบทเรียน: ไม่ส่งเฉลย · Resume �
   assert.strictEqual(r.body.code, 'LOCKED');
   r = await req('POST', '/api/ipa-quest/lesson/c1-1', { token: u.token, body: {} });
   assert.strictEqual(r.status, 200);
-  const txt = JSON.stringify(r.body);
-  assert.ok(!txt.includes('"answer"') && !txt.includes('"explain"') && !txt.includes('answerSeq'), 'ไม่ส่งเฉลย');
+  // ตรวจชื่อ key จริง (ไม่ใช่ข้อความ — คำตัวอย่างอาจเป็นคำว่า "explain" ได้ ทำให้เทสต์เดิมสุ่มพลาด · แก้ใน v1.35.0)
+  const pkeys = new Set(); (function walk(o) { if (o && typeof o === 'object') for (const [k, v] of Object.entries(o)) { pkeys.add(k); walk(v); } }(r.body));
+  assert.ok(!pkeys.has('answer') && !pkeys.has('explain') && !pkeys.has('answerSeq'), 'ไม่ส่งเฉลย');
   const again = await req('POST', '/api/ipa-quest/lesson/c1-1', { token: u.token, body: {} });
   assert.strictEqual(again.body.id, r.body.id); assert.strictEqual(again.body.resumed, true);
   const id = r.body.id; const d = await runData(id);

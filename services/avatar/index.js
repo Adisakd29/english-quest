@@ -7,6 +7,7 @@ const crypto = require('crypto');
 const pool = require('../../config/db');
 const coins = require('../coins');
 const { SLOTS, REQUIRED_SLOTS, getCatalog, readModels } = require('./catalog');
+const SALE = require('../seasonSale');
 const { HEX, ROLES } = require('../../config/avatarColors');
 
 class AvatarError extends Error {
@@ -296,6 +297,9 @@ function _setFailAfterDebit(v) { failAfterDebit = Boolean(v); }
 async function purchase(userId, itemId) {
   if (typeof itemId !== 'string' || !/^[a-z0-9_]{2,40}$/.test(itemId)) throw new AvatarError('NO_ITEM', 'ไม่พบของชิ้นนี้', 404);
   await ensureUser(userId);
+  // v1.35.0 คอลเลกชันตามเทศกาล (เช่น Christmas Collection 2569): ซื้อได้เฉพาะในช่วงขาย — ตรวจฝั่งเซิร์ฟเวอร์ (ของที่มีแล้วยังใช้ได้ถาวร)
+  const sale = SALE.saleOfCollection(((await getCatalog()).byId[itemId] || {}).collection);
+  if (sale) await SALE.assertOpen(sale, (code, msg, st) => new AvatarError(code, msg, st));
   const client = await pool.connect();
   try {
     await client.query('BEGIN');

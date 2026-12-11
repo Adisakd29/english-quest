@@ -57,6 +57,8 @@ def diff(a, b):
 async def stage(page, i=0):
     return await page.evaluate(f"()=>{{const s=EQAvatar._stages().filter(x=>document.contains(x.box)&&x.box.offsetParent);const v=s[{i}]&&s[{i}].v;return v?{{view:v.view(),slots:v.slots(),stats:v.stats()}}:null}}")
 async def drag(page, sel, dx):
+    # v1.35.1: เลื่อนเวทีให้อยู่ในจอก่อนลาก (หลังกดเลือกชิ้นในรายการ หน้าเลื่อนลง — เมาส์จริงลากนอกจอไม่ได้ ผลเดิมคือมุมกล้องไม่ขยับ)
+    await page.locator(f'{sel} canvas').scroll_into_view_if_needed(); await page.wait_for_timeout(150)
     box = await page.locator(f'{sel} canvas').bounding_box()
     x0, y0 = box['x'] + box['width'] / 2, box['y'] + box['height'] / 2
     if MOBILE:   # นิ้ว: Pointer Events แบบ touch (เหมือน iPhone/Android)
@@ -181,7 +183,7 @@ async def main():
         await page.click(f'[data-preview="{iid}"]'); await page.wait_for_timeout(900)
         note = await page.inner_text('#sh-3d-note')
         s2d = await page.evaluate(f"()=>{{const st=document.querySelector('#sh-stage');return [st.querySelector('canvas')?1:0, [...st.querySelectorAll('image')].some(i=>i.getAttribute('href').includes('/api/avatar/asset/'))]}}")
-        check('2D เท่านั้น' in note and s2d[0] == 0 and s2d[1], f'ไม่มี 3D: แจ้ง "{note}" + เปิด Preview 2D ที่สวมชิ้นนั้นจริง')
+        check('2D เท่านั้น' in note and s2d[0] == 0 and s2d[1], f'ไม่มี 3D: แจ้ง "{note}" + เปิด Preview 2D ที่สวมชิ้นนั้นจริง ({s2d})')
         await page.click('[data-cancel-preview]'); await page.wait_for_timeout(1500)
         check(await page.locator('#sh-stage canvas').count() == 1, 'ยกเลิกแล้วกลับเป็น 3D')
         psql(f"DELETE FROM avatar_items WHERE id = '{iid}'"); psql(f"UPDATE users SET role = 'user' WHERE id = {uid}")
@@ -218,7 +220,7 @@ async def main():
         await drag(page, '#av-stage', 160); yaw_r = (await stage(page))['view']['yaw']
         await page.click('#screen-avatar [data-a3="reset"]', force=True); await page.wait_for_timeout(300)
         st2 = await stage(page)
-        check(st2['slots'].get('hair') == draft_hair and draft_hair != hair and abs(st2['view']['yaw'] - yaw_r) > 0.3, 'Reset กล้อง: มุมกลับที่เดิม แต่ชุดที่กำลังแต่งไม่เปลี่ยน')
+        check(st2['slots'].get('hair') == draft_hair and draft_hair != hair and abs(st2['view']['yaw'] - yaw_r) > 0.3, f'Reset กล้อง: มุมกลับที่เดิม แต่ชุดที่กำลังแต่งไม่เปลี่ยน (hair {hair}→{draft_hair}→{st2["slots"].get("hair")} · yaw {yaw_r:.2f}→{st2["view"]["yaw"]:.2f})')
         await drag(page, '#av-stage', 160); yaw_r = (await stage(page))['view']['yaw']
         await page.click('#av-reset', force=True); await page.wait_for_timeout(1500)
         st2 = await stage(page)
@@ -234,6 +236,11 @@ async def main():
         check(await page.locator('[data-preset-use="2"] img').count() == 1 and 'ชุดทดสอบ' in await page.inner_text('#av-presets'), 'Preset + ภาพตัวอย่าง คงอยู่หลัง reload')
         check(await page.locator('[data-preset-use="1"]').is_disabled() and await page.locator('[data-preset-use="3"]').is_disabled(), 'ช่องที่ยังว่าง (1, 3) กดใส่ไม่ได้')
         # ---------- Ranked Lobby -> โปรไฟล์ ----------
+        # v1.35.1: Lobby แสดง "ผู้เล่นคนอื่นในซีซันนี้" — ฐานข้อมูล dev อาจยังไม่มีใครแข่งในซีซันปัจจุบัน (ซีซันเปลี่ยนตามเวลา)
+        # → สร้างผู้เล่นอีกบัญชีที่แข่งแล้ว 1 เกมในซีซันนี้ (ข้อมูลทดสอบบน DB dev เท่านั้น) แทนการพึ่งข้อมูลที่บังเอิญมีอยู่
+        rk_name = 'rkp%d' % random.randint(1000, 999999)
+        await page.evaluate(REG, rk_name)
+        psql(f"INSERT INTO ranked_profiles (user_id, season_id, mode, wins, quest_rating) SELECT u.id, s.id, 'vocab', 1, 120 FROM users u, ranked_seasons s WHERE u.username = '{rk_name}' AND s.is_active ON CONFLICT DO NOTHING")
         await page.evaluate("()=>EQApp.navigateTo('ranked')"); await page.wait_for_timeout(3500)
         if await page.locator('#rk-tutorial-ov').count():   # ผู้เล่นใหม่: ปิดหน้าสอนเล่นก่อน (เหมือนผู้ใช้จริง)
             await page.evaluate("()=>document.getElementById('rk-tutorial-ov').remove()")

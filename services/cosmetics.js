@@ -14,11 +14,13 @@ const C = require('../config/cosmetics');
 class CosmeticError extends Error {
   constructor(code, message, status = 400) { super(message); this.code = code; this.status = status; }
 }
-const KIND_COL = { pframe: 'profile_frame', cframe: 'chat_frame', pbg: 'profile_bg' };   // v1.32.0 pbg = พื้นหลังโปรไฟล์
-const KIND_TH = { pframe: 'กรอบโปรไฟล์', cframe: 'กรอบแชท', pbg: 'พื้นหลังโปรไฟล์' };
+const KIND_COL = { pframe: 'profile_frame', cframe: 'chat_frame', pbg: 'profile_bg', title: 'shop_title' };   // v1.32.0 pbg = พื้นหลังโปรไฟล์ · v1.35.0 title = ฉายาจากร้าน
+const KIND_TH = { pframe: 'กรอบโปรไฟล์', cframe: 'กรอบแชท', pbg: 'พื้นหลังโปรไฟล์', title: 'ฉายา' };
+const SALE = require('./seasonSale');
 
 function publicItem(f) {
-  return { id: f.id, kind: f.kind, nameTh: f.nameTh, rarity: f.rarity, rarityTh: C.RARITY_TH[f.rarity], source: f.source, price: f.price, level: f.level || null, col: f.col || null, ...(f.kind === 'pbg' ? { img: f.img, pos: f.pos } : {}) };
+  return { id: f.id, kind: f.kind, nameTh: f.nameTh, rarity: f.rarity, rarityTh: C.RARITY_TH[f.rarity], source: f.source, price: f.price, level: f.level || null, col: f.col || null,
+    ...(f.sale ? { sale: f.sale } : {}), ...(f.kind === 'pbg' ? { img: f.img, pos: f.pos } : {}), ...(f.kind === 'title' ? { style: f.style || null } : {}), ...(f.anim ? { anim: f.anim } : {}) };
 }
 
 async function levelOf(userId, db = pool) {
@@ -31,19 +33,24 @@ async function levelOf(userId, db = pool) {
 async function catalog(userId) {
   const [own, me, w] = await Promise.all([
     pool.query('SELECT item_id, via, acquired_at FROM user_cosmetics WHERE user_id = $1', [userId]),
-    pool.query('SELECT exp, profile_frame, chat_frame, profile_bg, ranked_title, raid_title, ipa_title FROM users WHERE id = $1', [userId]),
+    pool.query('SELECT exp, profile_frame, chat_frame, profile_bg, ranked_title, raid_title, ipa_title, shop_title FROM users WHERE id = $1', [userId]),
     coins.wallet(userId),
   ]);
+  const sales = {};
+  for (const id of new Set(C.ALL.filter((f) => f.sale).map((f) => f.sale))) sales[id] = await SALE.status(id);   // eslint-disable-line no-await-in-loop
   const owned = new Map(own.rows.map((r) => [r.item_id, r]));
   const u = me.rows[0] || {};
   const level = getLevelInfo(Number(u.exp || 0)).level;
   return {
     level,
     balance: w.balance,
-    equipped: { pframe: u.profile_frame || null, cframe: u.chat_frame || null, pbg: u.profile_bg && C.BY_ID[u.profile_bg] ? u.profile_bg : null },
+    equipped: { pframe: u.profile_frame || null, cframe: u.chat_frame || null, pbg: u.profile_bg && C.BY_ID[u.profile_bg] ? u.profile_bg : null,
+      title: u.shop_title && C.BY_ID[u.shop_title] ? u.shop_title : null },
     title: require('./privacy').titleOf(u),   // v1.33.0 ฉายาที่สวม (แสดงใต้ชื่อบนหัวโปรไฟล์)
-    // รุ่นแรกที่เลิกขาย: แสดงเฉพาะคนที่มีอยู่แล้ว
-    items: C.ALL.filter((f) => (f.source !== 'retired' && f.source !== 'event') || owned.has(f.id))
+    titleStyle: require('./privacy').titleStyleOf(u),   // v1.35.0 ตกแต่งตัวอักษรฉายา (เช่น 'xmas')
+    sales,
+    // รุ่นแรกที่เลิกขาย: แสดงเฉพาะคนที่มีอยู่แล้ว · v1.35.0 ของช่วงเทศกาลที่หมด/ยังไม่เปิดขาย: แสดงเฉพาะคนที่มี
+    items: C.ALL.filter((f) => ((f.source !== 'retired' && f.source !== 'event') && !(f.sale && sales[f.sale] && !sales[f.sale].open)) || owned.has(f.id))
       .map((f) => ({ ...publicItem(f), owned: owned.has(f.id), via: owned.has(f.id) ? owned.get(f.id).via : null })),
   };
 }
@@ -55,6 +62,7 @@ async function purchase(userId, itemId) {
   if (f.source === 'retired') throw new CosmeticError('RETIRED', 'กรอบนี้เลิกขายแล้ว', 403);
   if (f.source === 'event') throw new CosmeticError('EVENT_ONLY', f.event === 'raid-boss' ? 'กรอบนี้ได้จากการร่วมล้มบอส World Raid เท่านั้น' : f.event === 'ipa-quest' ? 'กรอบนี้ได้จาก Achievement ใน IPA Quest เท่านั้น' : 'กรอบนี้ได้จากกิจกรรมคริสต์มาสเท่านั้น (แลกด้วย Snowflake Token)', 403);
   if (f.source !== 'shop' || !(f.price > 0)) throw new CosmeticError('LEVEL_ONLY', `กรอบนี้ได้จากรางวัลเลเวล ${f.level} เท่านั้น ซื้อไม่ได้`, 403);
+  if (f.sale) await SALE.assertOpen(f.sale, (code, msg, st) => new CosmeticError(code, msg, st));   // v1.35.0 ช่วงขายตามเทศกาล (ตรวจฝั่งเซิร์ฟเวอร์)
   const client = await pool.connect();
   try {
     await client.query('BEGIN');
@@ -87,6 +95,11 @@ async function equip(userId, kind, itemId) {
     if (!f || f.kind !== kind) throw new CosmeticError('NO_ITEM', `ไม่พบ${KIND_TH[kind]}นี้`, 404);
     const has = await pool.query('SELECT 1 FROM user_cosmetics WHERE user_id = $1 AND item_id = $2', [userId, f.id]);
     if (!has.rows[0]) throw new CosmeticError('NOT_OWNED', `ยังไม่มี${KIND_TH[kind]}นี้ — ซื้อก่อนจึงใช้ได้`, 403);
+  }
+  if (kind === 'title') {
+    // ฉายาติดได้ครั้งละ 1: ติดฉายาร้าน = ถอดฉายา IPA Quest ที่ติดเอง (ฉายานั้นยังเป็นของผู้ใช้ ติดกลับได้ที่ IPA Quest)
+    await pool.query(itemId === null ? 'UPDATE users SET shop_title = NULL WHERE id = $1' : 'UPDATE users SET shop_title = $2, ipa_title = NULL WHERE id = $1', itemId === null ? [userId] : [userId, itemId]);
+    return { kind, itemId };
   }
   await pool.query(`UPDATE users SET ${col} = $1 WHERE id = $2`, [itemId, userId]);
   if (kind !== 'pbg') require('./avatar').invalidateLook(userId);

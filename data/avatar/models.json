@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generatedAt": "2026-11-27T01:05:58.064Z",
+ "generatedAt": "2026-12-11T06:52:21.927Z",
  "compression": "EXT_meshopt_compression + KHR_mesh_quantization",
  "units": "meters",
  "up": "+Y (glTF)",
@@ -37,8 +37,8 @@
  "base": {
   "asset": "CHR_Base_01",
   "version": 1,
-  "glbUrl": "/assets/avatar3d/glb/CHR_Base_01.5382113e20.glb",
-  "fileSize": 334696,
+  "glbUrl": "/assets/avatar3d/glb/CHR_Base_01.fa779a1983.glb",
+  "fileSize": 334616,
   "rawSize": 821528,
   "triangles": 14648,
   "animations": [
@@ -56,7 +56,7 @@
    "ANIM_Walk",
    "ANIM_Wave"
   ],
-  "thumbnailUrl": "/assets/avatar3d/thumbs/CHR_Base_01.webp?v=cda6aa36",
+  "thumbnailUrl": "/assets/avatar3d/thumbs/CHR_Base_01.webp?v=8bb4d34c",
   "skinTones": {
    "body_light": "#f6d3b3",
    "body_warm": "#e8b48c",
@@ -65,6 +65,1143 @@
   }
  },
  "models": [
+  {
+   "itemId": "face_smile",
+   "asset": "FACE_Smile_01",
+   "name": "Smile",
+   "category": "face",
+   "slot": "face",
+   "rarity": "common",
+   "price": 0,
+   "glbUrl": "/assets/avatar3d/glb/FACE_Smile_01.da38014bac.glb",
+   "thumbnailUrl": "/assets/avatar3d/thumbs/FACE_Smile_01.webp?v=edfb899e",
+   "fileSize": 54784,
+   "rawSize": 149908,
+   "version": "da38014bac",
+   "compatibleBaseVersion": 1,
+   "triangles": 2552,
+   "attach": "SOCK_Head",
+   "bones": [
+    "Eye.L",
+    "Eye.R",
+    "Head"
+   ],
+   "masks": [],
+   "regions": {
+    "primary": {
+     "material": "MAT_Blush",
+     "default": "#eb9f9b",
+     "fabric": null,
+     "share": 0.184
+    },
+    "secondary": {
+     "material": "MAT_Mouth",
+     "default": "#853939",
+     "fabric": null,
+     "share": 0.087
+    },
+    "accent": {
+     "material": "MAT_Brow",
+     "default": "#473126",
+     "fabric": null,
+     "share": 0.086
+    }
+   },
+   "validation": {
+    "pass": true,
+    "checked": true,
+    "worstExposure": 0,
+    "worstAt": null,
+    "sink": 0,
+    "poke": 0,
+    "pokeAt": null,
+    "limb": 0,
+    "limbAt": null
+   },
+   "compat": [],
+   "active": true
+  },
+  {
+   "itemId": "top_xc69_tee_merry",
+   "asset": "TOP_XC69Merry_01",
+   "name": "Merry Christmas Tee",
+   "category": "top",
+   "slot": "top",
+   "rarity": "uncommon",
+   "price": 160,
+   "glbUrl": "/assets/avatar3d/glb/TOP_XC69Merry_01.cc01833efa.glb",
+   "thumbnailUrl": "/assets/avatar3d/thumbs/TOP_XC69Merry_01.webp?v=540d9ba5",
+   "fileSize": 158948,
+   "rawSize": 581192,
+   "version": "cc01833efa",
+   "compatibleBaseVersion": 1,
+   "triangles": 8610,
+   "attach": "skinned",
+   "bones": [
+    "Chest",
+    "Head",
+    "Hips",
+    "LowerArm.L",
+    "LowerArm.R",
+    "Neck",
+    "Spine",
+    "UpperArm.L",
+    "UpperArm.R",
+    "UpperLeg.L",
+    "UpperLeg.R"
+   ],
+   "masks": [
+    "torso"
+   ],
+   "regions": {
+    "primary": {
+     "material": "MAT_XC69Merry",
+     "default": "#f3f2ee",
+     "fabric": "weave",
+     "share": 0.905
+    },
+    "secondary": {
+     "material": "MAT_XC69Merry_Rib",
+     "default": "#cb3a3a",
+     "fabric": "rib",
+     "share": 0.077
+    }
+   },
+   "validation": {
+    "pass": true,
+    "checked": true,
+    "worstExposure": 0.0069,
+    "worstAt": "ANIM_BothArmsUp@10",
+    "sink": 0,
+    "poke": 0.0472,
+    "pokeAt": "ANIM_Celebrate@12:uarm",
+    "limb": 0,
+    "limbAt": null
+   },
+   "compat": [],
+   "active": true
+  },
+  {
+   "itemId": "top_xc69_tee_santa",
+   "asset": "TOP_XC69Santa_01",
+   "name": "Santa Face Tee",
+   "category": "top",
+   "slot": "top",
+   "rarity": "uncommon",
+   "price": 220,
+   "glbUrl": "/assets/avatar3d/glb/TOP_XC69Santa_01.578955146a.glb",
+   "thumbnailUrl": "/assets/avatar3d/thumbs/TOP_XC69Santa_01.webp?v=afe0d14e",
+   "fileSize": 227336,
+   "rawSize": 865200,
+   "version": "578955146a",
+   "compatibleBaseVersion": 1,
+   "triangles": 10646,
+   "attach": "skinned",
+   "bones": [
+    "Chest",
+    "Head",
+    "Hips",
+    "LowerArm.L",
+    "LowerArm.R",
+    "Neck",
+    "Spine",
+    "UpperArm.L",
+    "UpperArm.R",
+    "UpperLeg.L",
+    "UpperLeg.R"
+   ],
+   "masks": [
+    "torso"
+   ],
+   "regions": {
+    "primary": {
+     "material": "MAT_XC69Santa",
+     "default": "#c23338",
+     "fabric": "weave",
+     "share": 0.856
+    },
+    "secondary": {
+     "material": "MAT_XC69Santa_Rib",
+     "default": "#89222e",
+     "fabric": "rib",
+     "share": 0.073
+    },
+    "accent": {
+     "material": "MAT_XC69Santa_White",
+     "default": "#f3f2ee",
+     "fabric": null,
+     "share": 0.036
+    }
+   },
+   "validation": {
+    "pass": true,
+    "checked": true,
+    "worstExposure": 0.0069,
+    "worstAt": "ANIM_BothArmsUp@10",
+    "sink": 0,
+    "poke": 0.0464,
+    "pokeAt": "ANIM_Celebrate@12:uarm",
+    "limb": 0,
+    "limbAt": null
+   },
+   "compat": [],
+   "active": true
+  },
+  {
+   "itemId": "top_xc69_tee_tree",
+   "asset": "TOP_XC69Tree_01",
+   "name": "Christmas Tree Tee",
+   "category": "top",
+   "slot": "top",
+   "rarity": "uncommon",
+   "price": 180,
+   "glbUrl": "/assets/avatar3d/glb/TOP_XC69Tree_01.89e1f99e8b.glb",
+   "thumbnailUrl": "/assets/avatar3d/thumbs/TOP_XC69Tree_01.webp?v=fc164043",
+   "fileSize": 192768,
+   "rawSize": 649864,
+   "version": "89e1f99e8b",
+   "compatibleBaseVersion": 1,
+   "triangles": 9074,
+   "attach": "skinned",
+   "bones": [
+    "Chest",
+    "Head",
+    "Hips",
+    "LowerArm.L",
+    "LowerArm.R",
+    "Neck",
+    "Spine",
+    "UpperArm.L",
+    "UpperArm.R",
+    "UpperLeg.L",
+    "UpperLeg.R"
+   ],
+   "masks": [
+    "torso"
+   ],
+   "regions": {
+    "primary": {
+     "material": "MAT_XC69Tree",
+     "default": "#2d8a58",
+     "fabric": "weave",
+     "share": 0.871
+    },
+    "secondary": {
+     "material": "MAT_XC69Tree_Rib",
+     "default": "#1b5938",
+     "fabric": "rib",
+     "share": 0.074
+    },
+    "accent": {
+     "material": "MAT_XC69Tree_Pine",
+     "default": "#15472e",
+     "fabric": null,
+     "share": 0.036
+    }
+   },
+   "validation": {
+    "pass": true,
+    "checked": true,
+    "worstExposure": 0.0069,
+    "worstAt": "ANIM_BothArmsUp@10",
+    "sink": 0,
+    "poke": 0.0457,
+    "pokeAt": "ANIM_Celebrate@12:uarm",
+    "limb": 0,
+    "limbAt": null
+   },
+   "compat": [],
+   "active": true
+  },
+  {
+   "itemId": "top_xc69_tee_cat",
+   "asset": "TOP_XC69Cat_01",
+   "name": "Santa Hat Cat Tee",
+   "category": "top",
+   "slot": "top",
+   "rarity": "uncommon",
+   "price": 250,
+   "glbUrl": "/assets/avatar3d/glb/TOP_XC69Cat_01.9935997f83.glb",
+   "thumbnailUrl": "/assets/avatar3d/thumbs/TOP_XC69Cat_01.webp?v=5ba1a0c2",
+   "fileSize": 223908,
+   "rawSize": 829168,
+   "version": "9935997f83",
+   "compatibleBaseVersion": 1,
+   "triangles": 10414,
+   "attach": "skinned",
+   "bones": [
+    "Chest",
+    "Head",
+    "Hips",
+    "LowerArm.L",
+    "LowerArm.R",
+    "Neck",
+    "Spine",
+    "UpperArm.L",
+    "UpperArm.R",
+    "UpperLeg.L",
+    "UpperLeg.R"
+   ],
+   "masks": [
+    "torso"
+   ],
+   "regions": {
+    "primary": {
+     "material": "MAT_XC69Cat",
+     "default": "#ebdfc8",
+     "fabric": "weave",
+     "share": 0.872
+    },
+    "secondary": {
+     "material": "MAT_XC69Cat_Rib",
+     "default": "#c2a376",
+     "fabric": "rib",
+     "share": 0.074
+    },
+    "accent": {
+     "material": "MAT_XC69Cat_Fur",
+     "default": "#e89b3e",
+     "fabric": null,
+     "share": 0.024
+    }
+   },
+   "validation": {
+    "pass": true,
+    "checked": true,
+    "worstExposure": 0.0069,
+    "worstAt": "ANIM_BothArmsUp@10",
+    "sink": 0,
+    "poke": 0.0472,
+    "pokeAt": "ANIM_Celebrate@12:uarm",
+    "limb": 0,
+    "limbAt": null
+   },
+   "compat": [],
+   "active": true
+  },
+  {
+   "itemId": "top_xc69_tee_snowman",
+   "asset": "TOP_XC69Snowman_01",
+   "name": "Snowman Tee",
+   "category": "top",
+   "slot": "top",
+   "rarity": "uncommon",
+   "price": 200,
+   "glbUrl": "/assets/avatar3d/glb/TOP_XC69Snowman_01.dea80ae747.glb",
+   "thumbnailUrl": "/assets/avatar3d/thumbs/TOP_XC69Snowman_01.webp?v=4bb36c63",
+   "fileSize": 218064,
+   "rawSize": 824640,
+   "version": "dea80ae747",
+   "compatibleBaseVersion": 1,
+   "triangles": 10602,
+   "attach": "skinned",
+   "bones": [
+    "Chest",
+    "Head",
+    "Hips",
+    "LowerArm.L",
+    "LowerArm.R",
+    "Neck",
+    "Spine",
+    "UpperArm.L",
+    "UpperArm.R",
+    "UpperLeg.L",
+    "UpperLeg.R"
+   ],
+   "masks": [
+    "torso"
+   ],
+   "regions": {
+    "primary": {
+     "material": "MAT_XC69Snowman",
+     "default": "#21305c",
+     "fabric": "weave",
+     "share": 0.869
+    },
+    "secondary": {
+     "material": "MAT_XC69Snowman_Rib",
+     "default": "#152047",
+     "fabric": "rib",
+     "share": 0.074
+    },
+    "accent": {
+     "material": "MAT_XC69Snow_White",
+     "default": "#eff3f7",
+     "fabric": null,
+     "share": 0.036
+    }
+   },
+   "validation": {
+    "pass": true,
+    "checked": true,
+    "worstExposure": 0.0069,
+    "worstAt": "ANIM_BothArmsUp@10",
+    "sink": 0,
+    "poke": 0.0472,
+    "pokeAt": "ANIM_Celebrate@12:uarm",
+    "limb": 0,
+    "limbAt": null
+   },
+   "compat": [],
+   "active": true
+  },
+  {
+   "itemId": "top_xc69_knit_reindeer",
+   "asset": "TOP_XC69KnitDeer_01",
+   "name": "Reindeer Knit Sweater",
+   "category": "top",
+   "slot": "top",
+   "rarity": "rare",
+   "price": 420,
+   "glbUrl": "/assets/avatar3d/glb/TOP_XC69KnitDeer_01.95b252d85e.glb",
+   "thumbnailUrl": "/assets/avatar3d/thumbs/TOP_XC69KnitDeer_01.webp?v=281efd76",
+   "fileSize": 197808,
+   "rawSize": 663564,
+   "version": "95b252d85e",
+   "compatibleBaseVersion": 1,
+   "triangles": 11390,
+   "attach": "skinned",
+   "bones": [
+    "Chest",
+    "Hand.L",
+    "Hand.R",
+    "Head",
+    "Hips",
+    "LowerArm.L",
+    "LowerArm.R",
+    "Neck",
+    "Spine",
+    "UpperArm.L",
+    "UpperArm.R",
+    "UpperLeg.L",
+    "UpperLeg.R"
+   ],
+   "masks": [
+    "torso"
+   ],
+   "regions": {
+    "primary": {
+     "material": "MAT_XC69KnitDeer",
+     "default": "#225941",
+     "fabric": "knit",
+     "share": 0.826
+    },
+    "secondary": {
+     "material": "MAT_XC69KnitDeer_Rib",
+     "default": "#89222e",
+     "fabric": "rib",
+     "share": 0.105
+    },
+    "accent": {
+     "material": "MAT_XC69KnitDeer_Cream",
+     "default": "#e9dec5",
+     "fabric": "knit",
+     "share": 0.043
+    }
+   },
+   "validation": {
+    "pass": true,
+    "checked": true,
+    "worstExposure": 0.0046,
+    "worstAt": "ANIM_BothArmsUp@10",
+    "sink": 0,
+    "poke": 0.0045,
+    "pokeAt": "ANIM_Defeat@14:larm",
+    "limb": 0,
+    "limbAt": null
+   },
+   "compat": [],
+   "active": true
+  },
+  {
+   "itemId": "top_xc69_knit_nordic",
+   "asset": "TOP_XC69KnitNordic_01",
+   "name": "Christmas Pattern Knit",
+   "category": "top",
+   "slot": "top",
+   "rarity": "rare",
+   "price": 450,
+   "glbUrl": "/assets/avatar3d/glb/TOP_XC69KnitNordic_01.1256b44e26.glb",
+   "thumbnailUrl": "/assets/avatar3d/thumbs/TOP_XC69KnitNordic_01.webp?v=98dfca71",
+   "fileSize": 200012,
+   "rawSize": 672244,
+   "version": "1256b44e26",
+   "compatibleBaseVersion": 1,
+   "triangles": 11434,
+   "attach": "skinned",
+   "bones": [
+    "Chest",
+    "Hand.L",
+    "Hand.R",
+    "Head",
+    "Hips",
+    "LowerArm.L",
+    "LowerArm.R",
+    "Neck",
+    "Spine",
+    "UpperArm.L",
+    "UpperArm.R",
+    "UpperLeg.L",
+    "UpperLeg.R"
+   ],
+   "masks": [
+    "torso"
+   ],
+   "regions": {
+    "primary": {
+     "material": "MAT_XC69KnitNordic",
+     "default": "#a3262d",
+     "fabric": "knit",
+     "share": 0.825
+    },
+    "secondary": {
+     "material": "MAT_XC69KnitNordic_Rib",
+     "default": "#e9dec5",
+     "fabric": "rib",
+     "share": 0.105
+    },
+    "accent": {
+     "material": "MAT_XC69KnitNordic_White",
+     "default": "#eee8db",
+     "fabric": "knit",
+     "share": 0.044
+    }
+   },
+   "validation": {
+    "pass": true,
+    "checked": true,
+    "worstExposure": 0.0046,
+    "worstAt": "ANIM_BothArmsUp@10",
+    "sink": 0,
+    "poke": 0.003,
+    "pokeAt": "ANIM_Idle@1:uarm",
+    "limb": 0,
+    "limbAt": null
+   },
+   "compat": [],
+   "active": true
+  },
+  {
+   "itemId": "face_xc69_rudolph",
+   "asset": "FACE_XC69Rudolph_01",
+   "name": "Reindeer Nose",
+   "category": "face",
+   "slot": "face",
+   "rarity": "uncommon",
+   "price": 150,
+   "glbUrl": "/assets/avatar3d/glb/FACE_XC69Rudolph_01.230a25ef01.glb",
+   "thumbnailUrl": "/assets/avatar3d/thumbs/FACE_XC69Rudolph_01.webp?v=02c053b0",
+   "fileSize": 67572,
+   "rawSize": 171000,
+   "version": "230a25ef01",
+   "compatibleBaseVersion": 1,
+   "triangles": 2716,
+   "attach": "SOCK_Head",
+   "bones": [
+    "Eye.L",
+    "Eye.R",
+    "Head"
+   ],
+   "masks": [],
+   "regions": {
+    "primary": {
+     "material": "MAT_Blush",
+     "default": "#eb9f9b",
+     "fabric": null,
+     "share": 0.164
+    },
+    "secondary": {
+     "material": "MAT_Mouth",
+     "default": "#853939",
+     "fabric": null,
+     "share": 0.079
+    },
+    "accent": {
+     "material": "MAT_Brow",
+     "default": "#473126",
+     "fabric": null,
+     "share": 0.064
+    }
+   },
+   "validation": {
+    "pass": true,
+    "checked": true,
+    "worstExposure": 0,
+    "worstAt": null,
+    "sink": 0,
+    "poke": 0,
+    "pokeAt": null,
+    "limb": 0,
+    "limbAt": null
+   },
+   "compat": [],
+   "active": true
+  },
+  {
+   "itemId": "outer_xc69_santa_suit",
+   "asset": "OUT_XC69SantaSuit_01",
+   "name": "Santa Suit",
+   "category": "outerwear",
+   "slot": "outerwear",
+   "rarity": "rare",
+   "price": 550,
+   "glbUrl": "/assets/avatar3d/glb/OUT_XC69SantaSuit_01.d579561951.glb",
+   "thumbnailUrl": "/assets/avatar3d/thumbs/OUT_XC69SantaSuit_01.webp?v=dfa18f5f",
+   "fileSize": 187472,
+   "rawSize": 597748,
+   "version": "d579561951",
+   "compatibleBaseVersion": 1,
+   "triangles": 10954,
+   "attach": "skinned",
+   "bones": [
+    "Chest",
+    "Foot.L",
+    "Foot.R",
+    "Hand.L",
+    "Hand.R",
+    "Head",
+    "Hips",
+    "LowerArm.L",
+    "LowerArm.R",
+    "LowerLeg.L",
+    "LowerLeg.R",
+    "Neck",
+    "Spine",
+    "UpperArm.L",
+    "UpperArm.R",
+    "UpperLeg.L",
+    "UpperLeg.R"
+   ],
+   "masks": [
+    "torso",
+    "uleg"
+   ],
+   "regions": {
+    "primary": {
+     "material": "MAT_XC69Suit",
+     "default": "#bc2d34",
+     "fabric": "fleece",
+     "share": 0.626
+    },
+    "secondary": {
+     "material": "MAT_XC69Suit_Pants",
+     "default": "#af282f",
+     "fabric": "fleece",
+     "share": 0.255
+    },
+    "accent": {
+     "material": "MAT_XC69Suit_Fur",
+     "default": "#f3efe6",
+     "fabric": "fleece",
+     "share": 0.085
+    }
+   },
+   "validation": {
+    "pass": true,
+    "checked": true,
+    "worstExposure": 0,
+    "worstAt": null,
+    "sink": 0,
+    "poke": 0.0389,
+    "pokeAt": "ANIM_Blink@4:larm",
+    "limb": 0,
+    "limbAt": null
+   },
+   "compat": [],
+   "active": true
+  },
+  {
+   "itemId": "acc_xc69_scarf",
+   "asset": "ACC_XC69Scarf_01",
+   "name": "Christmas Scarf",
+   "category": "accessory",
+   "slot": "accessory",
+   "rarity": "uncommon",
+   "price": 220,
+   "glbUrl": "/assets/avatar3d/glb/ACC_XC69Scarf_01.2a245f5798.glb",
+   "thumbnailUrl": "/assets/avatar3d/thumbs/ACC_XC69Scarf_01.webp?v=07ae25ac",
+   "fileSize": 67652,
+   "rawSize": 222876,
+   "version": "2a245f5798",
+   "compatibleBaseVersion": 1,
+   "triangles": 2714,
+   "attach": "skinned",
+   "bones": [
+    "Chest",
+    "Head",
+    "Neck",
+    "UpperArm.L",
+    "UpperArm.R"
+   ],
+   "masks": [],
+   "regions": {
+    "primary": {
+     "material": "MAT_XC69Scarf",
+     "default": "#c23338",
+     "fabric": "knit",
+     "share": 0.964
+    },
+    "secondary": {
+     "material": "MAT_XC69Scarf_White",
+     "default": "#eee8db",
+     "fabric": "knit",
+     "share": 0.024
+    }
+   },
+   "validation": {
+    "pass": true,
+    "checked": true,
+    "worstExposure": 0,
+    "worstAt": null,
+    "sink": 0.0204,
+    "poke": 0,
+    "pokeAt": null,
+    "limb": 0,
+    "limbAt": null
+   },
+   "compat": [],
+   "active": true
+  },
+  {
+   "itemId": "face_xc69_rosy",
+   "asset": "FACE_XC69Rosy_01",
+   "name": "Rosy Winter Cheeks",
+   "category": "face",
+   "slot": "face",
+   "rarity": "common",
+   "price": 120,
+   "glbUrl": "/assets/avatar3d/glb/FACE_XC69Rosy_01.a187ead04f.glb",
+   "thumbnailUrl": "/assets/avatar3d/thumbs/FACE_XC69Rosy_01.webp?v=794f2f4c",
+   "fileSize": 42740,
+   "rawSize": 116380,
+   "version": "a187ead04f",
+   "compatibleBaseVersion": 1,
+   "triangles": 1432,
+   "attach": "SOCK_Head",
+   "bones": [
+    "Eye.L",
+    "Eye.R",
+    "Head"
+   ],
+   "masks": [],
+   "regions": {
+    "primary": {
+     "material": "MAT_Mouth",
+     "default": "#853939",
+     "fabric": null,
+     "share": 0.196
+    },
+    "secondary": {
+     "material": "MAT_Brow",
+     "default": "#473126",
+     "fabric": null,
+     "share": 0.117
+    }
+   },
+   "validation": {
+    "pass": true,
+    "checked": true,
+    "worstExposure": 0,
+    "worstAt": null,
+    "sink": 0,
+    "poke": 0,
+    "pokeAt": null,
+    "limb": 0,
+    "limbAt": null
+   },
+   "compat": [],
+   "active": true
+  },
+  {
+   "itemId": "face_xc69_stars",
+   "asset": "FACE_XC69Stars_01",
+   "name": "Golden Star Eyes",
+   "category": "face",
+   "slot": "face",
+   "rarity": "uncommon",
+   "price": 180,
+   "glbUrl": "/assets/avatar3d/glb/FACE_XC69Stars_01.c382ba47c3.glb",
+   "thumbnailUrl": "/assets/avatar3d/thumbs/FACE_XC69Stars_01.webp?v=f7116676",
+   "fileSize": 75552,
+   "rawSize": 250292,
+   "version": "c382ba47c3",
+   "compatibleBaseVersion": 1,
+   "triangles": 2832,
+   "attach": "SOCK_Head",
+   "bones": [
+    "Eye.L",
+    "Eye.R",
+    "Head"
+   ],
+   "masks": [],
+   "regions": {
+    "primary": {
+     "material": "MAT_Blush",
+     "default": "#eb9f9b",
+     "fabric": null,
+     "share": 0.207
+    },
+    "secondary": {
+     "material": "MAT_Brow",
+     "default": "#473126",
+     "fabric": null,
+     "share": 0.096
+    },
+    "accent": {
+     "material": "MAT_Mouth",
+     "default": "#853939",
+     "fabric": null,
+     "share": 0.076
+    }
+   },
+   "validation": {
+    "pass": true,
+    "checked": true,
+    "worstExposure": 0,
+    "worstAt": null,
+    "sink": 0,
+    "poke": 0,
+    "pokeAt": null,
+    "limb": 0,
+    "limbAt": null
+   },
+   "compat": [],
+   "active": true
+  },
+  {
+   "itemId": "hat_xc69_santa",
+   "asset": "HAT_XC69Santa_01",
+   "name": "Santa Hat",
+   "category": "hat",
+   "slot": "hat",
+   "rarity": "uncommon",
+   "price": 240,
+   "glbUrl": "/assets/avatar3d/glb/HAT_XC69Santa_01.aa69184db3.glb",
+   "thumbnailUrl": "/assets/avatar3d/thumbs/HAT_XC69Santa_01.webp?v=8fd38261",
+   "fileSize": 91948,
+   "rawSize": 300460,
+   "version": "aa69184db3",
+   "compatibleBaseVersion": 1,
+   "triangles": 4944,
+   "attach": "SOCK_Head",
+   "bones": [
+    "Head"
+   ],
+   "masks": [],
+   "regions": {
+    "primary": {
+     "material": "MAT_XC69SantaHat",
+     "default": "#bc2d34",
+     "fabric": "fleece",
+     "share": 0.752
+    },
+    "secondary": {
+     "material": "MAT_XC69SantaHat_Fur",
+     "default": "#f3efe6",
+     "fabric": "fleece",
+     "share": 0.235
+    }
+   },
+   "validation": {
+    "pass": true,
+    "checked": true,
+    "worstExposure": 0,
+    "worstAt": null,
+    "sink": 0,
+    "poke": 0,
+    "pokeAt": null,
+    "limb": 0,
+    "limbAt": null
+   },
+   "compat": [],
+   "clip": [
+    0.8183,
+    0,
+    0
+   ],
+   "active": true
+  },
+  {
+   "itemId": "hat_xc69_bell_antlers",
+   "asset": "HAT_XC69BellAntlers_01",
+   "name": "Jingle Antler Headband",
+   "category": "hat",
+   "slot": "hat",
+   "rarity": "uncommon",
+   "price": 280,
+   "glbUrl": "/assets/avatar3d/glb/HAT_XC69BellAntlers_01.7de81ea422.glb",
+   "thumbnailUrl": "/assets/avatar3d/thumbs/HAT_XC69BellAntlers_01.webp?v=d842608f",
+   "fileSize": 57764,
+   "rawSize": 163564,
+   "version": "7de81ea422",
+   "compatibleBaseVersion": 1,
+   "triangles": 2460,
+   "attach": "SOCK_Head",
+   "bones": [
+    "Head"
+   ],
+   "masks": [],
+   "regions": {
+    "primary": {
+     "material": "MAT_XC69Antler_Band",
+     "default": "#af282f",
+     "fabric": "fleece",
+     "share": 0.479
+    },
+    "secondary": {
+     "material": "MAT_XC69Antler_Horn",
+     "default": "#ba854f",
+     "fabric": null,
+     "share": 0.347
+    },
+    "accent": {
+     "material": "MAT_XC69Antler_Bow",
+     "default": "#cf1e29",
+     "fabric": "weave",
+     "share": 0.086
+    }
+   },
+   "validation": {
+    "pass": true,
+    "checked": true,
+    "worstExposure": 0,
+    "worstAt": null,
+    "sink": 0,
+    "poke": 0,
+    "pokeAt": null,
+    "limb": 0,
+    "limbAt": null
+   },
+   "compat": [],
+   "active": true
+  },
+  {
+   "itemId": "hat_xc69_flake_beanie",
+   "asset": "HAT_XC69FlakeBeanie_01",
+   "name": "Snowflake Knit Beanie",
+   "category": "hat",
+   "slot": "hat",
+   "rarity": "uncommon",
+   "price": 220,
+   "glbUrl": "/assets/avatar3d/glb/HAT_XC69FlakeBeanie_01.8a1673073a.glb",
+   "thumbnailUrl": "/assets/avatar3d/thumbs/HAT_XC69FlakeBeanie_01.webp?v=29b759a8",
+   "fileSize": 136844,
+   "rawSize": 536840,
+   "version": "8a1673073a",
+   "compatibleBaseVersion": 1,
+   "triangles": 6042,
+   "attach": "SOCK_Head",
+   "bones": [
+    "Head"
+   ],
+   "masks": [],
+   "regions": {
+    "primary": {
+     "material": "MAT_XC69Beanie",
+     "default": "#21305c",
+     "fabric": "knit",
+     "share": 0.609
+    },
+    "secondary": {
+     "material": "MAT_XC69Beanie_Rib",
+     "default": "#152047",
+     "fabric": "rib",
+     "share": 0.29
+    },
+    "accent": {
+     "material": "MAT_XC69Beanie_Red",
+     "default": "#c23338",
+     "fabric": "knit",
+     "share": 0.052
+    }
+   },
+   "validation": {
+    "pass": true,
+    "checked": true,
+    "worstExposure": 0,
+    "worstAt": null,
+    "sink": 0,
+    "poke": 0,
+    "pokeAt": null,
+    "limb": 0,
+    "limbAt": null
+   },
+   "compat": [],
+   "clip": [
+    0.8126,
+    0,
+    0
+   ],
+   "active": true
+  },
+  {
+   "itemId": "acc_xc69_giftbag",
+   "asset": "ACC_XC69GiftBag_01",
+   "name": "Gift Box Bag",
+   "category": "accessory",
+   "slot": "accessory",
+   "rarity": "rare",
+   "price": 360,
+   "glbUrl": "/assets/avatar3d/glb/ACC_XC69GiftBag_01.612f8beb07.glb",
+   "thumbnailUrl": "/assets/avatar3d/thumbs/ACC_XC69GiftBag_01.webp?v=afedad65",
+   "fileSize": 46660,
+   "rawSize": 138772,
+   "version": "612f8beb07",
+   "compatibleBaseVersion": 1,
+   "triangles": 2740,
+   "attach": "skinned",
+   "bones": [
+    "Chest",
+    "Hips",
+    "Neck",
+    "Spine"
+   ],
+   "masks": [],
+   "regions": {
+    "primary": {
+     "material": "MAT_XC69Gift_Ribbon",
+     "default": "#e8be49",
+     "fabric": "weave",
+     "share": 0.367
+    },
+    "secondary": {
+     "material": "MAT_XC69Gift_Strap",
+     "default": "#deb247",
+     "fabric": "weave",
+     "share": 0.323
+    },
+    "accent": {
+     "material": "MAT_XC69Gift_Box",
+     "default": "#cb3a3a",
+     "fabric": "canvas",
+     "share": 0.311
+    }
+   },
+   "validation": {
+    "pass": true,
+    "checked": true,
+    "worstExposure": 0,
+    "worstAt": null,
+    "sink": 0.0269,
+    "poke": 0,
+    "pokeAt": null,
+    "limb": 0,
+    "limbAt": null
+   },
+   "compat": [],
+   "active": true
+  },
+  {
+   "itemId": "acc_xc69_bell_necklace",
+   "asset": "ACC_XC69BellNeck_01",
+   "name": "Golden Bell Necklace",
+   "category": "accessory",
+   "slot": "accessory",
+   "rarity": "uncommon",
+   "price": 280,
+   "glbUrl": "/assets/avatar3d/glb/ACC_XC69BellNeck_01.2a5a052dce.glb",
+   "thumbnailUrl": "/assets/avatar3d/thumbs/ACC_XC69BellNeck_01.webp?v=ecd54ea1",
+   "fileSize": 34472,
+   "rawSize": 89396,
+   "version": "2a5a052dce",
+   "compatibleBaseVersion": 1,
+   "triangles": 1396,
+   "attach": "skinned",
+   "bones": [
+    "Chest"
+   ],
+   "masks": [],
+   "regions": {
+    "primary": {
+     "material": "MAT_XC69Bell_Bow",
+     "default": "#cf1e29",
+     "fabric": "weave",
+     "share": 0.085
+    },
+    "secondary": {
+     "material": "MAT_XC69Bell_Slot",
+     "default": "#67410f",
+     "fabric": null,
+     "share": 0.032
+    }
+   },
+   "validation": {
+    "pass": true,
+    "checked": true,
+    "worstExposure": 0,
+    "worstAt": null,
+    "sink": 0,
+    "poke": 0,
+    "pokeAt": null,
+    "limb": 0,
+    "limbAt": null
+   },
+   "compat": [],
+   "active": true
+  },
+  {
+   "itemId": "fx_xc69_snow_aura",
+   "asset": "FX_XC69SnowAura_01",
+   "name": "Snowflake Aura",
+   "category": "effect",
+   "slot": "effect",
+   "rarity": "rare",
+   "price": 550,
+   "glbUrl": "/assets/avatar3d/glb/FX_XC69SnowAura_01.94519e11a7.glb",
+   "thumbnailUrl": "/assets/avatar3d/thumbs/FX_XC69SnowAura_01.webp?v=56ec990a",
+   "fileSize": 43728,
+   "rawSize": 180944,
+   "version": "94519e11a7",
+   "compatibleBaseVersion": 1,
+   "triangles": 1496,
+   "attach": "Root",
+   "bones": [
+    "Root"
+   ],
+   "masks": [],
+   "regions": {},
+   "validation": {
+    "pass": true,
+    "checked": false
+   },
+   "compat": [],
+   "active": true
+  },
+  {
+   "itemId": "fx_xc69_magic",
+   "asset": "FX_XC69Magic_01",
+   "name": "Christmas Magic",
+   "category": "effect",
+   "slot": "effect",
+   "rarity": "epic",
+   "price": 780,
+   "glbUrl": "/assets/avatar3d/glb/FX_XC69Magic_01.9ce7358dee.glb",
+   "thumbnailUrl": "/assets/avatar3d/thumbs/FX_XC69Magic_01.webp?v=cfe3af2b",
+   "fileSize": 86696,
+   "rawSize": 316716,
+   "version": "9ce7358dee",
+   "compatibleBaseVersion": 1,
+   "triangles": 3376,
+   "attach": "Root",
+   "bones": [
+    "Root"
+   ],
+   "masks": [],
+   "regions": {
+    "primary": {
+     "material": "MAT_XC69Fx_Wire",
+     "default": "#28573a",
+     "fabric": null,
+     "share": 0.447
+    }
+   },
+   "validation": {
+    "pass": true,
+    "checked": false
+   },
+   "compat": [],
+   "active": true
+  },
   {
    "itemId": "acc_scarf_red",
    "asset": "ACC_Scarf_01",
@@ -239,62 +1376,6 @@
     "sink": 0,
     "poke": 0.0097,
     "pokeAt": "ANIM_Turn@46:larm",
-    "limb": 0,
-    "limbAt": null
-   },
-   "compat": [],
-   "active": true
-  },
-  {
-   "itemId": "face_smile",
-   "asset": "FACE_Smile_01",
-   "name": "Smile",
-   "category": "face",
-   "slot": "face",
-   "rarity": "common",
-   "price": 0,
-   "glbUrl": "/assets/avatar3d/glb/FACE_Smile_01.c643fa16fa.glb",
-   "thumbnailUrl": "/assets/avatar3d/thumbs/FACE_Smile_01.webp?v=a663f583",
-   "fileSize": 54656,
-   "rawSize": 149908,
-   "version": "c643fa16fa",
-   "compatibleBaseVersion": 1,
-   "triangles": 2552,
-   "attach": "SOCK_Head",
-   "bones": [
-    "Eye.L",
-    "Eye.R",
-    "Head"
-   ],
-   "masks": [],
-   "regions": {
-    "primary": {
-     "material": "MAT_Blush",
-     "default": "#eb9f9b",
-     "fabric": null,
-     "share": 0.184
-    },
-    "secondary": {
-     "material": "MAT_Mouth",
-     "default": "#853939",
-     "fabric": null,
-     "share": 0.087
-    },
-    "accent": {
-     "material": "MAT_Brow",
-     "default": "#473126",
-     "fabric": null,
-     "share": 0.086
-    }
-   },
-   "validation": {
-    "pass": true,
-    "checked": true,
-    "worstExposure": 0,
-    "worstAt": null,
-    "sink": 0,
-    "poke": 0,
-    "pokeAt": null,
     "limb": 0,
     "limbAt": null
    },

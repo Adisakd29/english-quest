@@ -1059,7 +1059,7 @@
   function explainLocked() {
     const ev = (S.list || []).find((e) => e.id === HW_EVENT);
     if (ev && ev.status === 'active' && !ev.retired) { App().navigateTo('event'); return; }
-    App().toast(ev && ev.status === 'upcoming' ? 'ธีมนี้เป็นรางวัลจากกิจกรรมฮาโลวีนที่กำลังจะเริ่ม' : 'ธีมนี้เป็นรางวัลจากกิจกรรมฮาโลวีน 2026 ซึ่งจบไปแล้ว', 'info');
+    App().toast(ev && ev.status === 'upcoming' ? 'ธีมนี้เป็นรางวัลจากกิจกรรมฮาโลวีนที่กำลังจะเริ่ม' : 'ธีมนี้เป็นรางวัลจากกิจกรรมฮาโลวีน 2569 ซึ่งจบไปแล้ว', 'info');
   }
 
   /* ---------- การกด ---------- */

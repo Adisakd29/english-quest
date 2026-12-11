@@ -204,6 +204,12 @@ from eqdetail import attach_fabric_preview, uv_triplanar  # noqa: E402
 
 FACE_ITEMS = [('FACE_Smile_01', 'face_smile', 'face', F_smile, {}), ('FACE_Happy_01', 'face_happy', 'face', F_happy, {}),
               ('FACE_Cool_01', 'face_cool', 'face', F_cool, {}), ('FACE_Focused_01', 'face_focused', 'face', F_focused, {})]
+# v1.35.0 Christmas Collection 2569: ใบหน้า 3 แบบ (ใช้ตา/คิ้ว/แก้มชุดเดียวกับใบหน้าเดิม)
+import items_xc69 as _XC  # noqa: E402
+_FM = {'iris': M_IRIS, 'mouth': M_MOUTH, 'hi': M_HI}
+FACE_ITEMS += [('FACE_XC69Rosy_01', 'face_xc69_rosy', 'face', lambda: _XC.F_xc_rosy(eye, brow, blush, _FM), {}),
+               ('FACE_XC69Stars_01', 'face_xc69_stars', 'face', lambda: _XC.F_xc_stars(eye, brow, blush, _FM), {}),
+               ('FACE_XC69Rudolph_01', 'face_xc69_rudolph', 'face', lambda: _XC.F_xc_rudolph(eye, brow, blush, _FM), {})]
 ITEMS = FACE_ITEMS + _REG
 OPTS = {a: o for a, _i, _s, _b, o in ITEMS}
 ITEMS = [(a, i, s, b) for a, i, s, b, _o in ITEMS]

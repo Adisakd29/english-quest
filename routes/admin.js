@@ -290,5 +290,7 @@ router.get('/words/:id/history', async (req, res) => {
 router.use('/c2', require('./adminC2'));
 // Avatar item management (v1.8.0) — สิทธิ์ผู้ดูแลเดิม
 router.use('/avatar', require('./adminAvatar'));
+// v1.35.0 ช่วงขายคอลเลกชันตามเทศกาล (Christmas Collection 2569)
+router.use('/season-sale', require('./adminSeasonSale'));
 
 module.exports = router;

@@ -157,7 +157,9 @@
     const title = P.data && P.data.title;
     if (title && name) {
       if (!t) { t = document.createElement('p'); t.className = 'pf-title'; name.insertAdjacentElement('afterend', t); }
-      t.innerHTML = `${ICON('award', 'icon icon-xs')} <span></span>`; t.querySelector('span').textContent = title;
+      const xs = P.data.titleStyle === 'xmas';   // v1.35.0 ฉายา Christmas Spirit: ตัวอักษรทอง + เกล็ดหิมะ
+      t.className = `pf-title${xs ? ' title-style-xmas' : ''}`;
+      t.innerHTML = `${ICON(xs ? 'snowflake' : 'award', 'icon icon-xs')} <span></span>${xs ? ICON('sparkles', 'icon icon-xs title-spark') : ''}`; t.querySelector('span').textContent = title;
     } else if (t) t.remove();
   }
 

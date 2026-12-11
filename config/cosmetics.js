@@ -41,6 +41,9 @@ const PROFILE_FRAMES = [
   // ---- v1.34.0 IPA Quest (Achievement) — ซื้อด้วย Coin ไม่ได้ ----
   { id: 'pf_ipa_scholar', nameTh: 'IPA Scholar Frame', rarity: 'epic', event: 'ipa-quest', col: 'ipa' },
   { id: 'pf_ipa_legend', nameTh: 'Phonetic Legend Frame', rarity: 'legendary', event: 'ipa-quest', col: 'ipa', anim: 'orbit', animColor: '#FDE68A' },
+  // ---- v1.35.0 Christmas Collection 2569 — ขายใน Coin Shop ช่วงเทศกาล (sale: services/seasonSale.js) · ซื้อแล้วถาวร ----
+  { id: 'pf_xc69_lights', nameTh: 'Christmas Lights', rarity: 'epic', price: 550, sale: 'xmas2569', col: 'xmas2569', anim: 'lights' },
+  { id: 'pf_xc69_goldflake', nameTh: 'Golden Snowflake', rarity: 'rare', price: 450, sale: 'xmas2569', col: 'xmas2569', anim: 'sparkle', animColor: '#FFF1B0' },
   // ---- รางวัลเลเวล (ซื้อไม่ได้) ----
   { id: 'pf_lv10', nameTh: 'ทองแดง Lv.10', level: 10, ring: ['#F0B48A', '#9A5B34'], w: 7, orn: { t: 'dot', n: 6, c: '#FFE4D2' }, badge: '10' },
   { id: 'pf_lv20', nameTh: 'เงิน Lv.20', level: 20, ring: ['#F1F5F9', '#94A3B8', '#E2E8F0'], w: 7, orn: { t: 'gem', n: 4, c: '#FFFFFF', s: '#64748B' }, badge: '20' },
@@ -80,7 +83,7 @@ const CHAT_FRAMES = [
   { id: 'cf_lv100', nameTh: 'ตำนาน Lv.100', level: 100, ring: ['#F87171', '#FBBF24', '#34D399', '#60A5FA', '#A78BFA'], tint: '#8B5CF6', orn: 'crown' },
 ];
 
-/* v1.33.0 กรอบโปรไฟล์ anim: 'sparkle' | 'orbit' | 'flicker' = มีแอนิเมชันในภาพกรอบ (scripts/build-frames.js animLayer) */
+/* v1.33.0 กรอบโปรไฟล์ anim: 'sparkle' | 'orbit' | 'flicker' (v1.35.0 + 'lights' = หลอดไฟหลากสีกะพริบสลับ) = มีแอนิเมชันในภาพกรอบ (scripts/build-frames.js animLayer) */
 /* v1.32.0 พื้นหลังโปรไฟล์ (pbg) — ใช้กับหัวหน้าโปรไฟล์ (.pf-hero / .up-head) · ภาพวาดเวกเตอร์ออกแบบเอง (scripts/profile-bgs/build.py)
    ค่าเริ่มต้นฟรี = ไม่ใส่ (users.profile_bg = NULL → ฉากหมู่บ้านเดิม /img/hero/village.webp) · ซื้อแล้วไม่ใส่ให้อัตโนมัติ
    pos: จุดโฟกัสของภาพ (background-position) ต่อขนาดจอ m ≤ 699 · t 700–1099 · d ≥ 1100 · CSS สร้างด้วย scripts/build-profile-bgs.js */
@@ -89,6 +92,15 @@ const PROFILE_BGS = [
   { id: 'pb_firefly_forest', nameTh: 'ป่าหิ่งห้อย', rarity: 'rare', img: 'pb_firefly_forest', pos: { m: '40% 60%', t: '40% 58%', d: 'center 58%' } },
   { id: 'pb_night_library', nameTh: 'ห้องสมุดยามค่ำคืน', rarity: 'rare', img: 'pb_night_library', pos: { m: 'center 38%', t: 'center 40%', d: 'center 42%' } },
   { id: 'pb_neon_city', nameTh: 'เมืองนีออน', rarity: 'epic', img: 'pb_neon_city', pos: { m: '62% 50%', t: 'center 52%', d: 'center 55%' } },
+  // v1.35.0 Christmas Collection 2569 (ขายช่วงเทศกาล · ซื้อแล้วถาวร)
+  { id: 'pb_xc69_village', nameTh: 'Christmas Village', rarity: 'epic', price: 520, sale: 'xmas2569', col: 'xmas2569', img: 'pb_xc69_village', pos: { m: '50% 55%', t: 'center 55%', d: 'center 58%' } },
+  { id: 'pb_xc69_cozy', nameTh: 'Cozy Christmas', rarity: 'rare', price: 480, sale: 'xmas2569', col: 'xmas2569', img: 'pb_xc69_cozy', pos: { m: '45% 50%', t: 'center 52%', d: 'center 55%' } },
+];
+
+/* v1.35.0 ฉายาจากร้าน (kind 'title' → users.shop_title) — ติดได้ครั้งละ 1 ฉายา (ติดแล้วแทนฉายา IPA Quest ที่ติดเองอยู่ และกลับกัน)
+   style: คลาสตกแต่งตัวอักษร (public/css/cosmetics.css .title-style-<style>) */
+const TITLES = [
+  { id: 'tt_xc69_spirit', nameTh: 'Christmas Spirit', rarity: 'rare', price: 300, sale: 'xmas2569', col: 'xmas2569', style: 'xmas' },
 ];
 
 /* รางวัลทุก 10 เลเวล — เลเวล 10–100 ได้ Coin + กรอบเฉพาะเลเวล · เกิน 100 ได้ Coin ทุก 10 เลเวล (ไม่มีกรอบเพิ่ม) */
@@ -100,7 +112,8 @@ const ALL = [
   ...PROFILE_FRAMES.map((f) => ({ ...f, kind: 'pframe' })),
   ...CHAT_FRAMES.map((f) => ({ ...f, kind: 'cframe' })),
   ...PROFILE_BGS.map((f) => ({ ...f, kind: 'pbg' })),
-].map((f) => ({ ...f, source: f.level ? 'level' : f.retired ? 'retired' : f.event ? 'event' : 'shop', price: f.level || f.retired || f.event ? null : PRICE[f.rarity], rarity: f.level ? 'level' : f.rarity }));
+  ...TITLES.map((f) => ({ ...f, kind: 'title' })),
+].map((f) => ({ ...f, source: f.level ? 'level' : f.retired ? 'retired' : f.event ? 'event' : 'shop', price: f.level || f.retired || f.event ? null : (f.price || PRICE[f.rarity]), rarity: f.level ? 'level' : f.rarity }));
 const BY_ID = Object.fromEntries(ALL.map((f) => [f.id, f]));
 
 /** รางวัลของเลเวล (คูณ 10 เท่านั้น) */
@@ -111,4 +124,4 @@ function rewardFor(level) {
   return { level, coins, items };
 }
 
-module.exports = { PRICE, RARITY_TH, PROFILE_FRAMES, CHAT_FRAMES, PROFILE_BGS, ALL, BY_ID, LEVEL_STEP, LEVEL_COINS, LEVEL_COINS_AFTER_100, rewardFor };
+module.exports = { PRICE, RARITY_TH, PROFILE_FRAMES, CHAT_FRAMES, PROFILE_BGS, TITLES, ALL, BY_ID, LEVEL_STEP, LEVEL_COINS, LEVEL_COINS_AFTER_100, rewardFor };

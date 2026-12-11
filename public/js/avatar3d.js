@@ -22,6 +22,8 @@
   const FX_MOTION = {
     fx_lk26_fireflies: { spin: 0.45, bob: 0.035, hz: 0.28, pulse: 0.35 },
     fx_lk26_krathong: { spin: 0.16, bob: 0.012, hz: 0.22, pulse: 0 },
+    fx_xc69_snow_aura: { spin: 0.35, bob: 0.015, hz: 0.25, pulse: 0 },
+    fx_xc69_magic: { spin: 0.28, bob: 0.01, hz: 0.2, pulse: 0.45 },
   };
 
   // ---------- รูปหน้า (v1.13.0 · slot faceshape) ----------

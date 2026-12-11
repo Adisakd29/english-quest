@@ -123,10 +123,18 @@ Object.assign(READERS, READERS_REST);
 function titleOf(u) {
   try {
     if (u.ipa_title) { const n = require('./ipaQuest/titles').nameOf(u.ipa_title); if (n) return n; }   // v1.34.0 ฉายา IPA Quest (ติดเอง = แสดงก่อน)
+    if (u.shop_title && COS_BY_ID[u.shop_title] && COS_BY_ID[u.shop_title].kind === 'title') return COS_BY_ID[u.shop_title].nameTh;   // v1.35.0 ฉายาจากร้าน (ติดเอง)
     if (u.ranked_title) return require('../config/rankedRewards').describe(u.ranked_title).name || null;
     if (u.raid_title) return require('./raid').rewardName ? require('./raid').rewardName(u.raid_title) : null;
   } catch (_) { /* ฉายาที่ไม่รู้จัก = ไม่แสดง */ }
   return null;
+}
+/** v1.35.0 สไตล์ตัวอักษรของฉายาที่แสดงอยู่ (เฉพาะฉายาจากร้านที่มี style) — null = แบบปกติ */
+function titleStyleOf(u) {
+  if (!u || !u.shop_title) return null;
+  if (u.ipa_title) { try { if (require('./ipaQuest/titles').nameOf(u.ipa_title)) return null; } catch (_) { /* ignore */ } }
+  const f = COS_BY_ID[u.shop_title];
+  return f && f.kind === 'title' && f.style ? f.style : null;
 }
 
 /** Get Public Profile — คืนเฉพาะ field ที่ผู้ชมมีสิทธิ์ (ที่เหลือบอกแค่ว่า "ซ่อน") */
@@ -134,7 +142,7 @@ const { BY_ID: COS_BY_ID } = require('../config/cosmetics');
 async function getProfile(viewerId, ownerId) {
   const id = Number(ownerId);
   if (!Number.isInteger(id) || id <= 0) throw new PrivacyError('NOT_FOUND', 'ไม่พบผู้ใช้', 404);
-  const u = (await pool.query('SELECT id, username, exp, avatar, avatar_image, profile_bg, ranked_title, raid_title, ipa_title FROM users WHERE id = $1', [id])).rows[0];
+  const u = (await pool.query('SELECT id, username, exp, avatar, avatar_image, profile_bg, ranked_title, raid_title, ipa_title, shop_title FROM users WHERE id = $1', [id])).rows[0];
   if (!u) throw new PrivacyError('NOT_FOUND', 'ไม่พบผู้ใช้', 404);
   const rel = await relationOf(viewerId, id);
   // ถูกเจ้าของบล็อก: ทำเหมือนไม่พบผู้ใช้ (ไม่เปิดเผยว่าถูกบล็อก)
@@ -166,7 +174,7 @@ async function getProfile(viewerId, ownerId) {
   // v1.32.0 พื้นหลังโปรไฟล์: เห็นเฉพาะเมื่อเปิดดูโปรไฟล์ได้ (ตามสิทธิ์ "โปรไฟล์" เดิม) · ส่งเฉพาะ id ที่มีในคลัง
   const bg = u.profile_bg && COS_BY_ID[u.profile_bg] && COS_BY_ID[u.profile_bg].kind === 'pbg' ? u.profile_bg : null;
   // v1.33.0 ฉายาที่สวม
-  return { ...base, private: false, profileBg: bg, title: titleOf(u), fields, hidden, actions, ...(rel.relation === 'self' ? { settings } : {}) };
+  return { ...base, private: false, profileBg: bg, title: titleOf(u), titleStyle: titleStyleOf(u), fields, hidden, actions, ...(rel.relation === 'self' ? { settings } : {}) };
 }
 
-module.exports = { PrivacyError, getSettings, updateSettings, relationOf, allowed, getProfile, titleOf, readRank, FIELDS, FLAGS, LEVELS };
+module.exports = { PrivacyError, getSettings, updateSettings, relationOf, allowed, getProfile, titleOf, titleStyleOf, readRank, FIELDS, FLAGS, LEVELS };

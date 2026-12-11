@@ -14,6 +14,7 @@ require('./art_v2')(A);   // คอลเลกชันใหม่ (12 ธี�
 require('./art_hw26')(A);   // Halloween Costume Festival 2026 + ทรงผมวาดใหม่
 require('./art_lk26')(A);   // Loy Krathong Festival 2026
 require('./art_xm26')(A);   // v1.25.0 Christmas 2026
+require('./art_xc69')(A);   // v1.35.0 Christmas Collection 2569 (Coin Shop)
 const CATALOG = require('./catalog');
 
 const ROOT = path.join(__dirname, '..', '..');
@@ -27,7 +28,8 @@ const THUMB_VB = {
   shoes: '74 262 92 56', hat: '40 -4 160 120', glasses: '58 82 124 50', headphones: '42 18 156 132', back: '30 134 180 184',
   outerwear: '40 136 160 160', accessory: '48 140 144 120', effect: '0 0 240 320', background: '0 0 240 320',
 };
-const ACC_VB = { acc_watch: '46 206 50 50', acc_lk26_jasmine: '38 208 64 64', hat_lk26_ngob: '14 -10 212 150', hat_xm26_antlers: '30 -14 180 120', hat_xm26_santa: '40 -4 170 124' };
+const ACC_VB = { acc_watch: '46 206 50 50', acc_lk26_jasmine: '38 208 64 64', hat_lk26_ngob: '14 -10 212 150', hat_xm26_antlers: '30 -14 180 120', hat_xm26_santa: '40 -4 170 124',
+  hat_xc69_santa: '40 -4 170 136', hat_xc69_bell_antlers: '36 -16 168 96', hat_xc69_flake_beanie: '40 0 160 112', acc_xc69_giftbag: '60 150 110 112', acc_xc69_bell_necklace: '84 150 72 64' };
 // ภาพย่อของเสื้อผ้า: วางบนหุ่นจาง ๆ เพื่อให้เห็นรูปทรงตอนสวม
 const ghost = `<g opacity=".18">${A.body('#cfd3dc', '#b5bac6')}</g>`;
 const ON_MANNEQUIN = new Set(['top', 'bottom', 'shoes', 'outerwear', 'hair', 'hat', 'glasses', 'headphones', 'back', 'accessory', 'face', 'effect']);

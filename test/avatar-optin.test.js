@@ -328,7 +328,7 @@ test('v2 กติกาความเข้ากันได้ (data-driven)
   const m = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data', 'avatar', 'models.json'), 'utf8')).models;
   const hats = m.filter((x) => x.slot === 'hat');
   for (const h of hats) {
-    if (['hat_sport_headband', 'hat_crown_vocab', 'hat_lk26_frangipani', 'hat_xm26_antlers', 'hat_xm26_snowclip'].includes(h.itemId)) assert.ok(!h.clip, h.itemId);   // ที่คาดผม / มงกุฎ / ดอกไม้ทัดหู / ที่คาดเขากวาง / กิ๊บ ไม่ครอบศีรษะ
+    if (['hat_sport_headband', 'hat_crown_vocab', 'hat_lk26_frangipani', 'hat_xm26_antlers', 'hat_xm26_snowclip', 'hat_xc69_bell_antlers'].includes(h.itemId)) assert.ok(!h.clip, h.itemId);   // ที่คาดผม / มงกุฎ / ดอกไม้ทัดหู / ที่คาดเขากวาง (รวมแบบกระดิ่ง v1.35.0) / กิ๊บ ไม่ครอบศีรษะ
     else { assert.ok(Array.isArray(h.clip) && h.clip.length === 3 && h.clip[0] > 0.72 && h.clip[0] < 0.95, `${h.itemId} clip` /* style v3: หัวใหญ่ขึ้น ขอบหมวก z ≈ 0.76–0.87 */); }
   }
   // 3) ทุกชิ้นที่เปิดขายผ่าน validation (ไม่มีชิ้น active ที่ไม่ผ่าน)
@@ -345,7 +345,8 @@ test('v2 กติกาความเข้ากันได้ (data-driven)
   const cat = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data', 'avatar', 'catalog.json'), 'utf8'));
   for (const col of cat.collections) {
     const slots = new Set(cat.items.filter((i) => i.collection === col.id).map((i) => i.slot));
-    for (const need of ['top', 'bottom', 'shoes']) assert.ok(slots.has(need), `${col.id} ขาด ${need}`);
+    // v1.35.0 xmas2569: รายการ 24 ชิ้นกำหนดตามสเปก (ไม่มีกางเกง/รองเท้าแยก — ชุดซานต้ามีกางเกงในตัว) → ยกเว้นเฉพาะคอลเลกชันนี้
+    for (const need of col.id === 'xmas2569' ? ['top', 'outerwear'] : ['top', 'bottom', 'shoes']) assert.ok(slots.has(need), `${col.id} ขาด ${need}`);
     assert.ok(['accessory', 'hat', 'glasses', 'back', 'headphones'].some((x) => slots.has(x)), `${col.id} ขาดเครื่องประดับ`);
   }
   const bad = (await req('GET', '/api/avatar/shop?collection=nope', { token: u.token })).body;
