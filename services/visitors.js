@@ -48,7 +48,7 @@ async function enrich(ownerId, rows) {
   const PV = require('./privacy');
   const ids = rows.map((r) => Number(r.visitor_id));
   const [users, looks, friends] = await Promise.all([
-    pool.query('SELECT id, username, avatar, avatar_image, exp, ranked_title, raid_title FROM users WHERE id = ANY($1)', [ids]),
+    pool.query('SELECT id, username, avatar, avatar_image, exp, ranked_title, raid_title, ipa_title FROM users WHERE id = ANY($1)', [ids]),
     require('./avatar').looks(ids),
     pool.query(`SELECT CASE WHEN requester_id = $1 THEN addressee_id ELSE requester_id END AS id FROM friendships
       WHERE status = 'accepted' AND (requester_id = $1 OR addressee_id = $1)`, [ownerId]),

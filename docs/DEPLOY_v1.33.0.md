@@ -85,7 +85,7 @@
 - **ไม่มี endpoint ขอรางวัลตรง:** รางวัลให้จากเซิร์ฟเวอร์ใน `worldChat.post` หลังบันทึกข้อความเท่านั้น (userId จาก token) · ส่งพร้อมกันหลายแท็บได้แถวเดียว (PRIMARY KEY + transaction)
 - **ปิด/เปิด:** แผงผู้ดูแลคริสต์มาส → flag "Christmas Magic Words" (`christmas_magic_words`) — ปิดแล้วแบนเนอร์หายและไม่ให้รางวัล
 - **แบนเนอร์:** สไลด์แรกของ Event Carousel ระหว่างกิจกรรม + ด้านบนหน้ากิจกรรมคริสต์มาส (`#/christmas`)
-  - ทั้งแบนเนอร์กดได้ (ไม่มีปุ่มแยก): ยังไม่รับ → เปิดแชทโลกพร้อมคำอวยพรที่แก้ไขได้ (ผู้เล่นกดส่งเอง) · รับแล้ว → คลังธีม
+  - ทั้งแบนเนอร์กดได้ (ไม่มีปุ่มแยก): ยังไม่รับ → เปิดแชทโลก ช่องพิมพ์ว่างพร้อมคำแนะนำ (ผู้เล่นพิมพ์คำอวยพรและกดส่งเอง) · รับแล้ว → คลังธีม
   - ส่งแล้วได้รางวัล → ป๊อปอัปเปิดกล่องของขวัญ → "ใช้ธีมคริสต์มาส" หรือ "เก็บไว้ในคลังธีม"
   - เลเยอร์แยก: พื้นหลัง / ภาพประกอบ (SVG หลายชิ้น + ภาพตัวอย่างธีมจริง WebP/AVIF) / เอฟเฟกต์ / ข้อความ
   - แอนิเมชันใช้ transform/opacity · หยุดเมื่อพ้นจอ สไลด์ไม่แสดง หรือแท็บถูกซ่อน · prefers-reduced-motion = ภาพนิ่ง
@@ -139,4 +139,4 @@
   - Frontend: `public/js/avatar3d.js` (กรอบกล้อง) · `public/js/avatar.js` · `public/js/profile-bg.js` · `public/index.html` (ลิงก์ใต้ฟอร์มเข้าสู่ระบบ) · `config/changelog.js`
   - `app.js` (mount หน้าสาธารณะ) · `services/phrases/index.js` (export `SEP_TH`)
   - Wonderland: `public/css/theme-christmas.css` (เขียนใหม่) · `game-ui.css` · `christmas.css` · `podium.css` · `public/js/app.js` · `audio.js` · `worldchat.js` · `index.html` · `test/e2e/eventcarousel_e2e.py`
-  - Magic Words: `config/christmas.js` (flag + `MAGIC`) · `config/events.js` (ธีม `christmas-2026`) · `services/worldChat.js` (hook หลังบันทึกข้อความ) · `routes/christmas.js` (`GET /api/christmas/magic-words`) · `services/eventCarousel.js` (สไลด์ `magicwords`) · `public/js/eventcarousel.js` · `public/js/worldchat.js` (`open({prefill})`) · `public/js/christmas.js` · `public/js/app.js` (`PREMIUM_SKINS`) · `public/js/raid.js` (เลิกใช้ `onerror` แบบ inline ที่ CSP บล็อก)
+  - Magic Words: `config/christmas.js` (flag + `MAGIC`) · `config/events.js` (ธีม `christmas-2026`) · `services/worldChat.js` (hook หลังบันทึกข้อความ) · `routes/christmas.js` (`GET /api/christmas/magic-words`) · `services/eventCarousel.js` (สไลด์ `magicwords`) · `public/js/eventcarousel.js` · `public/js/worldchat.js` (`open({hint})` — ช่องว่าง + คำแนะนำ ผู้เล่นพิมพ์เอง) · `public/js/christmas.js` · `public/js/app.js` (`PREMIUM_SKINS`) · `public/js/raid.js` (เลิกใช้ `onerror` แบบ inline ที่ CSP บล็อก)

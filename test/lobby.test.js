@@ -122,7 +122,7 @@ test('GET /api/lobby: ต้องล็อกอิน · ค่าเริ่
   assert.ok(d.rank.vocab && d.rank.grammar, 'มีแรงค์ทั้งสองโหมด');
   assert.match(d.rank.vocab.badge, /^\/assets\/ranks\/[a-z-]+\/badge-96\.webp$/);
   assert.ok(fs.existsSync(path.join(ROOT, 'public', d.rank.vocab.badge)), 'ไฟล์ตราแรงค์มีจริง');
-  assert.deepStrictEqual(d.quests.map((q) => q.id), ['answers', 'grammar', 'ranked', 'online10', 'online30', 'online60', 'online120']);   // v1.30.0 + เควสต์ออนไลน์ประจำวัน
+  assert.deepStrictEqual(d.quests.map((q) => q.id), ['answers', 'grammar', 'ranked', 'ipa', 'online10', 'online30', 'online60', 'online120']);   // v1.30.0 + เควสต์ออนไลน์ประจำวัน · v1.34.0 + IPA Daily Challenge
   // v1.26.0 รางวัลเป็นของจริง (กดรับได้เมื่อเซิร์ฟเวอร์ตรวจว่าครบ) — ยังไม่ทำ = สถานะ progress ยังรับไม่ได้
   assert.ok(d.quests.every((q) => q.progress === 0 && !q.done && q.state === 'progress' && !q.claimed && q.reward.exp > 0 && q.reward.coins > 0));
   assert.deepStrictEqual(d.friends, { total: 0, online: 0 });

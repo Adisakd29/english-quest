@@ -92,7 +92,7 @@
 
   /** HTML ของแบนเนอร์ · opts: { claimed, hitAttrs (เช่น data-evc-cta), compact } */
   function html({ claimed = false, hitAttrs = '', where = 'carousel' } = {}) {
-    const label = claimed ? 'คุณได้รับของขวัญคริสต์มาสแล้ว — เปิดคลังธีม' : 'Christmas Magic Words: พิมพ์คำอวยพรคริสต์มาสในแชทโลก รับฟรี! ธีมคริสต์มาส — แตะเพื่อเปิดแชทโลกพร้อมคำอวยพร';
+    const label = claimed ? 'คุณได้รับของขวัญคริสต์มาสแล้ว — เปิดคลังธีม' : 'Christmas Magic Words: พิมพ์คำอวยพรคริสต์มาสในแชทโลก รับฟรี! ธีมคริสต์มาส — แตะเพื่อเปิดแชทโลกแล้วพิมพ์คำอวยพร';
     return `<div class="xmb${claimed ? ' is-claimed' : ''} xmb-${esc(where)}" data-xmb>
       <div class="xmb-bg" aria-hidden="true"><i class="xmb-aurora"></i><i class="xmb-bokeh"></i></div>
       <div class="xmb-art" aria-hidden="true">${artHtml(claimed)}${preview()}</div>
@@ -155,7 +155,7 @@
     if (claimed) { if (window.location.hash === '#/profile/settings') App().navigateTo('profile'); else window.location.hash = '#/profile/settings'; setTimeout(() => { const t = document.getElementById('theme-premium'); if (t) t.scrollIntoView({ block: 'center', behavior: reduce() ? 'auto' : 'smooth' }); }, 400); return; }
     if (!window.EQWorldChat) return;
     const s = ST.status || {};
-    await window.EQWorldChat.open({ prefill: s.sample || SAMPLE });
+    await window.EQWorldChat.open({ hint: 'พิมพ์คำอวยพรที่มีคำว่า Merry Christmas' });   // ผู้เล่นพิมพ์เอง (ไม่เติมข้อความให้)
     if (!document.getElementById('gc-input') && document.getElementById('gcp')) {
       App().toast('แชทโลกตั้งเป็น "Quick Chat เท่านั้น" — ปิดตัวเลือกนี้ในการตั้งค่าแชทก่อน แล้วพิมพ์คำอวยพรที่มีคำว่า Merry Christmas', 'info');
     }

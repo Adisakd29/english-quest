@@ -31,7 +31,7 @@ async function levelOf(userId, db = pool) {
 async function catalog(userId) {
   const [own, me, w] = await Promise.all([
     pool.query('SELECT item_id, via, acquired_at FROM user_cosmetics WHERE user_id = $1', [userId]),
-    pool.query('SELECT exp, profile_frame, chat_frame, profile_bg, ranked_title, raid_title FROM users WHERE id = $1', [userId]),
+    pool.query('SELECT exp, profile_frame, chat_frame, profile_bg, ranked_title, raid_title, ipa_title FROM users WHERE id = $1', [userId]),
     coins.wallet(userId),
   ]);
   const owned = new Map(own.rows.map((r) => [r.item_id, r]));
@@ -53,7 +53,7 @@ async function purchase(userId, itemId) {
   const f = typeof itemId === 'string' ? C.BY_ID[itemId] : null;
   if (!f) throw new CosmeticError('NO_ITEM', 'ไม่พบสินค้านี้', 404);
   if (f.source === 'retired') throw new CosmeticError('RETIRED', 'กรอบนี้เลิกขายแล้ว', 403);
-  if (f.source === 'event') throw new CosmeticError('EVENT_ONLY', f.event === 'raid-boss' ? 'กรอบนี้ได้จากการร่วมล้มบอส World Raid เท่านั้น' : 'กรอบนี้ได้จากกิจกรรมคริสต์มาสเท่านั้น (แลกด้วย Snowflake Token)', 403);
+  if (f.source === 'event') throw new CosmeticError('EVENT_ONLY', f.event === 'raid-boss' ? 'กรอบนี้ได้จากการร่วมล้มบอส World Raid เท่านั้น' : f.event === 'ipa-quest' ? 'กรอบนี้ได้จาก Achievement ใน IPA Quest เท่านั้น' : 'กรอบนี้ได้จากกิจกรรมคริสต์มาสเท่านั้น (แลกด้วย Snowflake Token)', 403);
   if (f.source !== 'shop' || !(f.price > 0)) throw new CosmeticError('LEVEL_ONLY', `กรอบนี้ได้จากรางวัลเลเวล ${f.level} เท่านั้น ซื้อไม่ได้`, 403);
   const client = await pool.connect();
   try {

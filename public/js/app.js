@@ -365,8 +365,8 @@
         if (window.EQSpeak) window.EQSpeak.open(path === 'speak' ? 'hub' : 'play', decodeURIComponent(window.location.hash.split('/').slice(2).join('/') || '') || null); break;
       case 'picquest':
         if (window.EQPicQuest) window.EQPicQuest.open(window.location.hash.split('/')[2] || null); break;
-      case 'ipa':
-        if (window.EQIpa) window.EQIpa.open(window.location.hash.split('/')[2] || null); break;
+      case 'ipa':   // v1.34.0 IPA Quest 2.0 (อ่านเส้นทางย่อยจาก location.hash เอง)
+        if (window.EQIpaQuest) window.EQIpaQuest.open(); break;
       case 'admin': openAdmin(); break;
       case 'avatar': case 'wardrobe': case 'shop': case 'coins': case 'achievements': case 'stats': case 'privacy': case 'user':
         if (window.EQAvatar) window.EQAvatar.open(path, window.location.hash.split('/')[2] || null); break;
@@ -3382,6 +3382,7 @@
       <header class="vd-head">
         <h1 class="vc-word">${escapeHtml(head.headword)}</h1>
         ${ipa ? `<div class="vc-ipa">/${escapeHtml(ipa)}/</div>` : ''}
+        ${/^[a-z' -]{1,48}$/i.test(head.headword) ? `<button type="button" class="ipaq-word-btn" data-ipaq-word="${escapeHtml(head.headword.toLowerCase())}">${ic('audio-lines', 'icon-sm')} แตะเสียงในคำนี้ (IPA Quest)</button>` : ''}
         ${renderPronunciation(head.headword)}
       </header>
       <section aria-labelledby="vd-senses-title">

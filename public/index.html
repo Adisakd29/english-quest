@@ -53,6 +53,7 @@
 <link rel="stylesheet" href="css/raid.css?v=1.30.0-2" />
 <link rel="stylesheet" href="css/crossword.css?v=1.29.0" />
 <link rel="stylesheet" href="css/ipa.css?v=1.30.0" />
+<link rel="stylesheet" href="css/ipa-quest.css?v=1.34.0" />
 <link rel="stylesheet" href="css/picture-quest.css?v=1.30.0-2" />
 <link rel="stylesheet" href="css/adboost.css?v=1.31.0" />
 <link rel="stylesheet" href="css/endless.css" />
@@ -689,8 +690,8 @@
   <section id="screen-picquest" class="screen hidden gl-screen pq-screen" aria-label="Picture Quest">
     <div class="container"><div id="screen-picquest-root" class="gl-root"></div></div>
   </section>
-  <!-- v1.30.0 ฝึกออกเสียงตาม IPA (public/js/ipa.js · /api/ipa) — แผนผังเสียง · บทเรียนรายเสียง · ฝึก 4 แบบ -->
-  <section id="screen-ipa" class="screen hidden gl-screen ipa-screen" aria-label="ฝึกออกเสียงตาม IPA">
+  <!-- v1.34.0 IPA Quest 2.0 (public/js/ipa-quest.js + ipa-quest-lab.js · /api/ipa-quest) — แทนหน้า "ฝึกออกเสียงตาม IPA" เดิมของ v1.30.0 -->
+  <section id="screen-ipa" class="screen hidden gl-screen ipa-screen iq-screen" aria-label="IPA Quest ฝึกออกเสียง">
     <div class="container"><div id="screen-ipa-root" class="gl-root"></div></div>
   </section>
   <section id="screen-speak-play" class="screen hidden gl-screen sp-screen sp-play-screen" aria-label="ฝึกพูด">
@@ -1369,6 +1370,10 @@
         <summary><svg class="icon" aria-hidden="true"><use href="/assets/icons/icons.svg#swords"></use></svg> World Raid Boss — สถานะ · ปรับสมดุล · ปิดฉุกเฉิน · Audit Log</summary>
         <div id="admin-raid-root" class="admin-raid"></div>
       </details>
+      <details class="admin-reports" id="admin-ipaq">
+        <summary><svg class="icon" aria-hidden="true"><use href="/assets/icons/icons.svg#audio-lines"></use></svg> IPA Quest — Content Audit · อนุมัติเนื้อหา · เสียงเดี่ยว · ตั้งค่า EXP</summary>
+        <div id="admin-ipaq-root" class="admin-ipaq"></div>
+      </details>
       <details class="admin-reports" id="admin-xmas">
         <summary><svg class="icon" aria-hidden="true"><use href="/assets/icons/icons.svg#gift"></use></svg> กิจกรรมคริสต์มาส 2026 — วันเวลา · สวิตช์ฟีเจอร์ · ค่า Token</summary>
         <div id="admin-xmas-body" class="admin-xmas"></div>
@@ -1728,7 +1733,9 @@
 <script src="js/toeic7.js"></script>
 <script src="js/speak-score.js"></script>
 <script src="js/speak.js"></script>
-<script src="js/ipa.js?v=1.30.0"></script>
+<script src="js/ipa-quest.js?v=1.34.0"></script>
+<script src="js/ipa-quest-lab.js?v=1.34.0"></script>
+<script src="js/ipa-quest-admin.js?v=1.34.0"></script>
 <script src="js/picture-quest.js?v=1.30.0-2"></script>
 <script src="js/avatar.js"></script>
 <script src="js/avatar3d.js"></script>

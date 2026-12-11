@@ -38,6 +38,9 @@ const PROFILE_FRAMES = [
   // ---- v1.27.0 World Raid Boss (event) — ได้จากการร่วมล้มบอส (ซื้อด้วย Coin ไม่ได้) ----
   { id: 'pf_raid_flame', nameTh: 'Flame Hunter Frame', rarity: 'epic', event: 'raid-boss', col: 'raid', anim: 'flicker' },
   { id: 'pf_raid_frost', nameTh: 'Frost Crystal Frame', rarity: 'epic', event: 'raid-boss', col: 'raid', anim: 'sparkle', animColor: '#BFEFFF' },
+  // ---- v1.34.0 IPA Quest (Achievement) — ซื้อด้วย Coin ไม่ได้ ----
+  { id: 'pf_ipa_scholar', nameTh: 'IPA Scholar Frame', rarity: 'epic', event: 'ipa-quest', col: 'ipa' },
+  { id: 'pf_ipa_legend', nameTh: 'Phonetic Legend Frame', rarity: 'legendary', event: 'ipa-quest', col: 'ipa', anim: 'orbit', animColor: '#FDE68A' },
   // ---- รางวัลเลเวล (ซื้อไม่ได้) ----
   { id: 'pf_lv10', nameTh: 'ทองแดง Lv.10', level: 10, ring: ['#F0B48A', '#9A5B34'], w: 7, orn: { t: 'dot', n: 6, c: '#FFE4D2' }, badge: '10' },
   { id: 'pf_lv20', nameTh: 'เงิน Lv.20', level: 20, ring: ['#F1F5F9', '#94A3B8', '#E2E8F0'], w: 7, orn: { t: 'gem', n: 4, c: '#FFFFFF', s: '#64748B' }, badge: '20' },

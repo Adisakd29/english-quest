@@ -26,11 +26,28 @@ async function metrics(userId) {
     pool.query('SELECT league, season_highest_league FROM ranked_profiles WHERE user_id = $1', [userId]).then((r) => r.rows),
   ]);
   const order = (id) => (LEAGUE_BY_ID[id] ? LEAGUE_BY_ID[id].order : 0);
+  const ipaq = await ipaqMetrics(userId);
   return {
+    ...ipaq,
     goal_days: goal.n, presets: presets.n, level: user ? getLevelInfo(user.exp).level : 1, known_words: known.n,
     grammar_mastered: gm.n, toeic_correct: toeic.n, c2_units: c2.n,
     league_order: league.reduce((a, r) => Math.max(a, order(r.league), order(r.season_highest_league)), 0),
   };
+}
+
+/** v1.34.0 IPA Quest: ด่านที่ผ่าน (≥ 1 ดาว) ต่อบท ต่อสำเนียง → ใช้ค่าสูงสุดของสองสำเนียง */
+async function ipaqMetrics(userId) {
+  const [lv, snd, voice] = await Promise.all([
+    pool.query(`SELECT accent, split_part(level_id, '-', 1) AS ch, COUNT(*)::int AS n FROM ipaq_levels WHERE user_id = $1 AND stars > 0 GROUP BY 1, 2`, [userId]),
+    pool.query('SELECT COALESCE(SUM(listen_ok), 0)::int AS listen, COUNT(DISTINCT sound_id) FILTER (WHERE learned_at IS NOT NULL)::int AS learned FROM ipaq_sounds WHERE user_id = $1', [userId]),
+    pool.query('SELECT COUNT(*)::int AS n FROM ipaq_pron WHERE user_id = $1', [userId]),
+  ]);
+  const per = { us: {}, gb: {} };
+  for (const r of lv.rows) per[r.accent][r.ch] = r.n;
+  const tot = (a) => Object.values(per[a]).reduce((x, y) => x + y, 0);
+  const ch = (k) => Math.max(per.us[k] || 0, per.gb[k] || 0);
+  return { ipaq_voice: voice.rows[0].n, ipaq_ch2: ch('c2'), ipaq_ch3: ch('c3'), ipaq_ch5: ch('c5'), ipaq_ch10: ch('c10'), ipaq_listen_ok: snd.rows[0].listen,
+    ipaq_learned: snd.rows[0].learned, ipaq_cleared: Math.max(tot('us'), tot('gb')), ipaq_both: Math.min(tot('us'), tot('gb')) };
 }
 
 /** รางวัล Coin รายกิจกรรมที่ดูจากข้อมูล (Mastery · Assessment · เลื่อนแรงค์) */
@@ -88,6 +105,9 @@ async function evaluate(userId, { force = false } = {}) {
         await client.query(
           "INSERT INTO user_inventory (user_id, item_id, acquisition_type) VALUES ($1, $2, 'achievement') ON CONFLICT DO NOTHING", [userId, a.item]);
       }
+      if (a.frame) {   // v1.34.0 กรอบโปรไฟล์จาก Achievement (ซื้อไม่ได้)
+        await client.query("INSERT INTO user_cosmetics (user_id, item_id, via, price_paid) VALUES ($1, $2, 'event', 0) ON CONFLICT DO NOTHING", [userId, a.frame]);
+      }
       if (a.coins > 0) {
         await coins.grant(userId, { type: 'ACHIEVEMENT', key: `ach:${a.id}`, amount: a.coins, sourceId: a.id, description: `Achievement: ${a.name}` }, { db: client });
       }
@@ -108,7 +128,7 @@ async function list(userId) {
   return ACH.map((a) => ({
     id: a.id, name: a.name, nameTh: a.nameTh, desc: a.desc, icon: a.icon, target: a.target,
     progress: Math.min(a.target, m[a.metric] || 0), unlocked: Boolean(got[a.id]), unlockedAt: got[a.id] ? got[a.id].unlocked_at : null,
-    seen: got[a.id] ? got[a.id].seen : false, reward: { coins: a.coins, item: a.item || null },
+    seen: got[a.id] ? got[a.id].seen : false, reward: { coins: a.coins, item: a.item || null, frame: a.frame || null, title: a.title || null }, group: a.group || null,
   }));
 }
 

@@ -38,23 +38,26 @@ const QUEST_REWARD = {
   answers: { exp: 20, coins: RULES.DAILY_GOAL.amount, coinSource: 'goal' },
   grammar: { exp: 15, coins: RULES.DAILY_QUEST.amount, coinSource: 'quest' },
   ranked: { exp: 15, coins: RULES.DAILY_QUEST.amount, coinSource: 'quest' },
+  ipa: { exp: 15, coins: RULES.DAILY_QUEST.amount, coinSource: 'quest' },   // v1.34.0 IPA Quest Daily Challenge
 };
 const questKey = (day, id) => `dq:${day}:${id}`;
 async function todayProgress(uid) {
-  const [today, ranked] = await Promise.all([
+  const [today, ranked, ipa] = await Promise.all([
     pool.query(`SELECT COUNT(*)::int AS answers, COUNT(*) FILTER (WHERE skill = 'grammar')::int AS grammar
                   FROM answer_events WHERE user_id = $1 AND created_at >= ${TODAY}`, [uid]),
     pool.query(`SELECT COUNT(DISTINCT m.id)::int AS n
                   FROM ranked_matches m LEFT JOIN ranked_match_players p ON p.match_id = m.id
                  WHERE (m.user_id = $1 OR p.user_id = $1) AND m.status = 'finished' AND m.finished_at >= ${TODAY}`, [uid]),
+    pool.query("SELECT COUNT(*)::int AS n FROM ipaq_challenges WHERE user_id = $1 AND kind = 'daily' AND period = $2", [uid, coins.bkkDay()]),
   ]);
-  return { answers: today.rows[0].answers, grammar: today.rows[0].grammar, ranked: ranked.rows[0].n };
+  return { answers: today.rows[0].answers, grammar: today.rows[0].grammar, ranked: ranked.rows[0].n, ipa: ipa.rows[0].n };
 }
 function buildQuests(t, claimed) {
   return [
     { id: 'answers', title: `ตอบคำถามให้ครบ ${DAILY_GOAL_ANSWERS} ข้อ`, desc: 'ตอบได้ทุกโหมด: คำศัพท์ · แกรมม่า · TOEIC · Ranked', progress: Math.min(t.answers, DAILY_GOAL_ANSWERS), goal: DAILY_GOAL_ANSWERS, nav: 'learn' },
     { id: 'grammar', title: `ฝึก Grammar ${GRAMMAR_DAILY} ข้อ`, desc: 'บทเรียนหรือแบบฝึกแกรมม่าข้อใดก็ได้', progress: Math.min(t.grammar, GRAMMAR_DAILY), goal: GRAMMAR_DAILY, nav: 'grammar' },
     { id: 'ranked', title: `แข่ง Ranked ${RANKED_DAILY} เกม`, desc: 'แข่งจนจบเกม (แพ้หรือชนะก็นับ)', progress: Math.min(t.ranked, RANKED_DAILY), goal: RANKED_DAILY, nav: 'ranked' },
+    { id: 'ipa', title: 'ทำ IPA Daily Challenge', desc: 'IPA Quest → Daily Challenge (ได้ 60% ขึ้นไป)', progress: Math.min(t.ipa || 0, 1), goal: 1, nav: 'ipa' },
   ].map((q) => {
     const done = q.progress >= q.goal;
     const isClaimed = claimed.has(q.id);

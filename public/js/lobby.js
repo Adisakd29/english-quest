@@ -66,7 +66,7 @@
   /* ---------------- เควสต์ (v1.26.0 QuestCard แบบเกม RPG) ----------------
      กลุ่ม: "รายวัน" (/api/lobby · รางวัล EXP + Coin จริง กดรับเมื่อเซิร์ฟเวอร์ตรวจว่าครบ) · "คริสต์มาส" (ช่วงเทศกาล · /api/christmas · Snowflake Token)
      ไม่มีเมนูซ้ำ: การ์ดคริสต์มาสบนหน้าแรกไม่แสดงรายการเควสต์ซ้ำ (แสดงเฉพาะที่นี่) */
-  const Q_GEM = { answers: ['target', 'gem-blue'], grammar: ['languages', 'gem-violet'], ranked: ['swords', 'gem-red'], online10: ['clock', 'gem-teal'], online30: ['clock', 'gem-teal'], online60: ['hourglass', 'gem-teal'], online120: ['trophy', 'gem-teal'] };   // v1.30.0 + เควสต์ออนไลน์
+  const Q_GEM = { answers: ['target', 'gem-blue'], grammar: ['languages', 'gem-violet'], ranked: ['swords', 'gem-red'], ipa: ['audio-lines', 'gem-teal'], online10: ['clock', 'gem-teal'], online30: ['clock', 'gem-teal'], online60: ['hourglass', 'gem-teal'], online120: ['trophy', 'gem-teal'] };   // v1.30.0 + เควสต์ออนไลน์
   const STATE_TH = { progress: 'กำลังทำ', ready: 'สำเร็จแล้ว', claimed: 'รับแล้ว' };
   const coinImg = '<img class="gq-coin" src="/assets/coin/coin-sm.svg" alt="" width="16" height="16">';
   const flakeSvg = '<svg class="gq-flake" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M4 6.5l16 11M20 6.5l-16 11M9 3.5l3 2.5 3-2.5M9 20.5l3-2.5 3 2.5" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';

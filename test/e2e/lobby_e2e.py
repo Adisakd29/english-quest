@@ -42,7 +42,7 @@ async def run(b, name, w, h, fails):
   ok(len((await pg.text_content('#hl-rank-label')).strip()) > 1 and await pg.evaluate("()=>{const i=document.getElementById('hl-rank-img');return !i.hidden&&i.complete&&i.naturalWidth>0}"), 'Rank Badge โหลดรูปจริง')
   me = await pg.evaluate("()=>EQApp.api('/avatar/me')")
   ok((await pg.text_content('#hl-coins')).strip().replace(',', '') == str(me['wallet']['balance']), 'Coin ตรงกับกระเป๋าจริง')
-  ok(await pg.locator('#hl-quests .gq:not([data-gq-online])').count() == 3 and await pg.locator('#hl-quests [data-gq-online]').count() == 1, 'เควสต์ประจำวัน 3 รายการ + การ์ดรางวัลออนไลน์ 1 ใบ')
+  ok(await pg.locator('#hl-quests .gq:not([data-gq-online])').count() == 4 and await pg.locator('#hl-quests [data-gq-online]').count() == 1, 'เควสต์ประจำวัน 4 รายการ (v1.34.0 + IPA Daily) + การ์ดรางวัลออนไลน์ 1 ใบ')
   # v1.17.0 Event Carousel (ทดสอบละเอียดใน eventcarousel_e2e.py)
   lb = await pg.evaluate("()=>EQApp.api('/lobby')")
   ok(await pg.locator('#evc .evc-slide').count() == len(lb['carousel']) and len(lb['carousel']) >= 1, f'แบนเนอร์กิจกรรมตรงกับข้อมูลจริง ({len(lb["carousel"])})')

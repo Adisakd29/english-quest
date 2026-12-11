@@ -93,6 +93,7 @@ function createApp() {
   app.use('/api/admin/users', adminUsersRoutes.admin);   // ก่อน /api/admin
   app.use('/api/admin/raid', require('./routes/raid').admin);   // v1.27.0 ก่อน /api/admin · จัดการ World Raid (ผู้ดูแลเท่านั้น · Audit Log)
   app.use('/api/admin/supporters', require('./routes/supporters').admin);   // v1.28.0 ก่อน /api/admin · บอร์ดผู้สนับสนุน (ผู้ดูแลเท่านั้น · Audit Log)
+  app.use('/api/admin/ipa-quest', require('./routes/ipaQuest').admin);   // v1.34.0 ก่อน /api/admin · Content Audit ของ IPA Quest (ผู้ดูแลเท่านั้น)
   app.use('/api/admin/christmas', require('./routes/christmas').admin);   // v1.25.0 ก่อน /api/admin · ตั้งค่าคริสต์มาส (ผู้ดูแลเท่านั้น)
   app.use('/api/admin/moderation', moderationRoutes.admin);   // ก่อน /api/admin (router ผู้ดูแลคำศัพท์มีด่านโหมด Oxford)
   app.use('/api/admin', adminRoutes);
@@ -120,7 +121,8 @@ function createApp() {
   app.use('/api/raid', require('./routes/raid').router);   // v1.27.0 World Raid Boss
   app.use('/api/crossword', require('./routes/crossword'));   // v1.29.0 Crossword เล่นกับเพื่อน (Co-op)
   app.use('/api/daily-crossword', require('./routes/dailyCrossword'));   // v1.29.0 Daily Crossword (ด่านประจำวัน)
-  app.use('/api/ipa', require('./routes/ipa'));   // v1.30.0 ฝึกออกเสียงตาม IPA
+  app.use('/api/ipa', require('./routes/ipa'));   // v1.30.0 ฝึกออกเสียงตาม IPA (API เดิมยังอยู่ · หน้าเว็บย้ายไป IPA Quest)
+  app.use('/api/ipa-quest', require('./routes/ipaQuest').router);   // v1.34.0 IPA Quest 2.0
   app.use('/api/online', require('./routes/online'));   // v1.30.0 รางวัลออนไลน์ประจำวัน
   app.use('/api/phrases', require('./routes/phrases'));   // v1.32.0 Collocations + Phrasal Verbs
   app.use('/api/ad-boost', require('./routes/adBoost'));   // v1.31.0 ดูโฆษณาแลก EXP x2 (ปิดจนกว่าจะตั้ง ADS_REWARDED_UNIT)

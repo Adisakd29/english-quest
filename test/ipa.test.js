@@ -286,7 +286,8 @@ test('EXP เพดาน 30/วัน (reason ipa)', async () => {
 
 test('หน้าเว็บ: ลงทะเบียน · esc ทุกข้อความ · ทางเข้า', () => {
   const html = fs.readFileSync(path.join(ROOT, 'public', 'index.html'), 'utf8');
-  assert.ok(html.includes('id="screen-ipa"') && html.includes('js/ipa.js') && html.includes('css/ipa.css'));
+  // v1.34.0 หน้าเว็บย้ายไป IPA Quest 2.0 (ipa-quest.js) · API /api/ipa เดิมยังทำงาน
+  assert.ok(html.includes('id="screen-ipa"') && html.includes('js/ipa-quest.js') && html.includes('css/ipa.css'));
   assert.ok(html.includes('data-nav-to="ipa"'));
   const app = fs.readFileSync(path.join(ROOT, 'public', 'js', 'app.js'), 'utf8');
   assert.match(app, /ipa:\s+\{ screen: 'screen-ipa'/);

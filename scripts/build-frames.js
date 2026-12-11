@@ -422,6 +422,27 @@ const RAID = {
 };
 Object.assign(DESIGNS, RAID);
 
+/* v1.34.0 IPA Quest — คลื่นเสียง (แท่งความสูงต่างกันรอบวง) · ออกแบบเอง */
+function soundBars(X, n, r, maxH, fill, seed = 3) {
+  let s = '';
+  for (let i = 0; i < n; i += 1) {
+    const a = (360 / n) * i; const h = 1.2 + maxH * Math.abs(Math.sin((i + seed) * 1.7) * Math.cos(i * 0.6));
+    const [x0, y0] = pt(a, r); const [x1, y1] = pt(a, r + h);
+    s += `<line x1="${x0}" y1="${y0}" x2="${x1}" y2="${y1}" stroke="${fill}" stroke-width="1.5" stroke-linecap="round"/>`;
+  }
+  return s;
+}
+const IPAF = {
+  pf_ipa_scholar: (X) => soundBars(X, 36, 45.6, 3.4, X.lin(['#A5F3FC', '#22D3EE', '#4F46E5']))
+    + `<circle cx="50" cy="50" r="42.6" fill="none" stroke="#1E1B4B" stroke-width="7.6"/><circle cx="50" cy="50" r="42.6" fill="none" stroke="${X.lin(['#818CF8', '#4F46E5', '#22D3EE'])}" stroke-width="5.8"/>`
+    + pearls(X, 12, '#E0E7FF', 1.1, 15) + gem(X, 50, 7.2, 2.6, GEM.aqua, 'silver') + twinkle(84, 22, 1.8) + twinkle(16, 80, 1.6),
+  pf_ipa_legend: (X) => sunburst(X, ['#FFFBEB', '#FDE68A', '#F59E0B'], 20, { long: 66, short: 56, opacity: 0.85 })
+    + soundBars(X, 44, 45.2, 4.2, X.lin(['#FEF3C7', '#FBBF24', '#B45309']), 7)
+    + ring(X, METAL.gold, { w: 6 }) + pearls(X, 16, '#FFF7ED', 1.05, 11.25)
+    + crown(X, 'gold', ['sapphire', 'diamond', 'sapphire']) + gem(X, 8.4, 50, 2.2, GEM.sapphire) + gem(X, 91.6, 50, 2.2, GEM.sapphire) + twinkle(86, 30, 2.4) + twinkle(14, 30, 2.4),
+};
+Object.assign(DESIGNS, IPAF);
+
 /* v1.33.0 กรอบแอนิเมชัน (SMIL ในตัว symbol — ใช้ได้ทุกที่ที่ <use href="#id">) · ปิดเองเมื่อผู้ใช้ตั้ง "ลดการเคลื่อนไหว" (.pf-anim ใน cosmetics.css)
    sparkle = ประกายวิบวับรอบวง · orbit = แสงวิ่งรอบวง · flicker = เปลวไฟไหว */
 function animLayer(f) {

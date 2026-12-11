@@ -103,10 +103,11 @@ img.xmb-pc { object-fit: contain; }
    จึงไม่ดันสไลด์อื่นใน Carousel ให้สูงจนมีที่ว่าง (เดิม min-height 440px) · ทั้งสไลด์ยังกดได้ทั้งหมด */
 @container (max-width: 559px) {
   .xmb-bg, .xmb-art, .xmb-fx { bottom: auto; height: 50cqw; }   /* ผืนผ้า 2:1 */
-  .xmb-stage { left: auto; right: 1%; width: 66%; transform-origin: 70% 100%; }   /* ต้นไม้+ของขวัญขวา · ภาพตัวอย่างธีมซ้าย — ไม่ทับปุ่มเลื่อนสไลด์ */
-  .xmb-phone { right: auto; left: 15%; top: 10%; width: 22%; transform: rotate(-4deg); }
+  .xmb-art { left: 0; }   /* เดิมค้างค่า left 40% ของจอกว้าง → ภาพเล็กและโล่ง */
+  .xmb-stage { left: auto; right: 0; width: 70%; transform-origin: 70% 100%; }   /* ต้นไม้+ของขวัญใหญ่ด้านขวา */
+  .xmb-phone { right: auto; left: 14%; top: 9%; width: 25%; transform: rotate(-5deg); }   /* ภาพตัวอย่างธีมด้านซ้าย (เลยปุ่มเลื่อนสไลด์) */
   .xmb-phone-tag { font-size: .56rem; bottom: -8px; padding: 2px 7px; }
-  .xmb-text { width: 100%; min-height: 0; margin-top: 50cqw; justify-content: flex-start; padding: 10px 14px 14px; gap: 4px;
+  .xmb-text { width: 100%; min-height: 0; margin-top: 50cqw; justify-content: center; padding: 10px 14px 14px; gap: 4px;
     background: linear-gradient(180deg, #0F3526, #0A2619); border-top: 1.5px solid rgba(235, 199, 125, .55); }
   .xmb-kicker { display: none; }
   .xmb-title { font-size: clamp(1.1rem, 6.2cqw, 1.45rem); line-height: 1.1; }

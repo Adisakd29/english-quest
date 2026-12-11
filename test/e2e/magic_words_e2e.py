@@ -2,7 +2,7 @@
 v1.33.0 Christmas Magic Words — หน้าเว็บจริง (390 / 820 / 1280 / 1920) บน eq_dev (ช่วงกิจกรรมคริสต์มาสต้อง active)
   1 แบนเนอร์เป็นสไลด์แรกของ Event Carousel · ไม่มีปุ่มแยก (ทั้งแบนเนอร์กดได้) · ไม่ล้นจอ · ไม่มี JS error
   2 สไลด์ที่ไม่แสดง/พ้นจอ = หยุดแอนิเมชัน · สไลด์ที่แสดง = เล่น · reduced-motion = ไม่มีแอนิเมชัน
-  3 กดแบนเนอร์ → แชทโลกเปิดพร้อมคำอวยพรที่แก้ไขได้ (ยังไม่ส่ง)
+  3 กดแบนเนอร์ → แชทโลกเปิด ช่องพิมพ์ว่างพร้อมคำแนะนำ (ผู้เล่นพิมพ์เอง · ยังไม่ส่ง)
   4 ส่งเอง → ป๊อปอัปเปิดกล่องของขวัญ → ใช้ธีม → data-skin = christmas · DB: xmas_magic_words + user_themes
   5 ส่งซ้ำ → ไม่ได้รางวัลซ้ำ (ไม่มีป๊อปอัป · DB 1 แถว)
   6 สถานะรับแล้ว: "คุณได้รับของขวัญคริสต์มาสแล้ว" + กล่องเปิด · กด → คลังธีม (#/profile/settings)
@@ -64,10 +64,10 @@ async def run(b, w, h):
   await pg.evaluate("()=>document.querySelector('#evc .xmb').style.visibility=''")
   print(f'   {w}: fps แบนเนอร์เล่น ≈{fps["fps"]:.0f} / ซ่อนแบนเนอร์ ≈{fps0["fps"]:.0f} (headless ไม่มี GPU — ใช้เปรียบเทียบเท่านั้น)')
   await pg.screenshot(path=f'{OUT}/xmb_e2e_{w}.png')
-  # 3 กด → แชทโลก + prefill
+  # 3 กด → แชทโลก + คำแนะนำ (ไม่เติมข้อความ)
   await pg.locator('#evc .evc-slide.is-active .xmb-hit').click(); await pg.wait_for_timeout(2500)
-  v = await pg.evaluate("()=>{const i=document.getElementById('gc-input');return i&&{v:i.value, ro:i.readOnly, focus:document.activeElement===i}}")
-  ok(bool(v) and 'Merry Christmas' in v['v'] and not v['ro'], f'{w}: เปิดแชทโลกพร้อมคำอวยพรที่แก้ไขได้')
+  v = await pg.evaluate("()=>{const i=document.getElementById('gc-input');return i&&{v:i.value, ph:i.placeholder, ro:i.readOnly}}")
+  ok(bool(v) and v['v'] == '' and 'Merry Christmas' in v['ph'] and not v['ro'], f'{w}: เปิดแชทโลก ช่องพิมพ์ว่าง + คำแนะนำ (ผู้เล่นพิมพ์เอง)')
   ok(sql(f"SELECT COUNT(*) FROM xmas_magic_words WHERE user_id={uid}") == '0', f'{w}: ยังไม่ส่งอัตโนมัติ (ยังไม่มีรางวัล)')
   # 4 ส่งเอง → ของขวัญ
   await pg.fill('#gc-input', 'merry christmas and happy new year!'); await pg.keyboard.press('Enter'); await pg.wait_for_timeout(2600)

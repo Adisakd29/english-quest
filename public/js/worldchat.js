@@ -233,16 +233,18 @@
   }
   if (window.visualViewport) { window.visualViewport.addEventListener('resize', fitViewport); window.visualViewport.addEventListener('scroll', fitViewport); }
 
-  // v1.33.0 prefill: ข้อความเริ่มต้นที่ผู้เล่นแก้ไขได้ (เช่น คำอวยพร Christmas Magic Words) — ไม่ส่งอัตโนมัติ
-  function applyPrefill(prefill) {
-    const inp = $('gc-input'); if (!inp || !prefill) return;
-    if (!inp.value.trim()) inp.value = String(prefill).slice(0, st.maxLen);
-    inp.focus(); try { inp.setSelectionRange(inp.value.length, inp.value.length); } catch (_) { /* - */ }
-    inp.dispatchEvent(new Event('input', { bubbles: true }));
+  // v1.33.0 hint: ช่องพิมพ์ว่าง + ข้อความแนะนำ (placeholder) ให้ผู้เล่นพิมพ์เอง (เช่น คำอวยพร Christmas Magic Words) — ไม่เติมข้อความให้ ไม่ส่งอัตโนมัติ
+  function applyHint(hint) {
+    const inp = $('gc-input'); if (!inp || !hint) return;
+    if (!inp.dataset.ph) inp.dataset.ph = inp.getAttribute('placeholder') || '';
+    inp.setAttribute('placeholder', String(hint).slice(0, 80));
+    inp.focus();
+    const restore = () => { if (inp.dataset.ph !== undefined) { inp.setAttribute('placeholder', inp.dataset.ph); delete inp.dataset.ph; } };
+    inp.addEventListener('blur', () => { if (!inp.value.trim()) restore(); }, { once: true });
   }
   async function open(opts) {
-    const prefill = opts && typeof opts === 'object' ? opts.prefill : null;
-    if ($('gcp')) { const inp = $('gc-input'); if (prefill) applyPrefill(prefill); else if (inp) inp.focus(); return; }
+    const hint = opts && typeof opts === 'object' ? opts.hint : null;
+    if ($('gcp')) { const inp = $('gc-input'); if (hint) applyHint(hint); else if (inp) inp.focus(); return; }
     st.opener = document.activeElement;
     const wrap = document.createElement('div');
     wrap.className = 'gcp-wrap'; wrap.id = 'gcp';
@@ -260,7 +262,7 @@
       await load(!st.loaded);
       renderChatView();
       const inp = $('gc-input');
-      if (prefill && inp) applyPrefill(prefill);
+      if (hint && inp) applyHint(hint);
       else if (inp && window.matchMedia('(min-width: 1100px)').matches) inp.focus(); else wrap.querySelector('.gcp').focus();
     } catch (err) {
       main.innerHTML = `<div class="gl-empty" role="alert"><p>${esc(err.message || 'โหลดไม่สำเร็จ')}</p><button class="btn btn-secondary" type="button" data-gc-reload>ลองใหม่</button></div>`;

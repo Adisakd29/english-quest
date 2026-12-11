@@ -122,6 +122,7 @@ Object.assign(READERS, READERS_REST);
 /** v1.33.0 ฉายาที่สวม: ฉายา Ranked ก่อน แล้วจึงฉายา Raid (ของตกแต่ง — แสดงได้เหมือนในแรงก์/บอส) */
 function titleOf(u) {
   try {
+    if (u.ipa_title) { const n = require('./ipaQuest/titles').nameOf(u.ipa_title); if (n) return n; }   // v1.34.0 ฉายา IPA Quest (ติดเอง = แสดงก่อน)
     if (u.ranked_title) return require('../config/rankedRewards').describe(u.ranked_title).name || null;
     if (u.raid_title) return require('./raid').rewardName ? require('./raid').rewardName(u.raid_title) : null;
   } catch (_) { /* ฉายาที่ไม่รู้จัก = ไม่แสดง */ }
@@ -133,7 +134,7 @@ const { BY_ID: COS_BY_ID } = require('../config/cosmetics');
 async function getProfile(viewerId, ownerId) {
   const id = Number(ownerId);
   if (!Number.isInteger(id) || id <= 0) throw new PrivacyError('NOT_FOUND', 'ไม่พบผู้ใช้', 404);
-  const u = (await pool.query('SELECT id, username, exp, avatar, avatar_image, profile_bg, ranked_title, raid_title FROM users WHERE id = $1', [id])).rows[0];
+  const u = (await pool.query('SELECT id, username, exp, avatar, avatar_image, profile_bg, ranked_title, raid_title, ipa_title FROM users WHERE id = $1', [id])).rows[0];
   if (!u) throw new PrivacyError('NOT_FOUND', 'ไม่พบผู้ใช้', 404);
   const rel = await relationOf(viewerId, id);
   // ถูกเจ้าของบล็อก: ทำเหมือนไม่พบผู้ใช้ (ไม่เปิดเผยว่าถูกบล็อก)
