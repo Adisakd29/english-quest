@@ -37,6 +37,8 @@ async def run(b, w, h):
   await pg.evaluate("()=>EQApp.navigateTo('shop')")
   await pg.wait_for_selector('.xs-banner', timeout=20000)
   ok(await pg.locator('#screen-shop .xs-banner').count() == 1, f'{tag} แบนเนอร์อยู่ในร้าน Coin')
+  chips = await pg.locator('#sh-cols').inner_text()
+  ok('รางวัลกิจกรรม' not in chips and await pg.locator('#sh-cols [data-collection="christmas26"]').count() == 0, f'{tag} ร้าน Coin ไม่มีชิปของแลกเกล็ดหิมะ')
   bb = await pg.locator('.xs-banner').bounding_box()
   ok(bb and bb['width'] <= w and bb['height'] >= 200, f'{tag} แบนเนอร์ขนาด {bb and int(bb["width"])}×{bb and int(bb["height"])}')
   title_vis = await pg.evaluate("()=>{const t=document.querySelector('.xs-title').getBoundingClientRect();const b=document.querySelector('.xs-banner').getBoundingClientRect();return t.right<=b.right+1&&t.bottom<=b.bottom+1&&t.width>50}")

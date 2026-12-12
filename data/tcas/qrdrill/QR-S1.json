@@ -1,0 +1,342 @@
+{
+ "exam": "qrdrill",
+ "setId": "QR-S1",
+ "title": "ฝึก Q-R ชุดที่ 1 · ชีวิตประจำวัน",
+ "version": 1,
+ "original": true,
+ "level": 1,
+ "sections": [
+  {
+   "id": "qr",
+   "groups": [
+    {
+     "id": "QR-S1-G01",
+     "type": "qr",
+     "instructionTh": "เลือกคำตอบที่เหมาะสมที่สุดสำหรับคำถามหรือข้อความ (Q-R)",
+     "title": "Can I borrow your eraser for a second?",
+     "dialogue": [
+      {
+       "speaker": "Q",
+       "text": "Can I borrow your eraser for a second?"
+      },
+      {
+       "speaker": "R",
+       "text": "___1___"
+      }
+     ],
+     "items": [
+      {
+       "id": "QR-S1-001",
+       "blank": 1,
+       "stem": "",
+       "options": [
+        "Yes, I borrowed it yesterday.",
+        "Sure, here you are.",
+        "No, it's my second one.",
+        "I'll erase it for you later."
+       ],
+       "answer": 1,
+       "skill": "functional_language",
+       "explanationTh": "ขอยืมยางลบ จึงตอบรับและยื่นให้ \"Sure, here you are.\" ส่วน \"I borrowed it yesterday\" สลับบทบาท (คนขอยืมคือผู้ถาม) \"it's my second one\" หลอกด้วยคำว่า second (for a second = แป๊บเดียว) และ \"I'll erase it for you\" ไม่ได้ตอบคำขอยืม"
+      }
+     ]
+    },
+    {
+     "id": "QR-S1-G02",
+     "type": "qr",
+     "instructionTh": "เลือกคำตอบที่เหมาะสมที่สุดสำหรับคำถามหรือข้อความ (Q-R)",
+     "title": "What's the weather like in Chiang Mai this time of year?",
+     "dialogue": [
+      {
+       "speaker": "Q",
+       "text": "What's the weather like in Chiang Mai this time of year?"
+      },
+      {
+       "speaker": "R",
+       "text": "___1___"
+      }
+     ],
+     "items": [
+      {
+       "id": "QR-S1-002",
+       "blank": 1,
+       "stem": "",
+       "options": [
+        "I'd like to go there next year.",
+        "It takes about an hour by plane.",
+        "Yes, I like the weather there.",
+        "It's cool and dry, mostly."
+       ],
+       "answer": 3,
+       "skill": "functional_language",
+       "explanationTh": "ถามว่าอากาศเป็นอย่างไร (What's ... like) จึงบอกลักษณะอากาศ \"cool and dry\" ส่วน \"I'd like to go\" หลอกด้วยคำว่า like \"takes about an hour by plane\" ตอบเรื่องการเดินทาง และ \"Yes, I like the weather there\" ตอบ Yes/No กับคำถามแบบ What ไม่ได้"
+      }
+     ]
+    },
+    {
+     "id": "QR-S1-G03",
+     "type": "qr",
+     "instructionTh": "เลือกคำตอบที่เหมาะสมที่สุดสำหรับคำถามหรือข้อความ (Q-R)",
+     "title": "I'm sorry I'm late. The traffic was awful.",
+     "dialogue": [
+      {
+       "speaker": "Q",
+       "text": "I'm sorry I'm late. The traffic was awful."
+      },
+      {
+       "speaker": "R",
+       "text": "___1___"
+      }
+     ],
+     "items": [
+      {
+       "id": "QR-S1-003",
+       "blank": 1,
+       "stem": "",
+       "options": [
+        "Never mind. We've only just started.",
+        "Yes, the traffic is awful every day.",
+        "Me too. I'm never late.",
+        "Sorry, I don't know the way."
+       ],
+       "answer": 0,
+       "skill": "social_response",
+       "explanationTh": "อีกฝ่ายขอโทษที่มาสาย จึงตอบรับคำขอโทษ \"Never mind. We've only just started.\" ส่วน \"the traffic is awful every day\" รับแค่เรื่องรถติดแต่ไม่ตอบคำขอโทษ \"Me too. I'm never late.\" ขัดกันเอง และ \"I don't know the way\" ไม่เกี่ยวกับสถานการณ์"
+      }
+     ]
+    },
+    {
+     "id": "QR-S1-G04",
+     "type": "qr",
+     "instructionTh": "เลือกคำตอบที่เหมาะสมที่สุดสำหรับคำถามหรือข้อความ (Q-R)",
+     "title": "Which bus goes to the Grand Palace?",
+     "dialogue": [
+      {
+       "speaker": "Q",
+       "text": "Which bus goes to the Grand Palace?"
+      },
+      {
+       "speaker": "R",
+       "text": "___1___"
+      }
+     ],
+     "items": [
+      {
+       "id": "QR-S1-004",
+       "blank": 1,
+       "stem": "",
+       "options": [
+        "It's a very beautiful palace.",
+        "The bus is quite full today.",
+        "Take number 53 from across the road.",
+        "I go there by bus every day after school."
+       ],
+       "answer": 2,
+       "skill": "functional_language",
+       "explanationTh": "ถามว่ารถเมล์สายไหนไป จึงบอกสายและจุดขึ้นรถ \"Take number 53\" ส่วน \"beautiful palace\" บรรยายวัง \"The bus is quite full\" ไม่ได้บอกสาย และ \"I go there by bus every day\" เล่าเรื่องตัวเองแต่ไม่ได้บอกว่าสายไหน"
+      }
+     ]
+    },
+    {
+     "id": "QR-S1-G05",
+     "type": "qr",
+     "instructionTh": "เลือกคำตอบที่เหมาะสมที่สุดสำหรับคำถามหรือข้อความ (Q-R)",
+     "title": "Would you like to join our English club?",
+     "dialogue": [
+      {
+       "speaker": "Q",
+       "text": "Would you like to join our English club?"
+      },
+      {
+       "speaker": "R",
+       "text": "___1___"
+      }
+     ],
+     "items": [
+      {
+       "id": "QR-S1-005",
+       "blank": 1,
+       "stem": "",
+       "options": [
+        "I'd love to. When does it meet?",
+        "English is my favourite subject too.",
+        "Yes, I'd like a club sandwich.",
+        "It's on the second floor, I think."
+       ],
+       "answer": 0,
+       "skill": "social_response",
+       "explanationTh": "ชวนเข้าชมรม จึงตอบรับคำชวนและถามต่อ \"I'd love to. When does it meet?\" ส่วน \"my favourite subject too\" ไม่ได้ตอบคำชวน \"club sandwich\" หลอกด้วยคำว่า club และ \"on the second floor\" ตอบว่าอยู่ที่ไหน ซึ่งไม่ได้ถาม"
+      }
+     ]
+    },
+    {
+     "id": "QR-S1-G06",
+     "type": "qr",
+     "instructionTh": "เลือกคำตอบที่เหมาะสมที่สุดสำหรับคำถามหรือข้อความ (Q-R)",
+     "title": "How much are these mangoes?",
+     "dialogue": [
+      {
+       "speaker": "Q",
+       "text": "How much are these mangoes?"
+      },
+      {
+       "speaker": "R",
+       "text": "___1___"
+      }
+     ],
+     "items": [
+      {
+       "id": "QR-S1-006",
+       "blank": 1,
+       "stem": "",
+       "options": [
+        "They're very sweet.",
+        "Three, please.",
+        "I bought a lot yesterday.",
+        "Sixty baht a kilo."
+       ],
+       "answer": 3,
+       "skill": "functional_language",
+       "explanationTh": "How much ถามราคา จึงตอบราคา \"Sixty baht a kilo.\" ส่วน \"very sweet\" บอกรสชาติ \"Three, please.\" เป็นคำพูดของผู้ซื้อที่บอกจำนวน (สลับบทบาท) และ \"I bought a lot yesterday\" ไม่ได้บอกราคา"
+      }
+     ]
+    },
+    {
+     "id": "QR-S1-G07",
+     "type": "qr",
+     "instructionTh": "เลือกคำตอบที่เหมาะสมที่สุดสำหรับคำถามหรือข้อความ (Q-R)",
+     "title": "Happy birthday! This is for you.",
+     "dialogue": [
+      {
+       "speaker": "Q",
+       "text": "Happy birthday! This is for you."
+      },
+      {
+       "speaker": "R",
+       "text": "___1___"
+      }
+     ],
+     "items": [
+      {
+       "id": "QR-S1-007",
+       "blank": 1,
+       "stem": "",
+       "options": [
+        "You're welcome. Enjoy it.",
+        "Thank you! Can I open it now?",
+        "Happy birthday to you too!",
+        "How old are you now?"
+       ],
+       "answer": 1,
+       "skill": "social_response",
+       "explanationTh": "ได้รับของขวัญวันเกิด จึงขอบคุณ \"Thank you! Can I open it now?\" ส่วน \"You're welcome\" เป็นคำตอบของคนให้ (สลับบทบาท) \"Happy birthday to you too!\" ใช้ไม่ได้เพราะเป็นวันเกิดของผู้ตอบเอง และ \"How old are you now?\" ถามอายุผู้ให้ซึ่งไม่ใช่คนที่เกิดวันนี้"
+      }
+     ]
+    },
+    {
+     "id": "QR-S1-G08",
+     "type": "qr",
+     "instructionTh": "เลือกคำตอบที่เหมาะสมที่สุดสำหรับคำถามหรือข้อความ (Q-R)",
+     "title": "Could you help me with this maths problem?",
+     "dialogue": [
+      {
+       "speaker": "Q",
+       "text": "Could you help me with this maths problem?"
+      },
+      {
+       "speaker": "R",
+       "text": "___1___"
+      }
+     ],
+     "items": [
+      {
+       "id": "QR-S1-008",
+       "blank": 1,
+       "stem": "",
+       "options": [
+        "No problem. Maths is a subject at school.",
+        "I helped him yesterday.",
+        "Sure. Which part don't you understand?",
+        "Yes, it's a big problem."
+       ],
+       "answer": 2,
+       "skill": "functional_language",
+       "explanationTh": "ขอให้ช่วยทำโจทย์ จึงตอบรับและถามว่าติดตรงไหน ส่วน \"Maths is a subject\" ตอบรับแต่ต่อด้วยข้อความไม่มีความหมายในบริบท \"I helped him yesterday\" พูดถึงคนอื่น และ \"it's a big problem\" หลอกด้วยคำว่า problem"
+      }
+     ]
+    },
+    {
+     "id": "QR-S1-G09",
+     "type": "qr",
+     "instructionTh": "เลือกคำตอบที่เหมาะสมที่สุดสำหรับคำถามหรือข้อความ (Q-R)",
+     "title": "Is there a pharmacy near here?",
+     "dialogue": [
+      {
+       "speaker": "Q",
+       "text": "Is there a pharmacy near here?"
+      },
+      {
+       "speaker": "R",
+       "text": "___1___"
+      }
+     ],
+     "items": [
+      {
+       "id": "QR-S1-009",
+       "blank": 1,
+       "stem": "",
+       "options": [
+        "Yes, there's one next to the bank.",
+        "I need some medicine for my cold.",
+        "No, I'm not near here.",
+        "I'm a pharmacist's daughter."
+       ],
+       "answer": 0,
+       "skill": "functional_language",
+       "explanationTh": "ถามว่ามีร้านขายยาใกล้ๆ ไหม จึงตอบว่ามีและบอกที่ตั้ง ส่วน \"I need some medicine\" เป็นคำพูดของคนที่กำลังหาร้าน (สลับบทบาท) \"I'm not near here\" ใช้คำว่า near ผิดความหมาย และ \"a pharmacist's daughter\" หลอกด้วยคำที่คล้าย pharmacy"
+      }
+     ]
+    },
+    {
+     "id": "QR-S1-G10",
+     "type": "qr",
+     "instructionTh": "เลือกคำตอบที่เหมาะสมที่สุดสำหรับคำถามหรือข้อความ (Q-R)",
+     "title": "I passed my swimming test today!",
+     "dialogue": [
+      {
+       "speaker": "Q",
+       "text": "I passed my swimming test today!"
+      },
+      {
+       "speaker": "R",
+       "text": "___1___"
+      }
+     ],
+     "items": [
+      {
+       "id": "QR-S1-010",
+       "blank": 1,
+       "stem": "",
+       "options": [
+        "Don't worry. You'll pass next time.",
+        "Yes, I swim every day.",
+        "Today is Wednesday, isn't it?",
+        "Well done! I knew you could do it."
+       ],
+       "answer": 3,
+       "skill": "social_response",
+       "explanationTh": "เพื่อนบอกข่าวดีว่าสอบว่ายน้ำผ่าน จึงแสดงความยินดี \"Well done!\" ส่วน \"You'll pass next time\" เป็นการปลอบคนสอบตก (ขัดกับข่าว) \"I swim every day\" พูดเรื่องตัวเอง และ \"Today is Wednesday\" หลอกด้วยคำว่า today"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "review": {
+  "passed": true,
+  "date": "2026-12-12",
+  "total": 10,
+  "method": "เจ้าของระบบสั่งเผยแพร่โดยไม่ต้องให้คนตรวจ (12 ธ.ค. 2569) · ผ่านตัวตรวจโครงสร้าง (validate.js) และผู้เขียน (AI) ตรวจทานทีละข้อ · ยังไม่ได้ตรวจโดยคน และยังไม่ได้ทำ blind-solve แบบอิสระ",
+  "ownerWaiver": true
+ }
+}

@@ -1,0 +1,342 @@
+{
+ "exam": "qrdrill",
+ "setId": "QR-S4",
+ "title": "ฝึก Q-R ชุดที่ 4 · สำนวนที่ใช้บ่อย",
+ "version": 1,
+ "original": true,
+ "level": 2,
+ "sections": [
+  {
+   "id": "qr",
+   "groups": [
+    {
+     "id": "QR-S4-G01",
+     "type": "qr",
+     "instructionTh": "เลือกคำตอบที่เหมาะสมที่สุดสำหรับคำถามหรือข้อความ (Q-R)",
+     "title": "You don't happen to have a pen I could borrow, do you?",
+     "dialogue": [
+      {
+       "speaker": "Q",
+       "text": "You don't happen to have a pen I could borrow, do you?"
+      },
+      {
+       "speaker": "R",
+       "text": "___1___"
+      }
+     ],
+     "items": [
+      {
+       "id": "QR-S4-001",
+       "blank": 1,
+       "stem": "",
+       "options": [
+        "I've got a pencil, if that helps.",
+        "Yes, I don't.",
+        "Nothing happened to it, I promise.",
+        "No, I never borrow pens."
+       ],
+       "answer": 0,
+       "skill": "functional_language",
+       "explanationTh": "You don't happen to have ...? เป็นการขอยืมแบบสุภาพ จึงเสนอสิ่งที่มีแทน \"I've got a pencil, if that helps.\" ส่วน \"Yes, I don't.\" ขัดกันเอง \"Nothing happened\" หลอกด้วยคำว่า happen และ \"I never borrow pens\" สลับบทบาท (ผู้ถามเป็นคนยืม)"
+      }
+     ]
+    },
+    {
+     "id": "QR-S4-G02",
+     "type": "qr",
+     "instructionTh": "เลือกคำตอบที่เหมาะสมที่สุดสำหรับคำถามหรือข้อความ (Q-R)",
+     "title": "How long have you been learning Japanese?",
+     "dialogue": [
+      {
+       "speaker": "Q",
+       "text": "How long have you been learning Japanese?"
+      },
+      {
+       "speaker": "R",
+       "text": "___1___"
+      }
+     ],
+     "items": [
+      {
+       "id": "QR-S4-002",
+       "blank": 1,
+       "stem": "",
+       "options": [
+        "In two years' time.",
+        "Two years ago.",
+        "For about two years now.",
+        "Every Tuesday evening."
+       ],
+       "answer": 2,
+       "skill": "functional_language",
+       "explanationTh": "How long have you been ...? ถามระยะเวลาตั้งแต่เริ่มจนถึงตอนนี้ จึงตอบด้วย for + ระยะเวลา ส่วน \"In two years' time\" หมายถึงอนาคต \"Two years ago\" บอกจุดเริ่มในอดีต (ตอบ When did you start?) และ \"Every Tuesday evening\" ตอบความถี่"
+      }
+     ]
+    },
+    {
+     "id": "QR-S4-G03",
+     "type": "qr",
+     "instructionTh": "เลือกคำตอบที่เหมาะสมที่สุดสำหรับคำถามหรือข้อความ (Q-R)",
+     "title": "It's freezing in here. Can we turn off the air conditioner?",
+     "dialogue": [
+      {
+       "speaker": "Q",
+       "text": "It's freezing in here. Can we turn off the air conditioner?"
+      },
+      {
+       "speaker": "R",
+       "text": "___1___"
+      }
+     ],
+     "items": [
+      {
+       "id": "QR-S4-003",
+       "blank": 1,
+       "stem": "",
+       "options": [
+        "Sure. I'll make it even colder.",
+        "Sure. I'm a bit cold too.",
+        "Yes, the freezer is full.",
+        "Turn left at the end of the road."
+       ],
+       "answer": 1,
+       "skill": "social_response",
+       "explanationTh": "freezing = หนาวมาก จึงตอบรับและเห็นด้วย ส่วน \"make it even colder\" ขัดกับคำขอ \"the freezer is full\" หลอกด้วยคำว่า freezing และ \"Turn left\" หลอกด้วยคำว่า turn"
+      }
+     ]
+    },
+    {
+     "id": "QR-S4-G04",
+     "type": "qr",
+     "instructionTh": "เลือกคำตอบที่เหมาะสมที่สุดสำหรับคำถามหรือข้อความ (Q-R)",
+     "title": "I'm sorry, but you can't take photos inside the museum.",
+     "dialogue": [
+      {
+       "speaker": "Q",
+       "text": "I'm sorry, but you can't take photos inside the museum."
+      },
+      {
+       "speaker": "R",
+       "text": "___1___"
+      }
+     ],
+     "items": [
+      {
+       "id": "QR-S4-004",
+       "blank": 1,
+       "stem": "",
+       "options": [
+        "That's OK. I'll take a few more.",
+        "Don't be sorry. They're really good photos.",
+        "Can you take one of me, then?",
+        "Oh, I didn't know. I'll put my phone away."
+       ],
+       "answer": 3,
+       "skill": "social_response",
+       "explanationTh": "เจ้าหน้าที่แจ้งกฎห้ามถ่ายรูป จึงขอโทษและทำตาม ส่วน \"I'll take a few more\" ฝ่าฝืนกฎ \"Don't be sorry\" ไม่เข้าใจว่า I'm sorry ในที่นี้เป็นการบอกกฎอย่างสุภาพ และ \"Can you take one of me\" ขอให้คนที่เพิ่งห้ามถ่ายรูปช่วยถ่าย"
+      }
+     ]
+    },
+    {
+     "id": "QR-S4-G05",
+     "type": "qr",
+     "instructionTh": "เลือกคำตอบที่เหมาะสมที่สุดสำหรับคำถามหรือข้อความ (Q-R)",
+     "title": "What do you say we get there early to find good seats?",
+     "dialogue": [
+      {
+       "speaker": "Q",
+       "text": "What do you say we get there early to find good seats?"
+      },
+      {
+       "speaker": "R",
+       "text": "___1___"
+      }
+     ],
+     "items": [
+      {
+       "id": "QR-S4-005",
+       "blank": 1,
+       "stem": "",
+       "options": [
+        "I say good morning.",
+        "The seats are very comfortable.",
+        "Good thinking. Let's leave at six.",
+        "We got good seats at the front."
+       ],
+       "answer": 2,
+       "skill": "social_response",
+       "explanationTh": "What do you say we ...? = ชวนว่า \"เราไป...กันไหม\" จึงเห็นด้วยและนัดเวลา ส่วน \"I say good morning\" ตีความ say ตามตัวอักษร \"very comfortable\" บรรยายที่นั่ง และ \"We got good seats\" พูดเหมือนไปถึงแล้ว (ผิดกาล)"
+      }
+     ]
+    },
+    {
+     "id": "QR-S4-G06",
+     "type": "qr",
+     "instructionTh": "เลือกคำตอบที่เหมาะสมที่สุดสำหรับคำถามหรือข้อความ (Q-R)",
+     "title": "That's the second time you've forgotten your PE kit this wee",
+     "dialogue": [
+      {
+       "speaker": "Q",
+       "text": "That's the second time you've forgotten your PE kit this week."
+      },
+      {
+       "speaker": "R",
+       "text": "___1___"
+      }
+     ],
+     "items": [
+      {
+       "id": "QR-S4-006",
+       "blank": 1,
+       "stem": "",
+       "options": [
+        "I know, sorry. It won't happen again.",
+        "Yes, I remembered it twice.",
+        "It's my second favourite subject.",
+        "Don't forget yours, either."
+       ],
+       "answer": 0,
+       "skill": "social_response",
+       "explanationTh": "ครู/เพื่อนตำหนิที่ลืมชุดพละ จึงยอมรับและขอโทษ ส่วน \"I remembered it twice\" ขัดกับข้อเท็จจริง \"second favourite subject\" หลอกด้วยคำว่า second และ \"Don't forget yours, either\" ตอบกลับเหมือนอีกฝ่ายเป็นคนลืม"
+      }
+     ]
+    },
+    {
+     "id": "QR-S4-G07",
+     "type": "qr",
+     "instructionTh": "เลือกคำตอบที่เหมาะสมที่สุดสำหรับคำถามหรือข้อความ (Q-R)",
+     "title": "Excuse me, do you know if this bus stops at Siam?",
+     "dialogue": [
+      {
+       "speaker": "Q",
+       "text": "Excuse me, do you know if this bus stops at Siam?"
+      },
+      {
+       "speaker": "R",
+       "text": "___1___"
+      }
+     ],
+     "items": [
+      {
+       "id": "QR-S4-007",
+       "blank": 1,
+       "stem": "",
+       "options": [
+        "No, I don't stop here.",
+        "Yes, I know Siam very well.",
+        "It costs fifteen baht from here to Siam.",
+        "Yes, it does. It's the stop after next."
+       ],
+       "answer": 3,
+       "skill": "functional_language",
+       "explanationTh": "ถามว่ารถคันนี้จอดที่สยามไหม จึงตอบว่าจอดและบอกป้าย ส่วน \"I don't stop here\" ใช้ประธานผิด (ถามถึงรถ ไม่ใช่ตัวผู้ตอบ) \"I know Siam very well\" ตอบแค่ do you know และ \"fifteen baht\" ตอบราคา"
+      }
+     ]
+    },
+    {
+     "id": "QR-S4-G08",
+     "type": "qr",
+     "instructionTh": "เลือกคำตอบที่เหมาะสมที่สุดสำหรับคำถามหรือข้อความ (Q-R)",
+     "title": "I've had enough of this rain. It hasn't stopped for days!",
+     "dialogue": [
+      {
+       "speaker": "Q",
+       "text": "I've had enough of this rain. It hasn't stopped for days!"
+      },
+      {
+       "speaker": "R",
+       "text": "___1___"
+      }
+     ],
+     "items": [
+      {
+       "id": "QR-S4-008",
+       "blank": 1,
+       "stem": "",
+       "options": [
+        "Yes, I've had enough to eat.",
+        "Tell me about it. Everything's so damp.",
+        "Me neither. I love the rain.",
+        "Take an umbrella with you. It's sunny."
+       ],
+       "answer": 1,
+       "skill": "social_response",
+       "explanationTh": "had enough of = เบื่อเต็มที \"Tell me about it.\" เป็นสำนวนแปลว่า \"นั่นสิ เห็นด้วย\" ส่วน \"had enough to eat\" ใช้ had enough ผิดความหมาย \"Me neither. I love the rain.\" ใช้ neither ผิดและขัดกันเอง และ \"Take an umbrella with you. It's sunny.\" ขัดกันเองและขัดกับที่ฝนตกอยู่"
+      }
+     ]
+    },
+    {
+     "id": "QR-S4-G09",
+     "type": "qr",
+     "instructionTh": "เลือกคำตอบที่เหมาะสมที่สุดสำหรับคำถามหรือข้อความ (Q-R)",
+     "title": "Would you prefer tea or coffee?",
+     "dialogue": [
+      {
+       "speaker": "Q",
+       "text": "Would you prefer tea or coffee?"
+      },
+      {
+       "speaker": "R",
+       "text": "___1___"
+      }
+     ],
+     "items": [
+      {
+       "id": "QR-S4-009",
+       "blank": 1,
+       "stem": "",
+       "options": [
+        "Yes, please.",
+        "I prefer to sit here.",
+        "Tea, please, with no sugar.",
+        "Both of them are hot drinks, aren't they?"
+       ],
+       "answer": 2,
+       "skill": "functional_language",
+       "explanationTh": "คำถามให้เลือก A or B ต้องตอบตัวเลือก \"Tea, please\" ส่วน \"Yes, please.\" ตอบ Yes/No กับคำถามให้เลือกไม่ได้ \"prefer to sit here\" หลอกด้วยคำว่า prefer และ \"Both of them are hot drinks\" ไม่ได้เลือก"
+      }
+     ]
+    },
+    {
+     "id": "QR-S4-G10",
+     "type": "qr",
+     "instructionTh": "เลือกคำตอบที่เหมาะสมที่สุดสำหรับคำถามหรือข้อความ (Q-R)",
+     "title": "I heard you're moving to Khon Kaen. Is that true?",
+     "dialogue": [
+      {
+       "speaker": "Q",
+       "text": "I heard you're moving to Khon Kaen. Is that true?"
+      },
+      {
+       "speaker": "R",
+       "text": "___1___"
+      }
+     ],
+     "items": [
+      {
+       "id": "QR-S4-010",
+       "blank": 1,
+       "stem": "",
+       "options": [
+        "Yes, my dad got a job there.",
+        "No, I can't hear you very well.",
+        "Khon Kaen is in the northeast.",
+        "I moved the table yesterday."
+       ],
+       "answer": 0,
+       "skill": "functional_language",
+       "explanationTh": "ถามยืนยันข่าวว่าจะย้ายจริงไหม จึงยืนยันพร้อมเหตุผล ส่วน \"I can't hear you\" หลอกด้วยคำว่า heard \"in the northeast\" ให้ข้อมูลภูมิศาสตร์แทนคำตอบ และ \"moved the table\" ใช้ move ผิดความหมาย"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "review": {
+  "passed": true,
+  "date": "2026-12-12",
+  "total": 10,
+  "method": "เจ้าของระบบสั่งเผยแพร่โดยไม่ต้องให้คนตรวจ (12 ธ.ค. 2569) · ผ่านตัวตรวจโครงสร้าง (validate.js) และผู้เขียน (AI) ตรวจทานทีละข้อ · ยังไม่ได้ตรวจโดยคน และยังไม่ได้ทำ blind-solve แบบอิสระ",
+  "ownerWaiver": true
+ }
+}

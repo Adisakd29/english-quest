@@ -78,7 +78,7 @@ test('หน้ารวม: TGAT1/A-Level ชุดละ 8 · ไม่มี�
   const u = await makeUser();
   const r = await req('GET', '/api/tcas', { token: u.token });
   assert.strictEqual(r.status, 200);
-  assert.deepStrictEqual(r.body.exams.filter((e) => e.group === 'tcas').map((e) => [e.id, e.minutes, e.sets.length]), [['tgat1', 60, 8], ['alevel', 90, 8]]);
+  assert.deepStrictEqual(r.body.exams.filter((e) => e.group === 'tcas').map((e) => [e.id, e.minutes, e.sets.length]), [['tgat1', 60, 8], ['alevel', 90, 8], ['qrdrill', 5, 6]]);   // v1.35.1 + ฝึก Q-R เร็ว
   assert.ok(!/"answer"|explanationTh/.test(r.raw));
   assert.strictEqual((await req('GET', '/api/tcas')).status, 401);
 });
@@ -297,7 +297,8 @@ test('v1.19.2 ระดับความยาก: เรียงจากง�
   let h = await hub();
   assert.strictEqual(h.levelReadyScore, 60);
   const lv = (e, n) => e.sets.find((x) => x.level === n);
-  for (const e of h.exams.filter((x) => x.group === 'tcas')) {
+  assert.deepStrictEqual(h.exams.find((x) => x.id === 'qrdrill').sets.map((x) => x.level), [1, 1, 2, 2, 3, 3]);   // v1.35.1 ฝึก Q-R เร็ว 6 ชุด
+  for (const e of h.exams.filter((x) => x.group === 'tcas' && x.id !== 'qrdrill')) {
     assert.deepStrictEqual(e.sets.map((x) => x.level), [1, 1, 1, 1, 2, 2, 3, 3]);
     assert.match(lv(e, 2).levelTh, /ท้าทาย/); assert.match(e.sets[0].levelTh, /มาตรฐาน/); assert.match(lv(e, 3).levelTh, /เข้มข้น/);
     assert.ok(e.sets.filter((x) => x.level > 1).every((x) => x.ready === false));

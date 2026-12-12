@@ -1,0 +1,342 @@
+{
+ "exam": "qrdrill",
+ "setId": "QR-S6",
+ "title": "ฝึก Q-R ชุดที่ 6 · สำนวนระดับสูง",
+ "version": 1,
+ "original": true,
+ "level": 3,
+ "sections": [
+  {
+   "id": "qr",
+   "groups": [
+    {
+     "id": "QR-S6-G01",
+     "type": "qr",
+     "instructionTh": "เลือกคำตอบที่เหมาะสมที่สุดสำหรับคำถามหรือข้อความ (Q-R)",
+     "title": "I'm not sure I follow. Could you run that by me again?",
+     "dialogue": [
+      {
+       "speaker": "Q",
+       "text": "I'm not sure I follow. Could you run that by me again?"
+      },
+      {
+       "speaker": "R",
+       "text": "___1___"
+      }
+     ],
+     "items": [
+      {
+       "id": "QR-S6-001",
+       "blank": 1,
+       "stem": "",
+       "options": [
+        "Sorry, I don't run very fast.",
+        "Follow me. It's this way.",
+        "Sure. Let me put it another way.",
+        "You're right. I'll stop running."
+       ],
+       "answer": 2,
+       "skill": "functional_language",
+       "explanationTh": "I don't follow = ไม่เข้าใจ และ run that by me again = อธิบายอีกครั้ง จึงตอบว่าจะอธิบายใหม่ ส่วน \"I don't run very fast\" และ \"I'll stop running\" ตีความ run ตามตัวอักษร และ \"Follow me\" ตีความ follow ว่าตามไป"
+      }
+     ]
+    },
+    {
+     "id": "QR-S6-G02",
+     "type": "qr",
+     "instructionTh": "เลือกคำตอบที่เหมาะสมที่สุดสำหรับคำถามหรือข้อความ (Q-R)",
+     "title": "Is it just me, or is this lecture going on forever?",
+     "dialogue": [
+      {
+       "speaker": "Q",
+       "text": "Is it just me, or is this lecture going on forever?"
+      },
+      {
+       "speaker": "R",
+       "text": "___1___"
+      }
+     ],
+     "items": [
+      {
+       "id": "QR-S6-002",
+       "blank": 1,
+       "stem": "",
+       "options": [
+        "Yes, it's just you and me here.",
+        "Forever is a very long time to sit still.",
+        "No, it's only me who's bored.",
+        "It's not just you. I can barely stay awake."
+       ],
+       "answer": 3,
+       "skill": "social_response",
+       "explanationTh": "Is it just me, or ...? = ถามว่าคนอื่นรู้สึกเหมือนกันไหม จึงตอบว่ารู้สึกเหมือนกัน ส่วน \"just you and me here\" ตีความตามตัวอักษร \"Forever is a very long time\" ไม่ได้ตอบ และ \"No, it's only me who's bored\" ขัดกันเอง (ปฏิเสธแต่บอกว่าเบื่อคนเดียว)"
+      }
+     ]
+    },
+    {
+     "id": "QR-S6-G03",
+     "type": "qr",
+     "instructionTh": "เลือกคำตอบที่เหมาะสมที่สุดสำหรับคำถามหรือข้อความ (Q-R)",
+     "title": "We'd better get a move on, or we'll miss the ferry.",
+     "dialogue": [
+      {
+       "speaker": "Q",
+       "text": "We'd better get a move on, or we'll miss the ferry."
+      },
+      {
+       "speaker": "R",
+       "text": "___1___"
+      }
+     ],
+     "items": [
+      {
+       "id": "QR-S6-003",
+       "blank": 1,
+       "stem": "",
+       "options": [
+        "I'd rather move to a bigger flat.",
+        "You're right. Grab your bag and let's go.",
+        "The ferry moves quite slowly in the rain.",
+        "Don't worry. I'll miss you too."
+       ],
+       "answer": 1,
+       "skill": "social_response",
+       "explanationTh": "get a move on = รีบหน่อย จึงตอบรับและเตรียมออกไป ส่วน \"move to a bigger flat\" และ \"moves quite slowly\" หลอกด้วยคำว่า move และ \"I'll miss you\" ใช้ miss ผิดความหมาย (miss the ferry = ตกเรือ)"
+      }
+     ]
+    },
+    {
+     "id": "QR-S6-G04",
+     "type": "qr",
+     "instructionTh": "เลือกคำตอบที่เหมาะสมที่สุดสำหรับคำถามหรือข้อความ (Q-R)",
+     "title": "Your presentation was spot on. Who helped you prepare?",
+     "dialogue": [
+      {
+       "speaker": "Q",
+       "text": "Your presentation was spot on. Who helped you prepare?"
+      },
+      {
+       "speaker": "R",
+       "text": "___1___"
+      }
+     ],
+     "items": [
+      {
+       "id": "QR-S6-004",
+       "blank": 1,
+       "stem": "",
+       "options": [
+        "Nobody, actually. I did it all myself.",
+        "Thanks. It was right there on the spot.",
+        "I prepared it on Monday.",
+        "Yes, somebody helped me."
+       ],
+       "answer": 0,
+       "skill": "functional_language",
+       "explanationTh": "Who ถามว่าใครช่วย จึงตอบว่าทำเองคนเดียว ส่วน \"on the spot\" หลอกด้วยคำว่า spot (spot on = ดีเยี่ยม ตรงประเด็น) \"on Monday\" ตอบว่าเมื่อไร และ \"Yes, somebody helped me\" ตอบ Yes กับคำถาม Who ไม่ได้"
+      }
+     ]
+    },
+    {
+     "id": "QR-S6-G05",
+     "type": "qr",
+     "instructionTh": "เลือกคำตอบที่เหมาะสมที่สุดสำหรับคำถามหรือข้อความ (Q-R)",
+     "title": "I don't mean to pry, but are you and Nok still friends?",
+     "dialogue": [
+      {
+       "speaker": "Q",
+       "text": "I don't mean to pry, but are you and Nok still friends?"
+      },
+      {
+       "speaker": "R",
+       "text": "___1___"
+      }
+     ],
+     "items": [
+      {
+       "id": "QR-S6-005",
+       "blank": 1,
+       "stem": "",
+       "options": [
+        "Sure, I'll fry some for you.",
+        "No, I don't mean it either.",
+        "Nok is in Year 11 at our school, I think.",
+        "We are. We just had a small disagreement."
+       ],
+       "answer": 3,
+       "skill": "social_response",
+       "explanationTh": "pry = ยุ่งเรื่องส่วนตัว อีกฝ่ายถามอย่างเกรงใจ จึงตอบตรงคำถาม ส่วน \"fry\" หลอกด้วยเสียงคล้าย pry \"I don't mean it either\" หลอกด้วยคำว่า mean และ \"Nok is in Year 11\" บอกข้อมูลที่ไม่ได้ถาม"
+      }
+     ]
+    },
+    {
+     "id": "QR-S6-G06",
+     "type": "qr",
+     "instructionTh": "เลือกคำตอบที่เหมาะสมที่สุดสำหรับคำถามหรือข้อความ (Q-R)",
+     "title": "Let's play it by ear and decide on the day.",
+     "dialogue": [
+      {
+       "speaker": "Q",
+       "text": "Let's play it by ear and decide on the day."
+      },
+      {
+       "speaker": "R",
+       "text": "___1___"
+      }
+     ],
+     "items": [
+      {
+       "id": "QR-S6-006",
+       "blank": 1,
+       "stem": "",
+       "options": [
+        "I can't play anything by ear.",
+        "OK, I'll bring my earphones.",
+        "Fine by me. I'm flexible.",
+        "The day after is better for me."
+       ],
+       "answer": 2,
+       "skill": "social_response",
+       "explanationTh": "play it by ear = ไม่วางแผนล่วงหน้า ดูสถานการณ์ไปก่อน จึงตอบรับ \"Fine by me.\" ส่วน \"can't play anything by ear\" ตีความว่าเล่นดนตรีด้วยหู \"earphones\" หลอกด้วยคำว่า ear และ \"The day after\" เข้าใจ on the day ผิด (on the day = ในวันนั้นเอง)"
+      }
+     ]
+    },
+    {
+     "id": "QR-S6-G07",
+     "type": "qr",
+     "instructionTh": "เลือกคำตอบที่เหมาะสมที่สุดสำหรับคำถามหรือข้อความ (Q-R)",
+     "title": "Have you any idea why the meeting was called off?",
+     "dialogue": [
+      {
+       "speaker": "Q",
+       "text": "Have you any idea why the meeting was called off?"
+      },
+      {
+       "speaker": "R",
+       "text": "___1___"
+      }
+     ],
+     "items": [
+      {
+       "id": "QR-S6-007",
+       "blank": 1,
+       "stem": "",
+       "options": [
+        "Apparently, half the team is off sick.",
+        "Yes, it's being called at three.",
+        "I've no idea what time it starts today.",
+        "It was called 'Planning Week'."
+       ],
+       "answer": 0,
+       "skill": "functional_language",
+       "explanationTh": "called off = ยกเลิก ถามเหตุผล จึงบอกเหตุผล \"half the team is off sick\" ส่วน \"being called at three\" และ \"called 'Planning Week'\" ใช้ call ผิดความหมาย และ \"what time it starts\" ตอบผิดประเด็น (ถาม why ไม่ใช่ when)"
+      }
+     ]
+    },
+    {
+     "id": "QR-S6-G08",
+     "type": "qr",
+     "instructionTh": "เลือกคำตอบที่เหมาะสมที่สุดสำหรับคำถามหรือข้อความ (Q-R)",
+     "title": "I can't make head or tail of these instructions.",
+     "dialogue": [
+      {
+       "speaker": "Q",
+       "text": "I can't make head or tail of these instructions."
+      },
+      {
+       "speaker": "R",
+       "text": "___1___"
+      }
+     ],
+     "items": [
+      {
+       "id": "QR-S6-008",
+       "blank": 1,
+       "stem": "",
+       "options": [
+        "Toss a coin, then. Heads or tails?",
+        "Let me have a look. Maybe I can help.",
+        "I can't make it either. I'm busy.",
+        "Thanks. I wrote them myself."
+       ],
+       "answer": 1,
+       "skill": "social_response",
+       "explanationTh": "can't make head or tail of = อ่านแล้วไม่เข้าใจเลย จึงเสนอช่วย ส่วน \"Heads or tails?\" หลอกด้วยคำว่า head/tail \"I can't make it\" ใช้ make it (ไปไม่ได้) ผิดความหมาย และ \"Thanks. I wrote them myself.\" ตอบเหมือนถูกชม"
+      }
+     ]
+    },
+    {
+     "id": "QR-S6-G09",
+     "type": "qr",
+     "instructionTh": "เลือกคำตอบที่เหมาะสมที่สุดสำหรับคำถามหรือข้อความ (Q-R)",
+     "title": "Fancy a quick bite before the film?",
+     "dialogue": [
+      {
+       "speaker": "Q",
+       "text": "Fancy a quick bite before the film?"
+      },
+      {
+       "speaker": "R",
+       "text": "___1___"
+      }
+     ],
+     "items": [
+      {
+       "id": "QR-S6-009",
+       "blank": 1,
+       "stem": "",
+       "options": [
+        "Sorry, my dog doesn't bite.",
+        "Yes, the film is very fancy.",
+        "No, it's a really quick film, only an hour.",
+        "Why not? There's a noodle stall nearby."
+       ],
+       "answer": 3,
+       "skill": "social_response",
+       "explanationTh": "Fancy ...? = อยากทำ...ไหม และ a quick bite = กินอะไรนิดหน่อย จึงตอบรับคำชวน ส่วน \"my dog doesn't bite\" ตีความ bite ว่ากัด \"very fancy\" ใช้ fancy ผิดความหมาย และ \"a really quick film\" หลอกด้วยคำว่า quick"
+      }
+     ]
+    },
+    {
+     "id": "QR-S6-G10",
+     "type": "qr",
+     "instructionTh": "เลือกคำตอบที่เหมาะสมที่สุดสำหรับคำถามหรือข้อความ (Q-R)",
+     "title": "I'd steer clear of that shop. Their prices are a rip-off.",
+     "dialogue": [
+      {
+       "speaker": "Q",
+       "text": "I'd steer clear of that shop. Their prices are a rip-off."
+      },
+      {
+       "speaker": "R",
+       "text": "___1___"
+      }
+     ],
+     "items": [
+      {
+       "id": "QR-S6-010",
+       "blank": 1,
+       "stem": "",
+       "options": [
+        "Thanks for the warning. I'll shop elsewhere.",
+        "Great, let's shop there, then!",
+        "I can't steer. I don't even drive a car yet.",
+        "Yes, they're very cheap."
+       ],
+       "answer": 0,
+       "skill": "social_response",
+       "explanationTh": "steer clear of = หลีกเลี่ยง และ rip-off = ราคาแพงเกินจริง จึงขอบคุณที่เตือน ส่วน \"let's shop there\" ขัดกับคำเตือน \"I can't steer\" ตีความ steer ว่าบังคับรถ และ \"very cheap\" ขัดกับ rip-off"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "review": {
+  "passed": true,
+  "date": "2026-12-12",
+  "total": 10,
+  "method": "เจ้าของระบบสั่งเผยแพร่โดยไม่ต้องให้คนตรวจ (12 ธ.ค. 2569) · ผ่านตัวตรวจโครงสร้าง (validate.js) และผู้เขียน (AI) ตรวจทานทีละข้อ · ยังไม่ได้ตรวจโดยคน และยังไม่ได้ทำ blind-solve แบบอิสระ",
+  "ownerWaiver": true
+ }
+}

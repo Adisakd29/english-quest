@@ -1,0 +1,342 @@
+{
+ "exam": "qrdrill",
+ "setId": "QR-S3",
+ "title": "ฝึก Q-R ชุดที่ 3 · ขอร้อง ชวน และให้ความเห็น",
+ "version": 1,
+ "original": true,
+ "level": 2,
+ "sections": [
+  {
+   "id": "qr",
+   "groups": [
+    {
+     "id": "QR-S3-G01",
+     "type": "qr",
+     "instructionTh": "เลือกคำตอบที่เหมาะสมที่สุดสำหรับคำถามหรือข้อความ (Q-R)",
+     "title": "Would you mind lending me your bike this afternoon?",
+     "dialogue": [
+      {
+       "speaker": "Q",
+       "text": "Would you mind lending me your bike this afternoon?"
+      },
+      {
+       "speaker": "R",
+       "text": "___1___"
+      }
+     ],
+     "items": [
+      {
+       "id": "QR-S3-001",
+       "blank": 1,
+       "stem": "",
+       "options": [
+        "Yes, I mind. Here's the key.",
+        "Thanks, I'd love to borrow it.",
+        "It's a mountain bike with a basket, actually.",
+        "Not at all, as long as it's back by six."
+       ],
+       "answer": 3,
+       "skill": "functional_language",
+       "explanationTh": "Would you mind ...? ถ้ายินดีให้ตอบ \"Not at all\" (ไม่รังเกียจ) แล้วตั้งเงื่อนไขได้ ส่วน \"Yes, I mind. Here's the key.\" ขัดกันเอง (Yes, I mind = ไม่ยอม แต่กลับยื่นกุญแจ) \"I'd love to borrow it\" สลับบทบาท และ \"It's a mountain bike\" ไม่ได้ตอบคำขอ"
+      }
+     ]
+    },
+    {
+     "id": "QR-S3-G02",
+     "type": "qr",
+     "instructionTh": "เลือกคำตอบที่เหมาะสมที่สุดสำหรับคำถามหรือข้อความ (Q-R)",
+     "title": "I can't decide between the blue shirt and the grey one.",
+     "dialogue": [
+      {
+       "speaker": "Q",
+       "text": "I can't decide between the blue shirt and the grey one."
+      },
+      {
+       "speaker": "R",
+       "text": "___1___"
+      }
+     ],
+     "items": [
+      {
+       "id": "QR-S3-002",
+       "blank": 1,
+       "stem": "",
+       "options": [
+        "Both of them are shirts, aren't they?",
+        "Go for the blue. It suits you better.",
+        "It's on sale until Sunday.",
+        "Why don't you buy a blue tie?"
+       ],
+       "answer": 1,
+       "skill": "social_response",
+       "explanationTh": "เพื่อนเลือกไม่ได้ จึงช่วยตัดสินใจ \"Go for the blue. It suits you better.\" ส่วน \"Both of them are shirts\" ไม่ช่วยอะไร \"on sale until Sunday\" ให้ข้อมูลที่ไม่ได้ถาม และ \"buy a blue tie\" ชวนซื้อของอื่นแทนที่จะช่วยเลือกระหว่างเสื้อสองตัว"
+      }
+     ]
+    },
+    {
+     "id": "QR-S3-G03",
+     "type": "qr",
+     "instructionTh": "เลือกคำตอบที่เหมาะสมที่สุดสำหรับคำถามหรือข้อความ (Q-R)",
+     "title": "You've been really quiet all day. Is everything OK?",
+     "dialogue": [
+      {
+       "speaker": "Q",
+       "text": "You've been really quiet all day. Is everything OK?"
+      },
+      {
+       "speaker": "R",
+       "text": "___1___"
+      }
+     ],
+     "items": [
+      {
+       "id": "QR-S3-003",
+       "blank": 1,
+       "stem": "",
+       "options": [
+        "I'm just a bit tired, that's all.",
+        "Yes, it's very quiet here.",
+        "Everything costs twenty baht.",
+        "OK, I'll speak more loudly."
+       ],
+       "answer": 0,
+       "skill": "social_response",
+       "explanationTh": "เพื่อนถามด้วยความเป็นห่วง จึงอธิบายว่าเป็นอะไร \"I'm just a bit tired\" ส่วน \"it's very quiet here\" หลอกด้วยคำว่า quiet \"Everything costs twenty baht\" หลอกด้วยคำว่า everything และ \"I'll speak more loudly\" เข้าใจคำถามผิด (เพื่อนไม่ได้ขอให้พูดดังขึ้น)"
+      }
+     ]
+    },
+    {
+     "id": "QR-S3-G04",
+     "type": "qr",
+     "instructionTh": "เลือกคำตอบที่เหมาะสมที่สุดสำหรับคำถามหรือข้อความ (Q-R)",
+     "title": "Didn't you say the concert started at seven?",
+     "dialogue": [
+      {
+       "speaker": "Q",
+       "text": "Didn't you say the concert started at seven?"
+      },
+      {
+       "speaker": "R",
+       "text": "___1___"
+      }
+     ],
+     "items": [
+      {
+       "id": "QR-S3-004",
+       "blank": 1,
+       "stem": "",
+       "options": [
+        "Yes, I did. It starts at eight.",
+        "I'm going to the concert with Nan.",
+        "No, I said eight. You're early!",
+        "Seven of us are going."
+       ],
+       "answer": 2,
+       "skill": "functional_language",
+       "explanationTh": "คำถามปฏิเสธ (Didn't you say...?) ยืนยันข้อมูล จึงแก้ข้อมูลว่า \"No, I said eight.\" ส่วน \"Yes, I did. It starts at eight.\" ขัดกันเอง \"going to the concert with Nan\" ไม่ได้ตอบเรื่องเวลา และ \"Seven of us\" หลอกด้วยคำว่า seven"
+      }
+     ]
+    },
+    {
+     "id": "QR-S3-G05",
+     "type": "qr",
+     "instructionTh": "เลือกคำตอบที่เหมาะสมที่สุดสำหรับคำถามหรือข้อความ (Q-R)",
+     "title": "I'm thinking of taking up the guitar.",
+     "dialogue": [
+      {
+       "speaker": "Q",
+       "text": "I'm thinking of taking up the guitar."
+      },
+      {
+       "speaker": "R",
+       "text": "___1___"
+      }
+     ],
+     "items": [
+      {
+       "id": "QR-S3-005",
+       "blank": 1,
+       "stem": "",
+       "options": [
+        "I took it up the stairs for you.",
+        "Good idea! My cousin gives lessons.",
+        "Yes, I'm thinking too.",
+        "The guitar is on the table."
+       ],
+       "answer": 1,
+       "skill": "social_response",
+       "explanationTh": "take up = เริ่มหัดทำกิจกรรมใหม่ จึงสนับสนุนและให้ข้อมูล \"My cousin gives lessons.\" ส่วน \"took it up the stairs\" ใช้ take up ตามตัวอักษร (ยกขึ้นบันได) \"I'm thinking too\" หลอกด้วยคำว่า thinking และ \"on the table\" บอกตำแหน่งกีตาร์"
+      }
+     ]
+    },
+    {
+     "id": "QR-S3-G06",
+     "type": "qr",
+     "instructionTh": "เลือกคำตอบที่เหมาะสมที่สุดสำหรับคำถามหรือข้อความ (Q-R)",
+     "title": "Could you keep it down? I'm trying to study.",
+     "dialogue": [
+      {
+       "speaker": "Q",
+       "text": "Could you keep it down? I'm trying to study."
+      },
+      {
+       "speaker": "R",
+       "text": "___1___"
+      }
+     ],
+     "items": [
+      {
+       "id": "QR-S3-006",
+       "blank": 1,
+       "stem": "",
+       "options": [
+        "Sure, I'll keep it for you.",
+        "Down? It's on the bottom shelf, next to the box.",
+        "Great! I'm studying too.",
+        "Sorry, we didn't realise. We'll be quieter."
+       ],
+       "answer": 3,
+       "skill": "social_response",
+       "explanationTh": "keep it down = พูด/ทำเสียงเบาลง จึงขอโทษและรับปาก ส่วน \"I'll keep it for you\" ใช้ keep ผิดความหมาย \"on the bottom shelf\" ตีความ down ตามตัวอักษร และ \"I'm studying too\" ไม่ได้ตอบคำขอ"
+      }
+     ]
+    },
+    {
+     "id": "QR-S3-G07",
+     "type": "qr",
+     "instructionTh": "เลือกคำตอบที่เหมาะสมที่สุดสำหรับคำถามหรือข้อความ (Q-R)",
+     "title": "How did the interview go?",
+     "dialogue": [
+      {
+       "speaker": "Q",
+       "text": "How did the interview go?"
+      },
+      {
+       "speaker": "R",
+       "text": "___1___"
+      }
+     ],
+     "items": [
+      {
+       "id": "QR-S3-007",
+       "blank": 1,
+       "stem": "",
+       "options": [
+        "Better than I expected, actually.",
+        "It goes at ten tomorrow.",
+        "By bus. It took an hour.",
+        "I'm going to interview the principal."
+       ],
+       "answer": 0,
+       "skill": "functional_language",
+       "explanationTh": "How did ... go? ถามว่าผลเป็นอย่างไร จึงตอบ \"Better than I expected\" ส่วน \"It goes at ten tomorrow\" ผิดกาลและตอบเวลา \"By bus\" ตีความ go ว่าเดินทาง และ \"interview the principal\" หลอกด้วยคำว่า interview"
+      }
+     ]
+    },
+    {
+     "id": "QR-S3-G08",
+     "type": "qr",
+     "instructionTh": "เลือกคำตอบที่เหมาะสมที่สุดสำหรับคำถามหรือข้อความ (Q-R)",
+     "title": "I'm afraid we've run out of chocolate cake.",
+     "dialogue": [
+      {
+       "speaker": "Q",
+       "text": "I'm afraid we've run out of chocolate cake."
+      },
+      {
+       "speaker": "R",
+       "text": "___1___"
+      }
+     ],
+     "items": [
+      {
+       "id": "QR-S3-008",
+       "blank": 1,
+       "stem": "",
+       "options": [
+        "Don't be afraid. It's only a cake.",
+        "I ran out of the house too.",
+        "Never mind. I'll have the cheesecake instead.",
+        "Great, I'll take two slices to go, then."
+       ],
+       "answer": 2,
+       "skill": "social_response",
+       "explanationTh": "run out of = (ของ) หมด จึงเปลี่ยนไปสั่งอย่างอื่น ส่วน \"Don't be afraid\" ตีความ I'm afraid ว่ากลัว (จริงๆ แปลว่าเสียใจที่ต้องบอกว่า) \"ran out of the house\" ใช้ run out ตามตัวอักษร และ \"I'll take two slices\" ขัดกับที่เค้กหมดแล้ว"
+      }
+     ]
+    },
+    {
+     "id": "QR-S3-G09",
+     "type": "qr",
+     "instructionTh": "เลือกคำตอบที่เหมาะสมที่สุดสำหรับคำถามหรือข้อความ (Q-R)",
+     "title": "Shall I save you a seat at the assembly?",
+     "dialogue": [
+      {
+       "speaker": "Q",
+       "text": "Shall I save you a seat at the assembly?"
+      },
+      {
+       "speaker": "R",
+       "text": "___1___"
+      }
+     ],
+     "items": [
+      {
+       "id": "QR-S3-009",
+       "blank": 1,
+       "stem": "",
+       "options": [
+        "Yes, I saved some money.",
+        "No, I'd rather you saved me one.",
+        "The school hall seats five hundred people.",
+        "Yes, please. I'll be there in five minutes."
+       ],
+       "answer": 3,
+       "skill": "social_response",
+       "explanationTh": "เพื่อนเสนอจองที่นั่งให้ จึงตอบรับ \"Yes, please.\" ส่วน \"I saved some money\" ใช้ save ผิดความหมาย \"No, I'd rather you saved me one.\" ขัดกันเอง (ปฏิเสธแต่กลับขอสิ่งเดียวกัน) และ \"seats five hundred people\" หลอกด้วยคำว่า seat"
+      }
+     ]
+    },
+    {
+     "id": "QR-S3-G10",
+     "type": "qr",
+     "instructionTh": "เลือกคำตอบที่เหมาะสมที่สุดสำหรับคำถามหรือข้อความ (Q-R)",
+     "title": "Guess what? I've been chosen to represent our school.",
+     "dialogue": [
+      {
+       "speaker": "Q",
+       "text": "Guess what? I've been chosen to represent our school."
+      },
+      {
+       "speaker": "R",
+       "text": "___1___"
+      }
+     ],
+     "items": [
+      {
+       "id": "QR-S3-010",
+       "blank": 1,
+       "stem": "",
+       "options": [
+        "Bad luck. Maybe next time.",
+        "That's fantastic! What's it for?",
+        "I'd choose the red one.",
+        "I guess so. It looks like rain."
+       ],
+       "answer": 1,
+       "skill": "social_response",
+       "explanationTh": "เพื่อนบอกข่าวดี จึงแสดงความยินดีและถามต่อ ส่วน \"Bad luck\" ใช้กับข่าวร้าย \"I'd choose the red one\" หลอกด้วยคำว่า choose และ \"I guess so\" หลอกด้วยคำว่า guess แต่ไม่ได้ตอบข่าวเลย"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "review": {
+  "passed": true,
+  "date": "2026-12-12",
+  "total": 10,
+  "method": "เจ้าของระบบสั่งเผยแพร่โดยไม่ต้องให้คนตรวจ (12 ธ.ค. 2569) · ผ่านตัวตรวจโครงสร้าง (validate.js) และผู้เขียน (AI) ตรวจทานทีละข้อ · ยังไม่ได้ตรวจโดยคน และยังไม่ได้ทำ blind-solve แบบอิสระ",
+  "ownerWaiver": true
+ }
+}

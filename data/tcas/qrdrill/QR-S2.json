@@ -1,0 +1,342 @@
+{
+ "exam": "qrdrill",
+ "setId": "QR-S2",
+ "title": "ฝึก Q-R ชุดที่ 2 · ที่โรงเรียนและนอกบ้าน",
+ "version": 1,
+ "original": true,
+ "level": 1,
+ "sections": [
+  {
+   "id": "qr",
+   "groups": [
+    {
+     "id": "QR-S2-G01",
+     "type": "qr",
+     "instructionTh": "เลือกคำตอบที่เหมาะสมที่สุดสำหรับคำถามหรือข้อความ (Q-R)",
+     "title": "Do you know what time the bank closes?",
+     "dialogue": [
+      {
+       "speaker": "Q",
+       "text": "Do you know what time the bank closes?"
+      },
+      {
+       "speaker": "R",
+       "text": "___1___"
+      }
+     ],
+     "items": [
+      {
+       "id": "QR-S2-001",
+       "blank": 1,
+       "stem": "",
+       "options": [
+        "Yes, I know the bank.",
+        "It's next to the post office.",
+        "At half past three, I think.",
+        "I need to open an account."
+       ],
+       "answer": 2,
+       "skill": "functional_language",
+       "explanationTh": "ถามเวลาธนาคารปิด จึงตอบเวลา \"At half past three\" ส่วน \"Yes, I know the bank\" ตอบแค่ Do you know แต่ไม่ให้ข้อมูล \"next to the post office\" บอกที่ตั้ง และ \"open an account\" หลอกด้วยคำตรงข้าม close/open"
+      }
+     ]
+    },
+    {
+     "id": "QR-S2-G02",
+     "type": "qr",
+     "instructionTh": "เลือกคำตอบที่เหมาะสมที่สุดสำหรับคำถามหรือข้อความ (Q-R)",
+     "title": "Excuse me, could you take a photo of us?",
+     "dialogue": [
+      {
+       "speaker": "Q",
+       "text": "Excuse me, could you take a photo of us?"
+      },
+      {
+       "speaker": "R",
+       "text": "___1___"
+      }
+     ],
+     "items": [
+      {
+       "id": "QR-S2-002",
+       "blank": 1,
+       "stem": "",
+       "options": [
+        "Of course. Say cheese!",
+        "Yes, it's a lovely photo.",
+        "No, thanks. I don't like photos.",
+        "I took a lot of photos yesterday."
+       ],
+       "answer": 0,
+       "skill": "functional_language",
+       "explanationTh": "ขอให้ช่วยถ่ายรูปให้ จึงตอบรับและเตรียมถ่าย \"Say cheese!\" ส่วน \"it's a lovely photo\" ชมรูปที่ยังไม่ได้ถ่าย \"No, thanks. I don't like photos.\" เข้าใจผิดว่าถูกชวนมาถ่ายรูปด้วย และ \"I took a lot of photos yesterday\" พูดถึงเมื่อวาน"
+      }
+     ]
+    },
+    {
+     "id": "QR-S2-G03",
+     "type": "qr",
+     "instructionTh": "เลือกคำตอบที่เหมาะสมที่สุดสำหรับคำถามหรือข้อความ (Q-R)",
+     "title": "Who's that girl talking to the teacher?",
+     "dialogue": [
+      {
+       "speaker": "Q",
+       "text": "Who's that girl talking to the teacher?"
+      },
+      {
+       "speaker": "R",
+       "text": "___1___"
+      }
+     ],
+     "items": [
+      {
+       "id": "QR-S2-003",
+       "blank": 1,
+       "stem": "",
+       "options": [
+        "She's talking about the exam.",
+        "Yes, she's very tall.",
+        "The teacher is Mr. Anan from Year 10.",
+        "That's Ploy. She's new in our class."
+       ],
+       "answer": 3,
+       "skill": "functional_language",
+       "explanationTh": "Who ถามว่าเป็นใคร จึงบอกชื่อและข้อมูล \"That's Ploy.\" ส่วน \"talking about the exam\" ตอบว่าคุยเรื่องอะไร \"Yes, she's very tall\" ตอบ Yes กับคำถาม Who ไม่ได้ และ \"The teacher is Mr. Anan\" บอกชื่อครูแทนชื่อเด็ก"
+      }
+     ]
+    },
+    {
+     "id": "QR-S2-G04",
+     "type": "qr",
+     "instructionTh": "เลือกคำตอบที่เหมาะสมที่สุดสำหรับคำถามหรือข้อความ (Q-R)",
+     "title": "How about going for a walk after dinner?",
+     "dialogue": [
+      {
+       "speaker": "Q",
+       "text": "How about going for a walk after dinner?"
+      },
+      {
+       "speaker": "R",
+       "text": "___1___"
+      }
+     ],
+     "items": [
+      {
+       "id": "QR-S2-004",
+       "blank": 1,
+       "stem": "",
+       "options": [
+        "I had fried rice for dinner.",
+        "Sounds good. I'll get my shoes.",
+        "About two kilometres.",
+        "Yes, I walked to school."
+       ],
+       "answer": 1,
+       "skill": "social_response",
+       "explanationTh": "How about ... เป็นการชวน จึงตอบรับ \"Sounds good.\" ส่วน \"fried rice for dinner\" หลอกด้วยคำว่า dinner \"About two kilometres.\" ตอบระยะทาง และ \"I walked to school\" เล่าอดีตที่ไม่เกี่ยวกับคำชวน"
+      }
+     ]
+    },
+    {
+     "id": "QR-S2-G05",
+     "type": "qr",
+     "instructionTh": "เลือกคำตอบที่เหมาะสมที่สุดสำหรับคำถามหรือข้อความ (Q-R)",
+     "title": "This soup is too salty for me.",
+     "dialogue": [
+      {
+       "speaker": "Q",
+       "text": "This soup is too salty for me."
+      },
+      {
+       "speaker": "R",
+       "text": "___1___"
+      }
+     ],
+     "items": [
+      {
+       "id": "QR-S2-005",
+       "blank": 1,
+       "stem": "",
+       "options": [
+        "Thank you. I made it myself.",
+        "Really? I'll have the same, please.",
+        "Salty? It's my favourite colour.",
+        "Shall I get you some water?"
+       ],
+       "answer": 3,
+       "skill": "social_response",
+       "explanationTh": "อีกฝ่ายบอกว่าซุปเค็มเกินไป จึงเสนอความช่วยเหลือ \"Shall I get you some water?\" ส่วน \"Thank you. I made it myself.\" ตอบเหมือนถูกชม \"I'll have the same\" สั่งเพิ่มทั้งที่อีกฝ่ายบ่นว่าเค็ม และ \"my favourite colour\" ไม่มีความหมาย"
+      }
+     ]
+    },
+    {
+     "id": "QR-S2-G06",
+     "type": "qr",
+     "instructionTh": "เลือกคำตอบที่เหมาะสมที่สุดสำหรับคำถามหรือข้อความ (Q-R)",
+     "title": "Where did you buy that backpack? I love it!",
+     "dialogue": [
+      {
+       "speaker": "Q",
+       "text": "Where did you buy that backpack? I love it!"
+      },
+      {
+       "speaker": "R",
+       "text": "___1___"
+      }
+     ],
+     "items": [
+      {
+       "id": "QR-S2-006",
+       "blank": 1,
+       "stem": "",
+       "options": [
+        "At the night market. It was cheap.",
+        "I bought it last Saturday afternoon.",
+        "Yes, it's very heavy.",
+        "I'll buy one tomorrow."
+       ],
+       "answer": 0,
+       "skill": "functional_language",
+       "explanationTh": "Where ถามสถานที่ซื้อ จึงตอบ \"At the night market.\" ส่วน \"last Saturday\" ตอบว่าเมื่อไร \"Yes, it's very heavy\" ตอบ Yes กับคำถาม Where ไม่ได้ และ \"I'll buy one tomorrow\" เป็นคำพูดของคนที่ยังไม่มีกระเป๋า (สลับบทบาท)"
+      }
+     ]
+    },
+    {
+     "id": "QR-S2-G07",
+     "type": "qr",
+     "instructionTh": "เลือกคำตอบที่เหมาะสมที่สุดสำหรับคำถามหรือข้อความ (Q-R)",
+     "title": "Can you speak a little more slowly, please?",
+     "dialogue": [
+      {
+       "speaker": "Q",
+       "text": "Can you speak a little more slowly, please?"
+      },
+      {
+       "speaker": "R",
+       "text": "___1___"
+      }
+     ],
+     "items": [
+      {
+       "id": "QR-S2-007",
+       "blank": 1,
+       "stem": "",
+       "options": [
+        "Yes, I can speak English.",
+        "Please wait a little.",
+        "Sorry! I'll slow down.",
+        "I walk slowly too."
+       ],
+       "answer": 2,
+       "skill": "functional_language",
+       "explanationTh": "ขอให้พูดช้าลง จึงขอโทษและรับปาก \"I'll slow down.\" ส่วน \"I can speak English\" ตอบความสามารถแทนการทำตามคำขอ \"Please wait a little\" หลอกด้วยคำว่า little และ \"I walk slowly\" หลอกด้วยคำว่า slowly"
+      }
+     ]
+    },
+    {
+     "id": "QR-S2-G08",
+     "type": "qr",
+     "instructionTh": "เลือกคำตอบที่เหมาะสมที่สุดสำหรับคำถามหรือข้อความ (Q-R)",
+     "title": "What are you doing this weekend?",
+     "dialogue": [
+      {
+       "speaker": "Q",
+       "text": "What are you doing this weekend?"
+      },
+      {
+       "speaker": "R",
+       "text": "___1___"
+      }
+     ],
+     "items": [
+      {
+       "id": "QR-S2-008",
+       "blank": 1,
+       "stem": "",
+       "options": [
+        "I did my homework last weekend.",
+        "I'm visiting my aunt in Rayong.",
+        "Every weekend.",
+        "It's Saturday today."
+       ],
+       "answer": 1,
+       "skill": "functional_language",
+       "explanationTh": "ถามแผนสุดสัปดาห์นี้ (Present Continuous ใช้กับแผนที่ตั้งไว้) จึงตอบแผน \"I'm visiting my aunt\" ส่วน \"last weekend\" ผิดเวลา \"Every weekend.\" ตอบความถี่ และ \"It's Saturday today\" บอกวัน"
+      }
+     ]
+    },
+    {
+     "id": "QR-S2-G09",
+     "type": "qr",
+     "instructionTh": "เลือกคำตอบที่เหมาะสมที่สุดสำหรับคำถามหรือข้อความ (Q-R)",
+     "title": "May I use your bathroom?",
+     "dialogue": [
+      {
+       "speaker": "Q",
+       "text": "May I use your bathroom?"
+      },
+      {
+       "speaker": "R",
+       "text": "___1___"
+      }
+     ],
+     "items": [
+      {
+       "id": "QR-S2-009",
+       "blank": 1,
+       "stem": "",
+       "options": [
+        "Sure. It's the first door on the right.",
+        "Yes, I use it every morning before school.",
+        "No, thank you. I'm fine.",
+        "It's a very big bathroom."
+       ],
+       "answer": 0,
+       "skill": "functional_language",
+       "explanationTh": "ขออนุญาตใช้ห้องน้ำ จึงอนุญาตและบอกทาง ส่วน \"I use it every morning\" ตอบเรื่องตัวเอง \"No, thank you. I'm fine.\" เป็นคำปฏิเสธข้อเสนอ ไม่ใช่การตอบคำขอ และ \"a very big bathroom\" บรรยายห้องน้ำโดยไม่ได้อนุญาต"
+      }
+     ]
+    },
+    {
+     "id": "QR-S2-G10",
+     "type": "qr",
+     "instructionTh": "เลือกคำตอบที่เหมาะสมที่สุดสำหรับคำถามหรือข้อความ (Q-R)",
+     "title": "My little brother is sick, so I have to go home.",
+     "dialogue": [
+      {
+       "speaker": "Q",
+       "text": "My little brother is sick, so I have to go home."
+      },
+      {
+       "speaker": "R",
+       "text": "___1___"
+      }
+     ],
+     "items": [
+      {
+       "id": "QR-S2-010",
+       "blank": 1,
+       "stem": "",
+       "options": [
+        "Congratulations! Say hi to him from me.",
+        "Yes, I'm sick of school too.",
+        "Oh dear. I hope he feels better soon.",
+        "Go home and have fun!"
+       ],
+       "answer": 2,
+       "skill": "social_response",
+       "explanationTh": "ได้ยินว่าน้องป่วย จึงแสดงความห่วงใย \"I hope he feels better soon.\" ส่วน \"Congratulations!\" ใช้กับข่าวดี \"sick of school\" หลอกด้วยคำว่า sick (sick of = เบื่อ) และ \"have fun\" ไม่เข้ากับสถานการณ์ที่น้องป่วย"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "review": {
+  "passed": true,
+  "date": "2026-12-12",
+  "total": 10,
+  "method": "เจ้าของระบบสั่งเผยแพร่โดยไม่ต้องให้คนตรวจ (12 ธ.ค. 2569) · ผ่านตัวตรวจโครงสร้าง (validate.js) และผู้เขียน (AI) ตรวจทานทีละข้อ · ยังไม่ได้ตรวจโดยคน และยังไม่ได้ทำ blind-solve แบบอิสระ",
+  "ownerWaiver": true
+ }
+}

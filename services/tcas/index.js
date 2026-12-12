@@ -36,6 +36,16 @@ const EXAMS = {
       { id: 'writing', th: 'Writing (การเขียน)', points: 25 },
     ],
   },
+  // v1.35.1 ฝึก Q-R เร็ว (เจ้าของขอ 11 ธ.ค.: ข้อแบบ Q บรรทัดเดียว → เลือก R รอบละ 10 ข้อ เหมือนโพสต์ TikTok) — ใช้ฝึกทั้ง TGAT1 และ A-Level
+  //   แยกจากชุดสอบจำลอง (ไม่ปนรูปแบบของ A-Level) · ข้อแต่งใหม่ทั้งหมด ไม่ซ้ำกับ Q-R ใน TGAT1 · EXP ชุด/ส่วนเล็กลงตามขนาดรอบ (10 ข้อ)
+  qrdrill: {
+    name: 'Q-R เร็ว', titleTh: 'ฝึก Q-R เร็ว (ถาม–ตอบ) · TGAT1 / A-Level', minutes: 5, group: 'tcas', hideWhenEmpty: true,
+    reviewTh: 'ข้อฝึกตรวจด้วยระบบตรวจอัตโนมัติ และผู้เขียน (AI) ตรวจทานทีละข้อ — ยังไม่ได้ตรวจโดยครู',
+    exp: { section: 10, perfect: 10, mock: { 1: 20, 2: 25, 3: 30 }, bonus: [[60, 10], [80, 15]] },
+    sections: [
+      { id: 'qr', th: 'Q-R (รอบละ 10 ข้อ)', points: 100 },
+    ],
+  },
   // v1.22.0 ก.พ. ภาค ก — วิชาภาษาอังกฤษ 25 ข้อ 50 คะแนน (ข้อละ 2) · เกณฑ์ผ่านวิชานี้ 50% = 25 คะแนน
   //   เวลา: ภาค ก สอบรวมหลายวิชาในรอบเดียว — ส่วนภาษาอังกฤษตั้งไว้ 50 นาที (ข้อละ 2 นาที) สำหรับฝึก
   kp: {
@@ -85,10 +95,11 @@ const EXAMS = {
   },
 };
 // v1.28.0 หมวดใน dropdown
-EXAMS.tgat1.group = 'tcas'; EXAMS.alevel.group = 'tcas'; EXAMS.kp.group = 'gov';
+EXAMS.tgat1.group = 'tcas'; EXAMS.alevel.group = 'tcas'; EXAMS.qrdrill.group = 'tcas'; EXAMS.kp.group = 'gov';
 const GROUP_TH = { tcas: 'สอบเข้ามหาวิทยาลัย (TCAS)', school: 'สอบระดับชาติ', uni: 'วัดระดับภาษาอังกฤษของมหาวิทยาลัย', gov: 'สอบรับราชการ' };
 const NOTE = {
   tgat1: 'ข้อสอบต้นฉบับของ EnglishQuest ตามรูปแบบ blueprint TCAS70 (ไม่ใช่ข้อสอบจริงของ สทศ.) · ชื่อบุคคล สถานที่ และองค์กรในข้อสอบเป็นเรื่องสมมุติ',
+  qrdrill: 'ข้อฝึกต้นฉบับของ EnglishQuest แบบ Q-R (ประโยคสั้น 1 บรรทัด → เลือกคำตอบที่เหมาะสมที่สุด) สำหรับฝึกทักษะการตอบโต้ในสถานการณ์ — ใช้เตรียมทั้ง TGAT1 และ A-Level · ไม่ใช่ข้อสอบจริงของ สทศ. · 1 ชุด = 10 ข้อ · โหมดสอบจำลอง = ท้าเวลา 5 นาที',
   alevel: 'ข้อสอบต้นฉบับของ EnglishQuest ตามรูปแบบ blueprint TCAS70 (ไม่ใช่ข้อสอบจริงของ สทศ.) · ชื่อบุคคล สถานที่ และองค์กรในข้อสอบเป็นเรื่องสมมุติ',
   kp: 'ข้อสอบต้นฉบับของ EnglishQuest ตามโครงสร้างวิชาภาษาอังกฤษ ภาค ก ของ ก.พ. (25 ข้อ 50 คะแนน · Conversation 5 · Structure 5 · Vocabulary 5 · Reading 10) — ไม่ใช่ข้อสอบจริงของสำนักงาน ก.พ. · หน่วยงาน บุคคล และประกาศในข้อสอบเป็นเรื่องสมมุติ · ตรวจรูปแบบ/เกณฑ์ล่าสุดจากประกาศรับสมัครทุกครั้ง',
   onet6: 'ข้อสอบต้นฉบับของ EnglishQuest ตามผังสาระ O-NET ม.6 วิชาภาษาอังกฤษ ที่ สทศ. เปิดเผย (80 ข้อ 5 ตัวเลือก · ภาษาเพื่อการสื่อสาร 43 · ภาษาและวัฒนธรรม 15 · กลุ่มสาระอื่น 11 · ชุมชนและโลก 11 — ผังปีการศึกษา 2563) · เวลา 90 นาทีตามตารางสอบปีการศึกษา 2568 · ไม่ใช่ข้อสอบจริงของ สทศ. · ตรวจรูปแบบล่าสุดจาก niets.or.th',
@@ -124,6 +135,12 @@ const EXP_SECTION_PERFECT = 15;
 const EXP_MOCK_FIRST = { 1: 60, 2: 90, 3: 120 };
 const EXP_MOCK_BONUS = [[60, 30], [80, 50]];
 const levelOfSet = (setId) => (load().sets.get(setId) || {}).level || 1;
+/** v1.35.1 EXP ต่อสนาม: สนามที่ชุดสั้น (ฝึก Q-R 10 ข้อ) ได้ EXP จบส่วน/สอบจำลองน้อยกว่าสนามเต็ม (60–120 ข้อ) — EXP รายข้อเท่ากันทุกสนาม */
+const examOfSet = (setId) => (load().sets.get(setId) || {}).exam;
+function expCfg(exam) {
+  const e = (EXAMS[exam] && EXAMS[exam].exp) || {};
+  return { section: e.section || EXP_SECTION_DONE, perfect: e.perfect || EXP_SECTION_PERFECT, mock: e.mock || EXP_MOCK_FIRST, bonus: e.bonus || EXP_MOCK_BONUS };
+}
 const MOCK_GRACE_MS = 60 * 1000;
 
 /* ---------------- โหลดข้อสอบ ---------------- */
@@ -199,7 +216,7 @@ async function hub(userId) {
   const okSet = new Set(practiced.filter((r) => r.ok).map((r) => r.item_id));
   const seenSet = new Set(practiced.map((r) => r.item_id));
   const exams = Object.entries(EXAMS).map(([id, ex]) => ({
-    id, name: ex.name, titleTh: ex.titleTh, minutes: ex.minutes, scale: ex.scale || 100, passScore: ex.passScore || null, note: NOTE[id],
+    id, name: ex.name, titleTh: ex.titleTh, minutes: ex.minutes, reviewTh: ex.reviewTh || null, scale: ex.scale || 100, passScore: ex.passScore || null, note: NOTE[id],
     group: ex.group, groupTh: GROUP_TH[ex.group] || '', options: ex.options || 4,
     sections: ex.sections.map((s) => ({ id: s.id, th: s.th, points: s.points })),
     // v1.19.2 เรียงจากง่ายไปยาก (ระดับ แล้วเลขชุด)
@@ -208,7 +225,7 @@ async function hub(userId) {
       const mock = hist.filter((h) => h.set_id === s.setId && h.mode === 'mock');
       return {
         setId: s.setId, title: s.title, total: live.length, level: s.level, levelTh: LEVEL_TH[s.level] || '',
-        exp: { item: EXP_ITEM[s.level] || EXP_ITEM[1], section: EXP_SECTION_DONE, mock: EXP_MOCK_FIRST[s.level] || EXP_MOCK_FIRST[1], bonus80: EXP_MOCK_BONUS.reduce((a2, b2) => a2 + b2[1], 0) },
+        exp: { item: EXP_ITEM[s.level] || EXP_ITEM[1], section: expCfg(id).section, mock: expCfg(id).mock[s.level] || expCfg(id).mock[1], bonus80: expCfg(id).bonus.reduce((a2, b2) => a2 + b2[1], 0) },
         mock: { attempts: mock.reduce((a, h) => a + h.done, 0), best: mock.length && mock.some((h) => h.best !== null) ? Math.max(...mock.map((h) => Number(h.best) || 0)) : null,
           activeId: (mock.find((h) => h.active_id) || {}).active_id || null },
         sections: ex.sections.map((sec) => {
@@ -226,7 +243,9 @@ async function hub(userId) {
     const best2 = Math.max(-1, ...e.sets.filter((x) => x.level === 2).map((x) => (x.mock.best === null ? -1 : x.mock.best)));
     for (const x of e.sets) if (x.level > 1) x.ready = (x.level === 2 ? best1 : best2) >= LEVEL_READY_SCORE;
   }
-  return { exams, groups: GROUP_TH, toeic: { route: 'toeic', titleTh: 'TOEIC (Listening & Reading)', groupTh: 'วัดระดับเพื่อการทำงาน' }, levelReadyScore: LEVEL_READY_SCORE, note: NOTE.tgat1 };
+  // v1.35.1 สนามที่ยังไม่มีชุดที่ผ่านการตรวจ (เช่น ฝึก Q-R เร็ว ระหว่างรอตรวจ) ไม่แสดงใน dropdown — ไม่ให้เห็นสนามว่าง
+  const shown = exams.filter((e) => e.sets.length || !EXAMS[e.id].hideWhenEmpty);
+  return { exams: shown, groups: GROUP_TH, toeic: { route: 'toeic', titleTh: 'TOEIC (Listening & Reading)', groupTh: 'วัดระดับเพื่อการทำงาน' }, levelReadyScore: LEVEL_READY_SCORE, note: NOTE.tgat1 };
 }
 
 /* ---------------- เริ่มสอบ ---------------- */
@@ -285,7 +304,7 @@ async function getSession(userId, sid) {
     sectionTh: r.section ? (EXAMS[r.exam].sections.find((x) => x.id === r.section) || {}).th : null,
     sections: EXAMS[r.exam].sections.map((x) => ({ id: x.id, th: x.th })),
     groups, answers: ans, feedback, total: r.item_ids.length,
-    deadlineAt: r.deadline_at, serverNow: new Date().toISOString(), finished: done, result: done ? r.result : null,
+    deadlineAt: r.deadline_at, minutes: EXAMS[r.exam].minutes, serverNow: new Date().toISOString(), finished: done, result: done ? r.result : null,
   };
 }
 
@@ -345,8 +364,9 @@ async function answer(userId, sid, { itemId, choice } = {}) {
     grants.push(g);
   }
   if (sectionDone) {
-    grants.push(await grantOnce(userId, `tcs:${sectionDone.set}:${sectionDone.section}`, EXP_SECTION_DONE, { reason: 'tcas_section' }));
-    if (sectionDone.perfect) grants.push(await grantOnce(userId, `tcsp:${sectionDone.set}:${sectionDone.section}`, EXP_SECTION_PERFECT, { reason: 'tcas_section' }));
+    const xc = expCfg(examOfSet(sectionDone.set));
+    grants.push(await grantOnce(userId, `tcs:${sectionDone.set}:${sectionDone.section}`, xc.section, { reason: 'tcas_section' }));
+    if (sectionDone.perfect) grants.push(await grantOnce(userId, `tcsp:${sectionDone.set}:${sectionDone.section}`, xc.perfect, { reason: 'tcas_section' }));
     out.sectionDone = true;
   }
   if (grant || sectionDone) {
@@ -421,8 +441,9 @@ async function finish(userId, sid, { auto = false } = {}) {
   // EXP สอบจำลอง: ครั้งแรกของชุดนั้น และต้องตอบอย่างน้อยครึ่งชุด (ส่งว่างไม่ได้ EXP)
   if (r.mode === 'mock' && result.answered >= Math.ceil(result.total / 2)) {
     const lv = levelOfSet(r.set_id);
-    const grants = [await grantOnce(userId, `tcm:${r.set_id}`, EXP_MOCK_FIRST[lv] || EXP_MOCK_FIRST[1], { reason: 'tcas' })];
-    for (const [min, exp] of EXP_MOCK_BONUS) {
+    const xc = expCfg(r.exam);
+    const grants = [await grantOnce(userId, `tcm:${r.set_id}`, xc.mock[lv] || xc.mock[1], { reason: 'tcas' })];
+    for (const [min, exp] of xc.bonus) {
       if (result.score >= min) grants.push(await grantOnce(userId, `tcmb${min}:${r.set_id}`, exp, { reason: 'tcas_score' }));
     }
     const gained = grants.reduce((a, g) => a + (g.gained || 0), 0);

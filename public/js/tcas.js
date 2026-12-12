@@ -186,6 +186,7 @@
   const HERO_SUB = {
     tgat1: 'ข้อสอบแต่งใหม่ตามรูปแบบ TCAS70 · 60 ข้อ 60 นาที · ฝึกทีละส่วนพร้อมเฉลยภาษาไทย หรือสอบจำลองจับเวลาคะแนนเต็ม 100',
     alevel: 'ข้อสอบแต่งใหม่ตามรูปแบบ TCAS70 · 80 ข้อ 90 นาที · ฝึกทีละส่วนพร้อมเฉลยภาษาไทย หรือสอบจำลองจับเวลาคะแนนเต็ม 100',
+    qrdrill: 'ประโยคสั้น 1 บรรทัด → เลือกคำตอบที่เหมาะสมที่สุด · รอบละ 10 ข้อ เฉลยทันทีพร้อมเหตุผลว่าแต่ละตัวเลือกผิดเพราะอะไร · ใช้ฝึกทั้ง TGAT1 และ A-Level · โหมดสอบจำลอง = ท้าเวลา 5 นาที',
     kp: 'ข้อสอบแต่งใหม่ตามโครงสร้างวิชาภาษาอังกฤษ ภาค ก · 25 ข้อ 50 คะแนน ต้องได้ 25 คะแนนขึ้นไปจึงผ่าน · ฝึกทีละส่วนพร้อมเฉลยภาษาไทย',
     onet6: 'ข้อสอบแต่งใหม่ตามผัง 4 สาระของ O-NET ม.6 · 80 ข้อ 5 ตัวเลือก 90 นาที · คะแนนเต็ม 100',
     onet3: 'ข้อสอบแต่งใหม่ตามรูปแบบ O-NET ม.3 ล่าสุด · 32 ข้อ 90 นาที · บทสนทนา 9 · การอ่าน 14 · การเขียน 9 · คะแนนเต็ม 100',
@@ -245,7 +246,7 @@
       ${hist.length ? `<section class="tc-hist" aria-labelledby="tc-hist-t"><h2 class="tq-h2" id="tc-hist-t">${ICON('history', 'icon icon-sm')} ล่าสุด</h2><ul>${hist.map((x) => `
         <li><button type="button" class="tc-hist-row" data-tc-open="${x.id}"><span>${x.mode === 'mock' ? 'สอบจำลอง' : 'ฝึก'} ${esc(x.setId)}${x.section ? ` · ${esc((ex.sections.find((q) => q.id === x.section) || {}).th || '')}` : ''}</span>
           <b>${x.mode === 'mock' ? `${fmtScore(x.score, full)}/${full}` : `${x.correct}/${x.total}`}</b><small>${fmtDate(x.finishedAt)}</small></button></li>`).join('')}</ul></section>` : ''}
-      <p class="gl-note tc-note">${ICON('info', 'icon icon-sm')} ${esc(ex.note || d.note)} · ข้อสอบตรวจด้วยระบบตรวจอัตโนมัติและผู้ตรวจ AI ที่ทำข้อสอบโดยไม่เห็นเฉลย — ถ้าเจอข้อที่ผิด กด "แจ้งข้อสอบผิด" ได้ทุกข้อ</p>`;
+      <p class="gl-note tc-note">${ICON('info', 'icon icon-sm')} ${esc(ex.note || d.note)} · ${esc(ex.reviewTh || 'ข้อสอบตรวจด้วยระบบตรวจอัตโนมัติและผู้ตรวจ AI ที่ทำข้อสอบโดยไม่เห็นเฉลย')} — ถ้าเจอข้อที่ผิด กด "แจ้งข้อสอบผิด" ได้ทุกข้อ</p>`;
     focusEl('tc-title');
   }
 
@@ -288,8 +289,10 @@
       if (t) {
         const m = Math.floor(left / 60000); const s = Math.floor((left % 60000) / 1000);
         t.textContent = `${m}:${String(s).padStart(2, '0')}`;
-        t.classList.toggle('is-low', left < 5 * 60000);
-        if (!warned && left < 5 * 60000 && left > 0) { warned = true; const sr = document.getElementById('tc-timer-sr'); if (sr) sr.textContent = 'เหลือเวลา 5 นาที'; }
+        // v1.35.1 สนามที่สั้น (ฝึก Q-R ท้าเวลา 5 นาที): เตือนเมื่อเหลือ 1 นาที — เดิมเตือน 5 นาทีตั้งแต่เริ่ม
+        const warnMin = S.minutes && S.minutes <= 10 ? 1 : 5;
+        t.classList.toggle('is-low', left < warnMin * 60000);
+        if (!warned && left < warnMin * 60000 && left > 0) { warned = true; const sr = document.getElementById('tc-timer-sr'); if (sr) sr.textContent = `เหลือเวลา ${warnMin} นาที`; }
       }
       if (left <= 0) { stopTimer(); App().toast('หมดเวลา — ส่งข้อสอบให้อัตโนมัติ', 'info'); submit(true); }
     };

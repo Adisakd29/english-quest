@@ -1,0 +1,342 @@
+{
+ "exam": "qrdrill",
+ "setId": "QR-S5",
+ "title": "ฝึก Q-R ชุดที่ 5 · สำนวนและความหมายแฝง",
+ "version": 1,
+ "original": true,
+ "level": 3,
+ "sections": [
+  {
+   "id": "qr",
+   "groups": [
+    {
+     "id": "QR-S5-G01",
+     "type": "qr",
+     "instructionTh": "เลือกคำตอบที่เหมาะสมที่สุดสำหรับคำถามหรือข้อความ (Q-R)",
+     "title": "I was wondering if you could spare a few minutes to look ove",
+     "dialogue": [
+      {
+       "speaker": "Q",
+       "text": "I was wondering if you could spare a few minutes to look over my CV."
+      },
+      {
+       "speaker": "R",
+       "text": "___1___"
+      }
+     ],
+     "items": [
+      {
+       "id": "QR-S5-001",
+       "blank": 1,
+       "stem": "",
+       "options": [
+        "I'm sure you'll spare no expense on the trip.",
+        "Happy to. Send it over and I'll take a look.",
+        "I wonder about that too.",
+        "I've already looked over the minutes."
+       ],
+       "answer": 1,
+       "skill": "functional_language",
+       "explanationTh": "I was wondering if you could... เป็นการขอร้องอย่างสุภาพ (look over = อ่านตรวจ) จึงตอบรับ ส่วน \"spare no expense\" หลอกด้วยคำว่า spare \"I wonder about that too\" ตีความ wondering ว่าสงสัย และ \"looked over the minutes\" หลอกด้วยคำว่า minutes (minutes = บันทึกการประชุม)"
+      }
+     ]
+    },
+    {
+     "id": "QR-S5-G02",
+     "type": "qr",
+     "instructionTh": "เลือกคำตอบที่เหมาะสมที่สุดสำหรับคำถามหรือข้อความ (Q-R)",
+     "title": "Frankly, I think the trip was a waste of money.",
+     "dialogue": [
+      {
+       "speaker": "Q",
+       "text": "Frankly, I think the trip was a waste of money."
+      },
+      {
+       "speaker": "R",
+       "text": "___1___"
+      }
+     ],
+     "items": [
+      {
+       "id": "QR-S5-002",
+       "blank": 1,
+       "stem": "",
+       "options": [
+        "I wouldn't go that far, but it was overpriced.",
+        "I'm glad you enjoyed every minute of it.",
+        "Waste? Put it in the green bin.",
+        "Yes, it was worth every baht."
+       ],
+       "answer": 0,
+       "skill": "social_response",
+       "explanationTh": "อีกฝ่ายวิจารณ์ทริป จึงแสดงความเห็นที่เบากว่า \"I wouldn't go that far\" (ไม่ถึงขนาดนั้น) แต่ยอมรับบางส่วน ส่วน \"glad you enjoyed\" เข้าใจความรู้สึกผิด \"the green bin\" ตีความ waste ว่าขยะ และ \"Yes, it was worth every baht.\" ขึ้นต้นเห็นด้วยแต่เนื้อความกลับตรงข้าม"
+      }
+     ]
+    },
+    {
+     "id": "QR-S5-G03",
+     "type": "qr",
+     "instructionTh": "เลือกคำตอบที่เหมาะสมที่สุดสำหรับคำถามหรือข้อความ (Q-R)",
+     "title": "Do you reckon we'll finish the report by Friday?",
+     "dialogue": [
+      {
+       "speaker": "Q",
+       "text": "Do you reckon we'll finish the report by Friday?"
+      },
+      {
+       "speaker": "R",
+       "text": "___1___"
+      }
+     ],
+     "items": [
+      {
+       "id": "QR-S5-003",
+       "blank": 1,
+       "stem": "",
+       "options": [
+        "Yes, we finished ahead of schedule.",
+        "I'm off on Friday, so it's up to me.",
+        "If we work through lunch, it's doable.",
+        "Fridays are always busy for me."
+       ],
+       "answer": 2,
+       "skill": "functional_language",
+       "explanationTh": "reckon = คิดว่า ถามความเห็นว่าจะเสร็จทันไหม จึงตอบพร้อมเงื่อนไข \"If we work through lunch, it's doable.\" ส่วน \"we finished ahead of schedule\" ผิดกาล (งานยังไม่เสร็จ) \"I'm off on Friday, so it's up to me\" ขัดกันเอง (วันศุกร์หยุดแต่บอกว่าขึ้นอยู่กับตัวเอง) และ \"Fridays are always busy\" ไม่ได้ตอบว่าจะเสร็จไหม"
+      }
+     ]
+    },
+    {
+     "id": "QR-S5-G04",
+     "type": "qr",
+     "instructionTh": "เลือกคำตอบที่เหมาะสมที่สุดสำหรับคำถามหรือข้อความ (Q-R)",
+     "title": "Mind if I tag along to the bookshop?",
+     "dialogue": [
+      {
+       "speaker": "Q",
+       "text": "Mind if I tag along to the bookshop?"
+      },
+      {
+       "speaker": "R",
+       "text": "___1___"
+      }
+     ],
+     "items": [
+      {
+       "id": "QR-S5-004",
+       "blank": 1,
+       "stem": "",
+       "options": [
+        "Yes, I don't mind. Stay here.",
+        "I'll put a price tag on it for you.",
+        "I always mind my head there.",
+        "Not at all. The more, the merrier."
+       ],
+       "answer": 3,
+       "skill": "social_response",
+       "explanationTh": "tag along = ขอไปด้วย และ Mind if ...? ถ้ายินดีตอบ \"Not at all\" ส่วน \"Yes, I don't mind. Stay here.\" ขัดกันเอง \"price tag\" หลอกด้วยคำว่า tag และ \"mind my head\" หลอกด้วยคำว่า mind (mind = ระวัง)"
+      }
+     ]
+    },
+    {
+     "id": "QR-S5-G05",
+     "type": "qr",
+     "instructionTh": "เลือกคำตอบที่เหมาะสมที่สุดสำหรับคำถามหรือข้อความ (Q-R)",
+     "title": "I'm having second thoughts about the trip to Krabi.",
+     "dialogue": [
+      {
+       "speaker": "Q",
+       "text": "I'm having second thoughts about the trip to Krabi."
+      },
+      {
+       "speaker": "R",
+       "text": "___1___"
+      }
+     ],
+     "items": [
+      {
+       "id": "QR-S5-005",
+       "blank": 1,
+       "stem": "",
+       "options": [
+        "Oh? What's making you hesitate?",
+        "My first thought was Krabi too.",
+        "Then let's book a second trip.",
+        "Great, so you're definitely coming!"
+       ],
+       "answer": 0,
+       "skill": "social_response",
+       "explanationTh": "have second thoughts = เริ่มลังเล/เปลี่ยนใจ จึงถามว่าลังเลเพราะอะไร ส่วน \"My first thought\" หลอกด้วยคำว่า thought \"book a second trip\" ตีความ second ตามตัวอักษร และ \"you're definitely coming\" ขัดกับที่อีกฝ่ายลังเล"
+      }
+     ]
+    },
+    {
+     "id": "QR-S5-G06",
+     "type": "qr",
+     "instructionTh": "เลือกคำตอบที่เหมาะสมที่สุดสำหรับคำถามหรือข้อความ (Q-R)",
+     "title": "Sorry, could you bear with me while I find the file?",
+     "dialogue": [
+      {
+       "speaker": "Q",
+       "text": "Sorry, could you bear with me while I find the file?"
+      },
+      {
+       "speaker": "R",
+       "text": "___1___"
+      }
+     ],
+     "items": [
+      {
+       "id": "QR-S5-006",
+       "blank": 1,
+       "stem": "",
+       "options": [
+        "I'd rather not see a bear.",
+        "Take your time. I'm in no hurry.",
+        "Sure, I'll file it for you.",
+        "Sorry, I can't find it either."
+       ],
+       "answer": 1,
+       "skill": "social_response",
+       "explanationTh": "bear with me = กรุณารอสักครู่ จึงบอกว่าไม่ต้องรีบ ส่วน \"see a bear\" ตีความ bear ว่าหมี \"I'll file it for you\" ใช้ file เป็นกริยา (จัดเก็บเอกสาร) ผิดความหมาย และ \"I can't find it either\" สลับบทบาท (ผู้ตอบไม่ได้หาไฟล์)"
+      }
+     ]
+    },
+    {
+     "id": "QR-S5-G07",
+     "type": "qr",
+     "instructionTh": "เลือกคำตอบที่เหมาะสมที่สุดสำหรับคำถามหรือข้อความ (Q-R)",
+     "title": "The new canteen menu is a big improvement, isn't it?",
+     "dialogue": [
+      {
+       "speaker": "Q",
+       "text": "The new canteen menu is a big improvement, isn't it?"
+      },
+      {
+       "speaker": "R",
+       "text": "___1___"
+      }
+     ],
+     "items": [
+      {
+       "id": "QR-S5-007",
+       "blank": 1,
+       "stem": "",
+       "options": [
+        "It isn't. I totally agree.",
+        "I'll improve it next term, I promise you.",
+        "The menu is on the wall.",
+        "It certainly is. There's far more choice now."
+       ],
+       "answer": 3,
+       "skill": "social_response",
+       "explanationTh": "Tag question ขอความเห็นด้วย จึงเห็นด้วยพร้อมเหตุผล ส่วน \"It isn't. I totally agree.\" ขัดกันเอง \"I'll improve it\" หลอกด้วยคำว่า improvement และ \"on the wall\" บอกตำแหน่งเมนู"
+      }
+     ]
+    },
+    {
+     "id": "QR-S5-G08",
+     "type": "qr",
+     "instructionTh": "เลือกคำตอบที่เหมาะสมที่สุดสำหรับคำถามหรือข้อความ (Q-R)",
+     "title": "You've got a lot on your plate this week, haven't you?",
+     "dialogue": [
+      {
+       "speaker": "Q",
+       "text": "You've got a lot on your plate this week, haven't you?"
+      },
+      {
+       "speaker": "R",
+       "text": "___1___"
+      }
+     ],
+     "items": [
+      {
+       "id": "QR-S5-008",
+       "blank": 1,
+       "stem": "",
+       "options": [
+        "No, I've just finished my lunch, actually.",
+        "Yes, my plate is quite small.",
+        "You can say that again. Three deadlines!",
+        "Have I? I'll wash it later."
+       ],
+       "answer": 2,
+       "skill": "social_response",
+       "explanationTh": "have a lot on your plate = มีงานหรือภาระเยอะ \"You can say that again.\" เป็นสำนวนแปลว่า \"ใช่เลย\" ส่วนตัวเลือกที่เหลือตีความ plate ว่าจานอาหารตามตัวอักษรทั้งหมด (กินข้าวเสร็จ จานเล็ก ล้างทีหลัง)"
+      }
+     ]
+    },
+    {
+     "id": "QR-S5-G09",
+     "type": "qr",
+     "instructionTh": "เลือกคำตอบที่เหมาะสมที่สุดสำหรับคำถามหรือข้อความ (Q-R)",
+     "title": "Would it be possible to swap my shift to Saturday?",
+     "dialogue": [
+      {
+       "speaker": "Q",
+       "text": "Would it be possible to swap my shift to Saturday?"
+      },
+      {
+       "speaker": "R",
+       "text": "___1___"
+      }
+     ],
+     "items": [
+      {
+       "id": "QR-S5-009",
+       "blank": 1,
+       "stem": "",
+       "options": [
+        "Sure, I swapped it last Saturday.",
+        "Let me check the rota and get back to you.",
+        "It's possible that it's already Saturday.",
+        "No problem, I'll swap my shoes."
+       ],
+       "answer": 1,
+       "skill": "functional_language",
+       "explanationTh": "ขอเปลี่ยนกะ ผู้ดูแลตอบอย่างเหมาะสมว่าจะตรวจตารางเวร (rota) แล้วแจ้งกลับ ส่วน \"I swapped it last Saturday\" ผิดกาลและสลับบทบาท \"It's possible that it's already Saturday\" ใช้ possible ผิดความหมาย และ \"swap my shoes\" หลอกด้วยคำว่า swap"
+      }
+     ]
+    },
+    {
+     "id": "QR-S5-G10",
+     "type": "qr",
+     "instructionTh": "เลือกคำตอบที่เหมาะสมที่สุดสำหรับคำถามหรือข้อความ (Q-R)",
+     "title": "I owe you one for helping me move last weekend.",
+     "dialogue": [
+      {
+       "speaker": "Q",
+       "text": "I owe you one for helping me move last weekend."
+      },
+      {
+       "speaker": "R",
+       "text": "___1___"
+      }
+     ],
+     "items": [
+      {
+       "id": "QR-S5-010",
+       "blank": 1,
+       "stem": "",
+       "options": [
+        "How much do you owe me, then?",
+        "Sorry I couldn't make it to help you on Sunday.",
+        "You can move in next weekend.",
+        "Don't mention it. That's what friends are for."
+       ],
+       "answer": 3,
+       "skill": "social_response",
+       "explanationTh": "I owe you one = ขอบคุณ เป็นหนี้บุญคุณ จึงตอบรับคำขอบคุณ \"Don't mention it.\" ส่วน \"How much do you owe me\" ตีความ owe ว่าหนี้เงิน \"I couldn't make it to help\" ขัดกับที่อีกฝ่ายบอกว่าช่วยแล้ว และ \"move in\" หลอกด้วยคำว่า move"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "review": {
+  "passed": true,
+  "date": "2026-12-12",
+  "total": 10,
+  "method": "เจ้าของระบบสั่งเผยแพร่โดยไม่ต้องให้คนตรวจ (12 ธ.ค. 2569) · ผ่านตัวตรวจโครงสร้าง (validate.js) และผู้เขียน (AI) ตรวจทานทีละข้อ · ยังไม่ได้ตรวจโดยคน และยังไม่ได้ทำ blind-solve แบบอิสระ",
+  "ownerWaiver": true
+ }
+}

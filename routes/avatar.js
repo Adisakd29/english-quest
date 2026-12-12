@@ -151,10 +151,13 @@ avatar.get('/shop', wrap('shop', async (req) => {
   const sales = {};
   for (const sid of new Set(Object.values(SALE.COLLECTION_SALE))) sales[sid] = await SALE.status(sid);   // eslint-disable-line no-await-in-loop
   const saleOpen = (it) => { const sid = SALE.saleOfCollection(it.collection); return !sid || !sales[sid] || sales[sid].open; };
-  const collections = (c.collections || []).filter((x) => saleOpen({ collection: x.id }) || c.list.some((it) => it.collection === x.id && owned.has(it.id)));
+  // ชิ้นที่อยู่ในร้าน Coin ได้: ซื้อด้วย Coin ได้ หรือเป็นรางวัลความสำเร็จ — ของรางวัลกิจกรรม (เช่น แลกด้วยเกล็ดหิมะ) ไม่อยู่ในร้าน Coin
+  const inShop = (it) => it.active && !it.starter && (it.purchasable || it.achievementId) && (saleOpen(it) || owned.has(it.id));
+  // v1.35.1: แสดงชิปคอลเลกชันเฉพาะที่มีของในร้าน Coin จริง — ชิป "คริสต์มาส 2569 · รางวัลกิจกรรม" (ของแลกเกล็ดหิมะ) ไม่โผล่ในร้าน Coin อีก
+  const collections = (c.collections || []).filter((x) => c.list.some((it) => it.collection === x.id && inShop(it)));
   const known = collections.some((x) => x.id === col);
   // เลือกคอลเลกชัน = แสดงทุกหมวดของธีมนั้น (เสื้อ/กางเกง/รองเท้า/เครื่องประดับ) · ไม่เลือก = ตามหมวด
-  const all = c.list.filter((it) => it.active && !it.starter && (it.purchasable || it.achievementId) && (saleOpen(it) || owned.has(it.id)) && (known ? it.collection === col : SECTIONS[section](it)));
+  const all = c.list.filter((it) => inShop(it) && (known ? it.collection === col : SECTIONS[section](it)));
   const items = all.slice((page - 1) * size, page * size).map((it) => ({ ...pub(it), owned: owned.has(it.id), ...(SALE.saleOfCollection(it.collection) ? { sale: SALE.saleOfCollection(it.collection) } : {}) }));
   return { section, collection: known ? col : null, collections, sales, sections: Object.keys(SECTIONS), page, size, total: all.length, more: page * size < all.length, items, balance: w.balance };
 }));

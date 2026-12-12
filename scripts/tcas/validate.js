@@ -34,6 +34,12 @@ const BLUEPRINT = {
       paragraph_org: { section: 'writing', groups: 5, items: [1] },
     },
   },
+  // v1.35.1 ฝึก Q-R เร็ว: 1 ชุด = Q-R 10 ข้อ (รูปแบบเดียวกับ TGAT1 ข้อ 1–10)
+  qrdrill: {
+    total: 10,
+    order: [['qr', 'qr']],
+    types: { qr: { section: 'qr', groups: 10, items: [1], lines: [2, 2] } },
+  },
   // v1.22.0 ก.พ. ภาค ก ภาษาอังกฤษ: 25 ข้อ 50 คะแนน — Conversation 5 · Structure 5 · Vocabulary 5 · Reading 10 (2 บทความ)
   kp: {
     total: 25,
@@ -107,9 +113,9 @@ const BLUEPRINT = {
 const SKILLS = new Set(['functional_language', 'social_response', 'vocabulary', 'grammar', 'connector', 'main_idea', 'detail', 'inference',
   'vocab_in_context', 'reference', 'purpose_tone', 'data_reading', 'coherence',
   'listening_gist', 'listening_detail', 'listening_inference', 'error_identification', 'culture']);   // v1.28.0
-const SECTIONS = { tgat1: ['speaking', 'reading'], alevel: ['listening_speaking', 'reading', 'writing'], kp: ['conversation', 'structure', 'vocabulary', 'reading'],
+const SECTIONS = { qrdrill: ['qr'], tgat1: ['speaking', 'reading'], alevel: ['listening_speaking', 'reading', 'writing'], kp: ['conversation', 'structure', 'vocabulary', 'reading'],
   onet6: ['communication', 'culture', 'cross_curricular', 'community_world'], onet3: ['listening_speaking', 'reading', 'writing'], cutep: ['listening', 'reading', 'writing'], tuget: ['structure', 'vocabulary', 'reading'] };
-const SET_PREFIX = { tgat1: 'TG1', alevel: 'AL', kp: 'KP', onet6: 'ON6', onet3: 'ON3', cutep: 'CU', tuget: 'TU' };
+const SET_PREFIX = { qrdrill: 'QR', tgat1: 'TG1', alevel: 'AL', kp: 'KP', onet6: 'ON6', onet3: 'ON3', cutep: 'CU', tuget: 'TU' };
 // v1.28.0 หาจุดผิด (Error Identification): stem มีส่วนขีดเส้นใต้ 4 ส่วน [[...]] เรียง A–D · options = ข้อความ 4 ส่วนนั้นตามลำดับ · answer = ส่วนที่ผิด
 const ERR_SEG = /\[\[([^\]]+)\]\]/g;
 const words = (s) => String(s || '').trim().split(/\s+/).filter(Boolean).length;
@@ -123,7 +129,7 @@ function validateSet(set) {
   const bp = BLUEPRINT[set.exam];
   if (!bp) return [`exam ต้องเป็น ${Object.keys(BLUEPRINT).join(' · ')} (ได้ ${set.exam})`];
   const NOPT = bp.options || 4;
-  if (!/^(TG1|AL|KP|ON6|ON3|CU|TU)-S\d+$/.test(set.setId || '')) err(`setId ไม่ถูกรูปแบบ: ${set.setId}`);
+  if (!/^(TG1|AL|KP|ON6|ON3|CU|TU|QR)-S\d+$/.test(set.setId || '')) err(`setId ไม่ถูกรูปแบบ: ${set.setId}`);
   if (!String(set.setId).startsWith(`${SET_PREFIX[set.exam]}-`)) err('setId ไม่ตรงกับ exam');
   // v1.19.2 ระดับความยาก: 1 = มาตรฐาน (ใกล้เคียงข้อสอบจริง) · 2 = ท้าทาย (ยากกว่าข้อสอบจริง) · 3 = เข้มข้น (ใกล้ C1)
   if (![1, 2, 3].includes(set.level)) err('level ต้องเป็น 1 (มาตรฐาน) 2 (ท้าทาย) หรือ 3 (เข้มข้น)');

@@ -126,6 +126,23 @@ test('ร้าน Coin: คอลเลกชันคริสต์มาส 
   assert.ok(shop.body.items.every((x) => x.sale === 'xmas2569' && x.owned === false));
   assert.strictEqual(shop.body.sales.xmas2569.open, true); assert.strictEqual(shop.body.sales.xmas2569.end, new Date('2026-12-31T23:59:59+07:00').toISOString());
   assert.ok(shop.body.collections.some((c) => c.id === 'xmas2569' && c.nameTh === 'คริสต์มาส 2569'));
+  // ของรางวัลกิจกรรมที่แลกด้วยเกล็ดหิมะ (christmas26) ไม่อยู่ในร้าน Coin: ไม่มีชิป · ไม่มีการ์ดในหมวดใด · ซื้อด้วย Coin ไม่ได้
+  assert.ok(!shop.body.collections.some((c) => c.id === 'christmas26'), 'ไม่มีชิปของแลกเกล็ดหิมะในร้าน Coin');
+  for (const sec of shop.body.sections) {
+    for (let p = 1; ; p += 1) {
+      const d = (await req('GET', `/api/avatar/shop?section=${sec}&size=48&page=${p}`, { token: u.token })).body;   // eslint-disable-line no-await-in-loop
+      assert.ok(!d.items.some((x) => x.collection === 'christmas26' || /_xm26_/.test(x.id)), `หมวด ${sec} ไม่มีของแลกเกล็ดหิมะ`);
+      if (!d.more) break;
+    }
+  }
+  for (const id of ['outer_xm26_santa', 'hat_xm26_santa', 'acc_xm26_scarf']) {
+    const r = await req('POST', '/api/avatar/purchase', { token: u.token, body: { itemId: id } });
+    assert.deepStrictEqual([r.status, r.body.code], [403, 'NOT_FOR_SALE'], id);
+  }
+  // กรอบของแลกเกล็ดหิมะก็ไม่ขายด้วย Coin (ไม่แสดงในร้านกรอบ · ซื้อไม่ได้)
+  const cos = (await req('GET', '/api/cosmetics', { token: u.token })).body;
+  assert.ok(!cos.items.some((x) => x.id === 'pf_xm26_wreath' || x.id === 'cf_xm26_cocoa'));
+  assert.strictEqual((await req('POST', '/api/cosmetics/purchase', { token: u.token, body: { itemId: 'pf_xm26_wreath' } })).status, 403);
   // ส่งราคาเองไม่มีผล · 3 แท็บพร้อมกัน → สำเร็จ 1
   const many = await Promise.all([1, 2, 3].map(() => req('POST', '/api/avatar/purchase', { token: u.token, body: { itemId: tee.id, price: 1 } })));
   assert.deepStrictEqual(many.map((r) => r.status).sort(), [200, 409, 409]);

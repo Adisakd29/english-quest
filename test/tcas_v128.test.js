@@ -102,12 +102,12 @@ test('โครงสร้างสนามใหม่: O-NET 80 ข้อ 5 
   for (const s of byExam.tuget) assert.strictEqual(s.sections.flatMap((x) => x.groups.flatMap((g) => g.items)).length, 100);
 });
 
-test('หน้ารวม: 7 สนาม (v1.29.0 + O-NET ม.3) + กลุ่ม + TOEIC · ไม่มีเฉลยในข้อมูล', async () => {
+test('หน้ารวม: 8 สนาม (v1.29.0 + O-NET ม.3 + v1.35.1 ฝึก Q-R) + กลุ่ม + TOEIC · ไม่มีเฉลยในข้อมูล', async () => {
   const u = await makeUser();
   const r = await req('GET', '/api/tcas', { token: u.token });
   assert.strictEqual(r.status, 200);
   assert.deepStrictEqual(r.body.exams.map((e) => [e.id, e.group, e.options, e.sets.length]),
-    [['tgat1', 'tcas', 4, 8], ['alevel', 'tcas', 4, 8], ['onet6', 'school', 5, 4], ['onet3', 'school', 4, 6], ['cutep', 'uni', 4, 4], ['tuget', 'uni', 4, 4], ['kp', 'gov', 4, 8]]
+    [['tgat1', 'tcas', 4, 8], ['alevel', 'tcas', 4, 8], ['qrdrill', 'tcas', 4, 6], ['onet6', 'school', 5, 4], ['onet3', 'school', 4, 6], ['cutep', 'uni', 4, 4], ['tuget', 'uni', 4, 4], ['kp', 'gov', 4, 8]]
       .sort((a, b) => r.body.exams.findIndex((e) => e.id === a[0]) - r.body.exams.findIndex((e) => e.id === b[0])));
   assert.deepStrictEqual(Object.keys(r.body.groups).sort(), ['gov', 'school', 'tcas', 'uni']);
   assert.strictEqual(r.body.toeic.route, 'toeic');
