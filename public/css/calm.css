@@ -1,0 +1,430 @@
+/* v1.41.0 จุดพักใจ (Calm Lobby) — public/js/calm.js */
+.cl-screen { padding: 0 !important; width: 100%; align-self: stretch; }
+.cl-root [hidden] { display: none !important; }   /* display: grid/flex ของแต่ละส่วนต้องไม่ทับ hidden */
+.cl-root { position: relative; display: flex; flex-direction: column; width: 100%; box-sizing: border-box; height: 70vh; min-height: 380px; max-width: 1400px; margin: 0 auto; border-radius: 0 0 18px 18px; overflow: hidden;
+  background: #1E2A4A; color: #F7F9FC; box-shadow: 0 10px 30px rgba(0, 0, 0, .25); }
+@media (min-width: 900px) { .cl-root { margin-top: 10px; border-radius: 18px; } }
+
+/* แถบบน */
+.cl-top { display: flex; align-items: center; gap: 10px; padding: 8px 10px; background: linear-gradient(180deg, rgba(20, 26, 54, .96), rgba(20, 26, 54, .82)); z-index: 3; }
+.cl-title { display: flex; flex-direction: column; min-width: 0; line-height: 1.2; flex: 1; }
+.cl-title b { font-size: 1.05rem; }
+.cl-title span { font-size: .78rem; color: #C9D3F2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cl-lvl { display: grid; grid-template-columns: auto; gap: 3px; justify-items: end; min-width: 118px; }
+.cl-lvl-badge { display: inline-flex; align-items: center; gap: 4px; padding: 2px 10px; border-radius: 999px; font-size: .8rem; font-weight: 800;
+  color: #12331F; background: linear-gradient(180deg, #C9F2CF, #8FD69A); box-shadow: 0 2px 0 #4E9A5D; }
+.cl-lvl-badge b { font-weight: 900; }
+.cl-lvl-bar { width: 118px; height: 6px; border-radius: 99px; background: rgba(255, 255, 255, .16); overflow: hidden; }
+.cl-lvl-bar i { display: block; height: 100%; width: 0; border-radius: inherit; background: linear-gradient(90deg, #8FD69A, #F7E58C); transition: width .6s ease; }
+.cl-lvl small { font-size: .68rem; color: #C9D3F2; }
+.cl-lvl.cl-pulse .cl-lvl-badge { animation: cl-pulse .9s ease; }
+.cl-lvl.cl-tick small { animation: cl-tick .6s ease; }   /* +1 EXP ทุกวินาที: ตัวเลขเด้งเบา ๆ */
+@keyframes cl-tick { 0% { color: #F7E58C; transform: translateY(-2px); } 100% { color: #C9D3F2; transform: none; } }
+.cl-lvl small { display: inline-block; font-variant-numeric: tabular-nums; }
+@keyframes cl-pulse { 0% { transform: scale(1); } 35% { transform: scale(1.12); box-shadow: 0 0 0 6px rgba(143, 214, 154, .35), 0 2px 0 #4E9A5D; } 100% { transform: scale(1); } }
+
+.cl-iconbtn { display: inline-grid; place-items: center; width: 40px; height: 40px; flex: none; border-radius: 12px; border: 1px solid rgba(255, 255, 255, .18);
+  background: rgba(255, 255, 255, .08); color: #F7F9FC; cursor: pointer; position: relative; }
+.cl-iconbtn:hover { background: rgba(255, 255, 255, .16); }
+.cl-iconbtn:focus-visible, .cl-emo:focus-visible, .cl-sprite:focus-visible { outline: 3px solid #FFD27A; outline-offset: 2px; }
+.cl-iconbtn.sm { width: 30px; height: 30px; border-radius: 9px; }
+.cl-iconbtn.primary { background: linear-gradient(180deg, #8FD69A, #5FB46E); color: #0F2A18; border-color: transparent; }
+.cl-dot { position: absolute; top: 6px; right: 6px; width: 9px; height: 9px; border-radius: 50%; background: #FF6B6B; box-shadow: 0 0 0 2px #1E2A4A; }
+
+/* ฉาก */
+.cl-stage { position: relative; flex: 1; min-height: 0; overflow: hidden; cursor: pointer; touch-action: manipulation; outline: none; background: #5E9A63; }
+.cl-stage:focus-visible { box-shadow: inset 0 0 0 3px #FFD27A; }
+.cl-world { position: absolute; left: 0; top: 0; width: 1600px; height: 900px; transform-origin: 0 0; will-change: transform; }
+.cl-scene { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.cl-players { position: absolute; inset: 0; }
+.cl-star { animation: cl-twinkle 3.6s ease-in-out infinite; }
+@keyframes cl-twinkle { 0%, 100% { opacity: .35; } 50% { opacity: 1; } }
+.cl-shine { animation: cl-shine 4s ease-in-out infinite; }
+@keyframes cl-shine { 0%, 100% { opacity: .25; transform: translateX(0); } 50% { opacity: .7; transform: translateX(14px); } }
+.cl-grass { animation: cl-sway 3.2s ease-in-out infinite; }
+@keyframes cl-sway { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(5deg); } }
+.cl-fly { animation: cl-fly 7s ease-in-out infinite; }
+@keyframes cl-fly { 0% { transform: translate(0, 0); opacity: 0; } 20% { opacity: .95; } 50% { transform: translate(var(--dx), var(--dy)); opacity: .5; } 80% { opacity: .95; } 100% { transform: translate(0, 0); opacity: 0; } }
+.cl-glow { animation: cl-glow 2.8s ease-in-out infinite; }
+@keyframes cl-glow { 0%, 100% { opacity: .2; } 50% { opacity: .5; } }
+
+/* ผู้เล่น: จุดอ้างอิง = เท้า */
+.cl-p { position: absolute; left: 0; top: 0; width: 0; height: 0; }
+.cl-sprite { position: absolute; left: -60px; bottom: -6px; width: 120px; height: 120px; padding: 0; border: 0; background: none; cursor: pointer; display: grid; place-items: end center; }
+.cl-sprite img { width: 120px; height: 120px; object-fit: contain; transform: scaleX(var(--face, 1)); image-rendering: auto; pointer-events: none; }
+.cl-sprite .cl-flat { width: 46px; height: 78px; transform: scaleX(var(--face, 1)); }
+.cl-loading { width: 34px; height: 60px; border-radius: 18px; background: rgba(255, 255, 255, .35); animation: cl-twinkle 1.2s ease-in-out infinite; }
+.cl-shadow { position: absolute; left: -24px; top: -7px; width: 48px; height: 14px; border-radius: 50%; background: rgba(15, 30, 20, .28); }
+.cl-p.walking .cl-sprite { animation: cl-bob .3s ease-in-out infinite alternate; }
+@keyframes cl-bob { from { transform: translateY(0); } to { transform: translateY(-3px); } }
+.cl-p.dance .cl-sprite { animation: cl-dance .5s ease-in-out infinite alternate; }
+@keyframes cl-dance { from { transform: rotate(-6deg) translateY(0); } to { transform: rotate(6deg) translateY(-6px); } }
+.cl-name { position: absolute; left: 50%; top: -142px; transform: translateX(-50%); white-space: nowrap; text-align: center; pointer-events: none;
+  font-size: 15px; font-weight: 800; color: #fff; text-shadow: 0 1px 2px rgba(0, 0, 0, .7), 0 0 6px rgba(0, 0, 0, .35); line-height: 1.15; }
+.cl-name span { display: block; max-width: 170px; overflow: hidden; text-overflow: ellipsis; }
+.cl-name i { display: inline-block; margin-top: 1px; padding: 0 7px; border-radius: 99px; font-style: normal; font-size: 12px; background: rgba(39, 104, 64, .85); }
+.cl-p.me .cl-name span { color: #FFE9A8; }
+.cl-p.me .cl-shadow { box-shadow: 0 0 0 3px rgba(255, 233, 168, .55); }
+.cl-bubble { position: absolute; left: 50%; bottom: 158px; transform: translateX(-50%); max-width: 260px; width: max-content; padding: 7px 12px; border-radius: 14px;
+  background: #FFFFFF; color: #1F2340; font-size: 16px; font-weight: 600; line-height: 1.3; overflow-wrap: anywhere; box-shadow: 0 4px 12px rgba(0, 0, 0, .25); pointer-events: none; z-index: 2; }
+.cl-bubble::after { content: ''; position: absolute; left: 50%; bottom: -7px; margin-left: -7px; border: 7px solid transparent; border-bottom: 0; border-top-color: #fff; }
+.cl-bubble.pop, .cl-emote-ic.pop { animation: cl-pop .28s cubic-bezier(.3, 1.6, .5, 1); }
+@keyframes cl-pop { from { transform: translateX(-50%) scale(.6); opacity: 0; } to { transform: translateX(-50%) scale(1); opacity: 1; } }
+.cl-emote-ic { position: absolute; left: 50%; top: -186px; transform: translateX(-50%); width: 40px; height: 40px; display: grid; place-items: center; border-radius: 50%;
+  background: #FFF6D6; color: #D9534F; box-shadow: 0 3px 10px rgba(0, 0, 0, .3); pointer-events: none; }
+.cl-emote-ic .icon { width: 22px; height: 22px; }
+.cl-tap { position: absolute; left: -16px; top: -8px; width: 32px; height: 16px; border-radius: 50%; border: 3px solid rgba(255, 255, 255, .85); pointer-events: none; opacity: 0; }
+.cl-tap.go { animation: cl-tap .6s ease-out; }
+@keyframes cl-tap { from { opacity: 1; scale: .4; } to { opacity: 0; scale: 1.6; } }
+
+/* ป้ายเตือนความปลอดภัย / เลเวลอัป */
+.cl-safety { position: absolute; left: 10px; right: 10px; top: 10px; display: flex; gap: 8px; align-items: flex-start; padding: 8px 8px 8px 12px; border-radius: 12px; z-index: 4;
+  background: rgba(20, 26, 54, .86); color: #F7F9FC; font-size: .82rem; line-height: 1.4; cursor: default; }
+.cl-safety span { flex: 1; }
+.cl-safety .icon { color: #8FD69A; vertical-align: -3px; }
+.cl-up { position: absolute; left: 50%; top: 32%; transform: translate(-50%, -50%); display: grid; justify-items: center; gap: 2px; padding: 14px 26px; border-radius: 18px; z-index: 5;
+  background: radial-gradient(120% 140% at 50% 0%, #FFF6D6, #F7E58C 55%, #8FD69A); color: #1F3A24; box-shadow: 0 10px 30px rgba(0, 0, 0, .35); pointer-events: none; text-align: center; }
+.cl-up b { font-size: 1.35rem; } .cl-up span { font-size: .85rem; font-weight: 700; } .cl-up .icon { width: 28px; height: 28px; color: #C98A0B; }
+.cl-up.show { animation: cl-up 3.6s ease forwards; }
+@keyframes cl-up { 0% { opacity: 0; transform: translate(-50%, -30%) scale(.7); } 12% { opacity: 1; transform: translate(-50%, -50%) scale(1.06); } 20% { transform: translate(-50%, -50%) scale(1); } 85% { opacity: 1; } 100% { opacity: 0; } }
+
+/* แถบล่าง: ท่าทาง + แชท */
+.cl-bar { position: relative; display: flex; align-items: center; gap: 8px; padding: 8px 10px; background: rgba(20, 26, 54, .96); z-index: 8; }   /* แผงท่าทางอยู่เหนือจอยสติ๊ก */
+.cl-chat { flex: 1; display: flex; gap: 6px; min-width: 0; }
+.cl-chat input { flex: 1; min-width: 0; height: 40px; padding: 0 12px; border-radius: 12px; border: 1px solid rgba(255, 255, 255, .22); background: rgba(255, 255, 255, .1); color: #fff; font-size: 16px; }
+.cl-chat input::placeholder { color: #AEB8DA; }
+.cl-chat input:disabled { opacity: .6; }
+.cl-emotes { position: absolute; left: 10px; bottom: 56px; display: grid; grid-template-columns: repeat(6, 44px); gap: 6px; padding: 8px; border-radius: 14px; background: rgba(20, 26, 54, .96); box-shadow: 0 6px 20px rgba(0, 0, 0, .35); }
+.cl-emo { width: 44px; height: 44px; border-radius: 12px; border: 0; background: rgba(255, 255, 255, .1); color: #FFE9A8; cursor: pointer; display: grid; place-items: center; }
+.cl-emo:hover { background: rgba(255, 255, 255, .2); }
+
+/* ประวัติแชท + การ์ดผู้เล่น */
+.cl-log { position: absolute; right: 10px; bottom: 60px; width: min(360px, calc(100% - 20px)); max-height: 55%; display: flex; flex-direction: column; border-radius: 14px; z-index: 6;
+  background: rgba(20, 26, 54, .97); box-shadow: 0 8px 24px rgba(0, 0, 0, .4); }
+.cl-log-head { display: flex; justify-content: space-between; align-items: center; padding: 8px 8px 4px 12px; }
+.cl-log ol { list-style: none; margin: 0; padding: 4px 10px 10px; overflow-y: auto; overscroll-behavior: contain; display: grid; gap: 6px; font-size: .9rem; }
+.cl-log li { position: relative; padding: 6px 30px 6px 8px; border-radius: 10px; background: rgba(255, 255, 255, .06); overflow-wrap: anywhere; }
+.cl-log li b { color: #FFE9A8; }
+.cl-rep { position: absolute; right: 4px; top: 4px; width: 24px; height: 24px; display: grid; place-items: center; border: 0; border-radius: 7px; background: none; color: #AEB8DA; cursor: pointer; }
+.cl-rep:hover { color: #FF8A80; background: rgba(255, 255, 255, .08); }
+.cl-repform { display: flex; gap: 6px; margin-top: 6px; }
+.cl-repform select { flex: 1; min-width: 0; border-radius: 8px; padding: 4px; background: #fff; color: #1F2340; }
+.cl-card { position: absolute; left: 50%; bottom: 64px; transform: translateX(-50%); width: min(340px, calc(100% - 20px)); z-index: 6; }
+.cl-card-in { position: relative; padding: 14px 14px 12px; border-radius: 16px; background: #FFFFFF; color: #1F2340; box-shadow: 0 10px 30px rgba(0, 0, 0, .4); }
+.cl-card-x { position: absolute; right: 8px; top: 8px; color: #1F2340; background: rgba(31, 35, 64, .06); border-color: transparent; }
+.cl-card-name { display: block; font-size: 1.1rem; padding-right: 34px; overflow-wrap: anywhere; }
+.cl-card-meta { color: #5A6385; font-size: .85rem; margin: 2px 0 10px; }
+.cl-card-acts { display: flex; gap: 8px; flex-wrap: wrap; }
+.cl-card-note { margin: 8px 0 0; font-size: .78rem; color: #5A6385; }
+
+@media (max-width: 560px) {
+  .cl-lvl { min-width: 92px; } .cl-lvl-bar { width: 92px; } .cl-lvl small { display: none; }
+  .cl-emotes { grid-template-columns: repeat(3, 44px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cl-lvl.cl-tick small, .cl-star, .cl-shine, .cl-grass, .cl-fly, .cl-glow, .cl-p.walking .cl-sprite, .cl-p.dance .cl-sprite, .cl-bubble.pop, .cl-emote-ic.pop, .cl-lvl.cl-pulse .cl-lvl-badge { animation: none !important; }
+  .cl-up.show { animation: none; opacity: 1; }
+}
+/* ระหว่างอยู่จุดพักใจ: ล็อกการเลื่อนหน้า (โฟกัสช่องแชทไม่ดันแถบบนหลบใต้ HUD) · ซ่อนเครื่องเล่นเพลงลอยมุมจอ (ทับปุ่มท่าทาง) */
+html.cl-lock, html.cl-lock body { overflow: hidden !important; overscroll-behavior: none; }
+html.cl-lock .xm-player:not(.is-docked) { opacity: 0; pointer-events: none; visibility: hidden; }
+:root[data-skin="christmas"] .cl-top { padding-top: 24px; }   /* พวงไฟของธีมคริสต์มาสห้อยลงมาทับชื่อหน้า */
+
+/* ---------- ฉาก 3 มิติ (calm3d.js): ตัวละครวาดใน WebGL · ป้ายชื่อ/ฟองคำพูด/จุดชนเป็น HTML ที่ฉายตำแหน่งลงจอ ---------- */
+.cl-3d { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+.cl-stage.is-3d { cursor: grab; touch-action: none; background: #2A3466; }
+.cl-stage.is-3d:active { cursor: grabbing; }
+.cl-ov { position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: 2; }   /* ป้ายชื่อเรียงกันเองภายใน ไม่ลอยทับแผงอันดับ/ปุ่ม */
+.cl-ov .cl-p { --hh: 90px; }
+.cl-ov .cl-shadow { display: none; }
+.cl-ov .cl-sprite { left: -28px; bottom: 0; width: 56px; height: var(--hh); pointer-events: auto; display: block; }
+.cl-ov .cl-sprite > * { display: none; }
+.cl-ov .cl-p.walking .cl-sprite, .cl-ov .cl-p.dance .cl-sprite { animation: none; }
+.cl-ov .cl-name { top: auto; bottom: calc(var(--hh) + 4px); font-size: 13px; }
+.cl-ov .cl-name i { font-size: 11px; }
+.cl-ov .cl-bubble { bottom: calc(var(--hh) + 44px); font-size: 15px; }
+.cl-ov .cl-emote-ic { top: auto; bottom: calc(var(--hh) + 40px); }
+.cl-ov .cl-tap { left: -18px; top: -9px; width: 36px; height: 18px; }
+.cl-rot { position: absolute; right: 10px; bottom: 10px; display: flex; gap: 6px; z-index: 4; }
+.cl-rot .cl-iconbtn { background: rgba(20, 26, 54, .7); }
+.cl-stage.is-3d::after { content: ''; position: absolute; inset: 0; pointer-events: none; z-index: 1; background: radial-gradient(120% 90% at 50% 45%, transparent 55%, rgba(8, 10, 30, .35) 100%); }   /* ขอบภาพมืดลงเล็กน้อย (บรรยากาศกลางคืน) */
+
+/* ---------- แพตช์เดิม: iOS คีย์บอร์ด — จอสัมผัสยึดกล่องกับ visual viewport (calm.js layout) ---------- */
+html.cl-lock .cl-root.cl-fixed { position: fixed; left: 0; right: 0; top: 0; z-index: 60; max-width: none; margin: 0; border-radius: 0; min-height: 0; }
+
+/* ---------- ควบคุมแบบเกม 3 มิติ (คล้าย Roblox) ---------- */
+.cl-joy { position: absolute; left: 16px; bottom: 16px; width: 118px; height: 118px; border-radius: 50%; z-index: 4; touch-action: none; display: none;
+  background: radial-gradient(circle, rgba(255, 255, 255, .10) 0 55%, rgba(255, 255, 255, .18) 56% 100%); border: 2px solid rgba(255, 255, 255, .35); box-shadow: 0 4px 14px rgba(0, 0, 0, .25); }
+.cl-joy i { position: absolute; left: 50%; top: 50%; width: 52px; height: 52px; margin: -26px 0 0 -26px; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(circle at 40% 35%, #FFFFFF, #DCE3F7 60%, #B9C3E3); box-shadow: 0 3px 10px rgba(0, 0, 0, .35); transition: transform .12s ease-out; }
+.cl-joy.on i { transition: none; }
+.cl-joy.on { border-color: rgba(255, 233, 168, .8); }
+.cl-ctl { position: absolute; right: 14px; bottom: 58px; z-index: 4; display: flex; flex-direction: column; align-items: flex-end; gap: 10px; pointer-events: none; }
+.cl-ctl > * { pointer-events: auto; }
+.cl-jump { display: none; width: 76px; height: 76px; border-radius: 50%; border: 2px solid rgba(255, 255, 255, .45); background: rgba(20, 26, 54, .55); color: #fff; cursor: pointer;
+  flex-direction: column; align-items: center; justify-content: center; gap: 0; font-size: 11px; font-weight: 800; touch-action: manipulation; box-shadow: 0 4px 14px rgba(0, 0, 0, .25); }
+.cl-jump .icon { width: 30px; height: 30px; }
+.cl-jump:active { transform: scale(.94); background: rgba(255, 233, 168, .35); }
+.cl-act { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 16px; border-radius: 999px; border: 0; cursor: pointer; font-size: 15px; font-weight: 800;
+  color: #1F3A24; background: linear-gradient(180deg, #FFF6D6, #F7E58C); box-shadow: 0 4px 0 #C9A43A, 0 8px 18px rgba(0, 0, 0, .3); touch-action: manipulation; animation: cl-pop .25s ease; }
+.cl-act .icon { width: 22px; height: 22px; }
+.cl-act kbd, .cl-hint kbd { display: inline-block; min-width: 20px; padding: 0 5px; border-radius: 5px; border: 1px solid rgba(0, 0, 0, .25); background: rgba(255, 255, 255, .7); color: #1F2340; font: 700 11px/18px inherit; text-align: center; }
+.cl-act.bite { background: linear-gradient(180deg, #FFD0C7, #FF8A70); color: #4A1206; box-shadow: 0 4px 0 #C2492E, 0 0 0 6px rgba(255, 138, 112, .35); animation: cl-bite .35s ease-in-out infinite alternate; }
+@keyframes cl-bite { from { transform: scale(1); } to { transform: scale(1.1); } }
+@media (pointer: coarse) {
+  .cl-joy { display: block; }
+  .cl-jump { display: inline-flex; }
+  .cl-ctl { bottom: 16px; }
+  .cl-rot { bottom: auto; top: 10px; flex-direction: column; }
+  .cl-stage .cl-safety { right: 56px; }
+}
+.cl-rot { flex-wrap: wrap; justify-content: flex-end; max-width: 140px; }
+.cl-hint { position: absolute; left: 10px; bottom: 10px; max-width: min(620px, calc(100% - 170px)); display: flex; align-items: center; gap: 8px; padding: 6px 6px 6px 10px; border-radius: 12px; z-index: 4;
+  background: rgba(20, 26, 54, .8); color: #E8ECFA; font-size: .78rem; line-height: 1.7; cursor: default; }
+.cl-hint kbd { background: rgba(255, 255, 255, .9); }
+
+/* ตกปลาได้ */
+.cl-catch { position: absolute; left: 50%; top: 9%; transform: translateX(-50%); display: flex; gap: 12px; align-items: center; padding: 12px 18px 12px 12px; border-radius: 18px; z-index: 6; pointer-events: none;
+  background: linear-gradient(180deg, #FFFFFF, #EAF3FF); color: #1F2340; box-shadow: 0 10px 30px rgba(0, 0, 0, .35); }
+.cl-catch.show { animation: cl-catch 4.2s ease forwards; }
+@keyframes cl-catch { 0% { opacity: 0; transform: translate(-50%, 20px) scale(.8); } 10% { opacity: 1; transform: translate(-50%, 0) scale(1.05); } 16% { transform: translate(-50%, 0) scale(1); } 85% { opacity: 1; } 100% { opacity: 0; } }
+.cl-catch-fish svg { width: 72px; height: 45px; display: block; animation: cl-flop .5s ease-in-out 3 alternate; }
+@keyframes cl-flop { from { transform: rotate(-8deg); } to { transform: rotate(8deg); } }
+.cl-catch b { display: block; font-size: 1.3rem; } .cl-catch span { display: block; font-size: .85rem; font-weight: 700; color: #4A5276; } .cl-catch i { font-style: normal; font-weight: 900; }
+.cl-catch small { display: block; font-size: .78rem; color: #2E7D46; font-weight: 800; margin-top: 2px; }
+
+/* กระดานอันดับ + สมุดปลา */
+.cl-board { position: absolute; right: 10px; top: 10px; bottom: 10px; width: min(380px, calc(100% - 20px)); display: flex; flex-direction: column; border-radius: 16px; z-index: 7;
+  background: rgba(20, 26, 54, .97); box-shadow: 0 10px 30px rgba(0, 0, 0, .45); cursor: default; }
+.cl-board-head { display: flex; justify-content: space-between; align-items: center; padding: 10px 10px 6px 14px; }
+.cl-board-head .icon { color: #F7E58C; vertical-align: -3px; }
+.cl-tabs { display: flex; gap: 6px; padding: 0 10px 8px; }
+.cl-tabs button { flex: 1; min-height: 34px; border-radius: 10px; border: 1px solid rgba(255, 255, 255, .16); background: rgba(255, 255, 255, .06); color: #C9D3F2; font-weight: 700; font-size: .8rem; cursor: pointer; }
+.cl-tabs button[aria-selected="true"] { background: linear-gradient(180deg, #C9F2CF, #8FD69A); color: #12331F; border-color: transparent; }
+.cl-board-body { flex: 1; overflow-y: auto; overscroll-behavior: contain; padding: 0 10px 10px; }
+.cl-rank { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.cl-rank li { display: grid; grid-template-columns: 44px 1fr auto; align-items: center; gap: 8px; padding: 8px 10px; border-radius: 12px; background: rgba(255, 255, 255, .06); }
+.cl-rank li.me { background: rgba(255, 233, 168, .18); outline: 1px solid rgba(255, 233, 168, .5); }
+.cl-rank li:nth-child(1) .cl-rk { color: #F7D560; } .cl-rank li:nth-child(2) .cl-rk { color: #D9DEEA; } .cl-rank li:nth-child(3) .cl-rk { color: #E3A46C; }
+.cl-rank.mine { margin-top: 8px; padding-top: 8px; border-top: 1px dashed rgba(255, 255, 255, .2); }
+.cl-rank.mine li:nth-child(1) .cl-rk { color: inherit; }
+.cl-rk { font-weight: 900; font-variant-numeric: tabular-nums; }
+.cl-rn { min-width: 0; } .cl-rn b { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .cl-rn small { color: #AEB8DA; font-size: .74rem; }
+.cl-rs { font-weight: 800; font-size: .85rem; color: #C9F2CF; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.cl-board-note { color: #AEB8DA; font-size: .78rem; margin: 8px 2px; }
+.cl-dex { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+.cl-dex li { display: grid; justify-items: center; text-align: center; padding: 10px 6px; border-radius: 12px; background: rgba(255, 255, 255, .06); }
+.cl-dex li.locked { opacity: .55; }
+.cl-dex-ic svg { width: 56px; height: 35px; }
+.cl-dex b { font-size: .9rem; } .cl-dex small { color: #AEB8DA; font-size: .72rem; }
+@media (prefers-reduced-motion: reduce) { .cl-act, .cl-act.bite, .cl-catch.show, .cl-catch-fish svg { animation: none !important; } .cl-catch.show { opacity: 1; } }
+
+/* ---------- ปลาติดเบ็ด → ทายคำศัพท์ ---------- */
+.cl-quiz { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(460px, calc(100% - 24px)); z-index: 7; cursor: default;
+  padding: 14px; border-radius: 20px; background: linear-gradient(180deg, #FFFDF4, #EEF6FF); color: #1F2340; box-shadow: 0 14px 40px rgba(0, 0, 0, .45); animation: cl-pop .25s ease; }
+.cl-quiz-head { display: flex; align-items: center; gap: 8px; font-size: .9rem; color: #2E5A86; }
+.cl-quiz-head .icon { color: #3C7DC4; flex: none; }
+.cl-quiz-q { text-align: center; margin: 10px 0 8px; }
+.cl-quiz-p { display: block; font-size: clamp(1.5rem, 5vw, 2rem); font-weight: 900; line-height: 1.25; word-break: break-word; }
+.cl-quiz-q small { color: #5B6488; font-weight: 700; font-size: .78rem; }
+.cl-quiz-bar { height: 6px; border-radius: 99px; background: #DDE4F2; overflow: hidden; margin-bottom: 10px; }
+.cl-quiz-bar i { display: block; height: 100%; width: 100%; background: linear-gradient(90deg, #5DBB6E, #F2C94C); transform-origin: left; animation: cl-quiz-t linear forwards; }
+@keyframes cl-quiz-t { from { transform: scaleX(1); } to { transform: scaleX(0); } }
+.cl-quiz-ops { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.cl-quiz-op { display: flex; align-items: center; gap: 8px; min-height: 52px; padding: 8px 10px; border-radius: 14px; border: 2px solid #CBD5EA; background: #fff; color: #1F2340;
+  font: 700 .95rem/1.3 inherit; text-align: left; cursor: pointer; touch-action: manipulation; }
+.cl-quiz-op:hover:not(:disabled) { border-color: #5B8FD6; background: #F3F8FF; }
+.cl-quiz-op kbd { flex: none; min-width: 22px; padding: 0 5px; border-radius: 6px; background: #E8EEFA; color: #4A5276; font: 800 .75rem/22px inherit; text-align: center; }
+.cl-quiz-op.picked { border-color: #5B8FD6; }
+.cl-quiz-op.right { border-color: #3FA35A; background: #E3F7E7; }
+.cl-quiz-op.wrong { border-color: #D9534F; background: #FDE8E7; }
+.cl-quiz-op:disabled { cursor: default; }
+.cl-quiz-ans { margin: 10px 0 0; text-align: center; font-weight: 700; color: #2E3A5E; }
+@media (max-width: 420px) { .cl-quiz-ops { grid-template-columns: 1fr; } .cl-quiz-op { min-height: 46px; } }
+.cl-catch em { display: block; font-style: normal; font-weight: 900; font-size: .82rem; color: #B7791F; margin-top: 2px; }
+.cl-catch em.off { color: #7A819E; font-weight: 700; }
+@media (prefers-reduced-motion: reduce) { .cl-quiz { animation: none; } }
+.cl-quiz.done .cl-quiz-bar i { animation-play-state: paused; }
+.cl-catch { width: max-content; max-width: calc(100% - 24px); min-width: min(300px, calc(100% - 24px)); }
+/* v1.41.5 (แพตช์เดิม) ข้อความยาว (EXP · จำนวนครั้ง) ตัดบรรทัดได้ทุกขนาดจอ — เดิมจอ > 420px ห้ามตัดบรรทัด → ล้นขอบการ์ด */
+.cl-catch > div:last-child { min-width: 0; flex: 1 1 auto; }
+.cl-catch b, .cl-catch span, .cl-catch small, .cl-catch em { white-space: normal; overflow-wrap: anywhere; }
+@media (max-width: 420px) { .cl-catch-fish svg { width: 56px; height: 35px; } }
+
+/* ---------- v1.41.1 สมุดสะสมปลา (ภาพประกอบจริงของแต่ละชนิด) ---------- */
+.cl-catch-fish img { width: 96px; height: 60px; object-fit: contain; display: block; animation: cl-flop .5s ease-in-out 3 alternate; }
+.cl-book-prog { display: grid; gap: 4px; margin: 2px 2px 10px; }
+.cl-book-prog b { font-size: .9rem; } .cl-book-prog small { color: #AEB8DA; font-size: .74rem; }
+.cl-book-bar { height: 8px; border-radius: 99px; background: rgba(255, 255, 255, .12); overflow: hidden; }
+.cl-book-bar i { display: block; height: 100%; background: linear-gradient(90deg, #8FD69A, #F7E58C); border-radius: inherit; }
+.cl-dex li { display: block; padding: 0; background: none; }
+.cl-dex-card { width: 100%; height: 100%; display: grid; justify-items: center; align-content: start; gap: 2px; text-align: center; padding: 8px 6px 10px; border-radius: 14px; cursor: pointer;
+  border: 2px solid color-mix(in srgb, var(--rc) 70%, transparent); background: radial-gradient(circle at 50% 30%, rgba(120, 170, 220, .28), rgba(255, 255, 255, .05) 70%); color: inherit; font: inherit; }
+.cl-dex-card:hover { background-color: rgba(255, 255, 255, .06); }
+.cl-dex-card.locked { cursor: default; border-color: rgba(255, 255, 255, .12); background: rgba(255, 255, 255, .04); }
+.cl-dex-ic img { width: 100%; max-width: 132px; height: 72px; object-fit: contain; display: block; }
+.cl-dex-card.locked .cl-dex-ic img { filter: brightness(0) invert(.18); opacity: .7; }
+.cl-dex-card b { font-size: .9rem; } .cl-dex-card small { color: #C9D3F2; font-size: .74rem; }
+.cl-dex-card em { font-style: normal; font-size: .7rem; font-weight: 800; color: var(--rc); }
+.cl-dex-card.locked em { color: #7F89AE; }
+.cl-dex-page { display: grid; gap: 6px; }
+.cl-dex-back { justify-self: start; display: inline-flex; align-items: center; gap: 4px; padding: 6px 10px; border-radius: 10px; border: 1px solid rgba(255, 255, 255, .16); background: rgba(255, 255, 255, .06); color: #DDE4F7; font: 700 .8rem inherit; cursor: pointer; }
+.cl-dex-big { border-radius: 16px; padding: 10px; border: 2px solid color-mix(in srgb, var(--rc) 70%, transparent); background: radial-gradient(circle at 50% 35%, #BFE0F7, #6FA3C9 75%); }
+.cl-dex-big img { width: 100%; height: auto; max-height: 190px; object-fit: contain; display: block; }
+.cl-dex-page h3 { margin: 4px 0 0; font-size: 1.5rem; }
+.cl-dex-th { margin: 0; color: #C9D3F2; } .cl-dex-th i { font-style: normal; font-weight: 800; color: var(--rc); }
+.cl-dex-about { margin: 4px 0 0; font-size: .86rem; line-height: 1.6; color: #E3E8F7; }
+.cl-dex-ex { margin: 0; padding: 8px 10px; border-radius: 10px; background: rgba(255, 255, 255, .07); font-style: italic; color: #F7E9B8; }
+.cl-dex-stat { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 4px 0 0; }
+.cl-dex-stat div { padding: 6px; border-radius: 10px; background: rgba(255, 255, 255, .06); text-align: center; }
+.cl-dex-stat dt { font-size: .7rem; color: #AEB8DA; } .cl-dex-stat dd { margin: 0; font-weight: 800; font-size: .82rem; }
+@media (prefers-reduced-motion: reduce) { .cl-catch-fish img { animation: none; } }
+
+/* ---------- v1.41.1 คำถามหลายแบบ: เติมคำ · จับคู่ ---------- */
+.cl-quiz-th { font-size: clamp(1.25rem, 4.4vw, 1.6rem) !important; }
+.cl-spell { display: flex; justify-content: center; flex-wrap: wrap; gap: 6px; margin: 4px 0 12px; }
+.cl-sl { width: 34px; height: 42px; display: grid; place-items: center; border-radius: 10px; background: #E8EEFA; color: #1F2340; font: 900 1.35rem/1 inherit; text-transform: lowercase; }
+.cl-sl.blank { background: #fff; border: 2px dashed #8AA6D6; }
+.cl-sl.blank.on { border-style: solid; border-color: #5B8FD6; animation: cl-pop .18s ease; }
+.cl-spell.right .cl-sl.blank { border-color: #3FA35A; background: #E3F7E7; }
+.cl-spell.wrong-show .cl-sl.blank { border-color: #D9534F; background: #FDE8E7; }
+.cl-tiles { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; }
+.cl-tile { min-width: 48px; height: 48px; border-radius: 12px; border: 0; background: linear-gradient(180deg, #FFF6D6, #F7E58C); color: #3D2E00; font: 900 1.3rem/1 inherit;
+  box-shadow: 0 3px 0 #C9A43A; cursor: pointer; touch-action: manipulation; }
+.cl-tile:disabled { opacity: .3; box-shadow: none; cursor: default; }
+.cl-tile.undo { background: #E8EEFA; color: #4A5276; box-shadow: 0 3px 0 #B9C3E3; display: inline-grid; place-items: center; }
+.cl-match { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.cl-mcol { display: grid; gap: 8px; align-content: start; }
+.cl-mi { min-height: 48px; padding: 6px 8px; border-radius: 12px; border: 2px solid #CBD5EA; background: #fff; color: #1F2340; font: 700 .9rem/1.3 inherit; cursor: pointer; touch-action: manipulation; word-break: break-word; }
+.cl-mi[lang="en"] { font-size: 1rem; font-weight: 800; }
+.cl-mi.sel { border-color: #1F2340; box-shadow: 0 0 0 3px rgba(31, 35, 64, .15); }
+.cl-mi.paired { border-color: var(--pc); background: color-mix(in srgb, var(--pc) 14%, #fff); }
+.cl-mi.right { border-color: #3FA35A; background: #E3F7E7; }
+.cl-mi.wrong { border-color: #D9534F; background: #FDE8E7; }
+.cl-mi:disabled { cursor: default; }
+@media (max-width: 420px) { .cl-quiz.t-match .cl-quiz-ops { grid-template-columns: 1fr 1fr; } .cl-sl { width: 30px; height: 38px; } .cl-tile { min-width: 44px; height: 44px; } }
+/* แพตช์เดิม: ตกปลาล็อกตัวละคร — ปุ่มเลิกตกปลา */
+.cl-stop { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, .35);
+  background: rgba(20, 26, 54, .78); color: #E8ECFA; font-weight: 800; font-size: .85rem; cursor: pointer; touch-action: manipulation; }
+.cl-stop:active { transform: scale(.96); }
+.cl-joy.locked { opacity: .35; }
+/* v1.41.2 ตกปลายากขึ้น: ปลาตัวใหญ่ · สมุดแยกปลา/ขยะ */
+.cl-quiz-head.big { color: #B4471F; }
+.cl-quiz-head.big .icon { color: #E0662F; animation: cl-flop .3s ease-in-out infinite alternate; }
+.cl-book-junk { margin-top: 16px; padding-top: 12px; border-top: 1px dashed rgba(255, 255, 255, .2); }
+@media (prefers-reduced-motion: reduce) { .cl-quiz-head.big .icon { animation: none; } }
+
+/* v1.41.4 (แพตช์เดิม) ร้านเบ็ด */
+.cl-tabs button { padding: 0 4px; line-height: 1.15; }
+.cl-need-rod { display: inline-flex; align-items: center; gap: 3px; margin-top: 2px; font-size: .68rem; font-weight: 700; color: #F4C542; }
+.cl-need-rod .icon { width: 11px; height: 11px; }
+.cl-rod-head b { display: inline-flex; align-items: center; gap: 6px; } .cl-rod-head .icon { width: 16px; height: 16px; color: #F4C542; }
+.cl-rods { list-style: none; margin: 0; padding: 0 10px 6px; display: grid; gap: 8px; grid-template-columns: 1fr; }
+.cl-rod { display: grid; grid-template-columns: 64px 1fr; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 14px; border: 1px solid rgba(255, 255, 255, .14); background: rgba(255, 255, 255, .05); }
+.cl-rod.eq { border-color: #8FD69A; background: rgba(143, 214, 154, .1); }
+.cl-rod-img { width: 64px; height: 64px; object-fit: contain; }
+.cl-rod-info { display: grid; gap: 2px; min-width: 0; } .cl-rod-info b { font-size: .92rem; } .cl-rod-info small { color: #9AA6CC; font-size: .72rem; }
+.cl-rod-desc { font-size: .74rem; color: #C9D3F2; }
+.cl-rod-unls { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 2px; }
+.cl-rod-unl { width: 38px; height: 24px; border-radius: 6px; background: rgba(0, 0, 0, .22); display: grid; place-items: center; }
+.cl-rod-sil { width: 34px; height: 21px; object-fit: contain; filter: brightness(0) invert(.75); opacity: .8; }
+.cl-rod-btn { grid-column: 1 / -1; min-height: 38px; min-width: 88px; padding: 0 10px; border-radius: 10px; border: 1px solid rgba(255, 255, 255, .2); background: rgba(255, 255, 255, .08); color: #EAF0FF; font-weight: 800; font-size: .8rem; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 4px; }
+.cl-rod-btn .icon { width: 14px; height: 14px; }
+.cl-rod-btn.buy { background: linear-gradient(180deg, #FFE08A, #F4C542); color: #3A2A00; border-color: transparent; }
+.cl-rod-btn.buy[aria-disabled="true"] { filter: grayscale(.7); opacity: .6; }
+.cl-rod-btn.sure { background: linear-gradient(180deg, #FFB08A, #F07A42); color: #2A1200; }
+.cl-rod-btn.on { background: transparent; color: #8FD69A; border-color: #8FD69A; cursor: default; }
+@media (max-width: 420px) { .cl-rod { grid-template-columns: 52px 1fr; } .cl-rod-img { width: 52px; height: 52px; } .cl-tabs button { font-size: .72rem; } }
+@media (max-width: 480px) {   /* แถบบนจอมือถือ: ปุ่มเพิ่ม (ร้านเบ็ด) แล้วชื่อไม่ตกบรรทัดทีละคำ */
+  .cl-top { gap: 6px; padding: 8px; }
+  .cl-top > .cl-iconbtn { width: 36px; height: 36px; border-radius: 11px; }
+  .cl-title b { font-size: .95rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .cl-lvl { min-width: 0; } .cl-lvl-bar { width: 86px; } .cl-lvl-badge { padding: 2px 8px; font-size: .74rem; }
+}
+.cl-rod-img { border-radius: 12px; background: radial-gradient(circle, rgba(255, 255, 255, .34), rgba(255, 255, 255, .06) 70%); }   /* เบ็ดคาร์บอนสีดำยังมองเห็น */
+.cl-rod-hard { font-size: .72rem; color: #C9D3F2; } .cl-stars { color: #F4C542; letter-spacing: 1px; margin-right: 4px; } .cl-stars i { color: rgba(255, 255, 255, .22); font-style: normal; }
+.cl-quiz-head { flex-wrap: wrap; } .cl-quiz-rod { display: block; width: 100%; font-size: .74rem; color: #8A5A00; font-weight: 700; }
+/* v1.41.4 (แพตช์เดิม) การ์ดทายศัพท์ต้องอยู่ในฉากเสมอ — จอเตี้ย (มือถือแนวนอน) เดิมล้นลงไปใต้แถบแชท → กดคำตอบแถวล่างไม่ได้ */
+.cl-quiz { max-height: calc(100% - 12px); overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+@media (max-height: 560px) {
+  /* จอเตี้ย: ฉากเหลือสูงแค่ ~170px → ยกการ์ดขึ้นมาลอยกลางจอทั้งจอ (เหนือแถบแชท) · คุยแชทไม่ได้ระหว่างตอบอยู่แล้ว */
+  .cl-quiz { position: fixed; z-index: 20; top: calc(50% + 22px); max-height: calc(100vh - 56px); max-height: calc(100dvh - 56px); padding: 8px 10px; width: min(560px, calc(100vw - 16px)); border-radius: 16px; }
+  .cl-quiz-head { font-size: .8rem; } .cl-quiz-q { margin: 4px 0; } .cl-quiz-p { font-size: 1.25rem; } .cl-quiz-bar { margin-bottom: 6px; }
+  .cl-quiz-ops { grid-template-columns: 1fr 1fr; gap: 6px; } .cl-quiz-op { min-height: 38px; padding: 4px 8px; font-size: .85rem; }
+  .cl-quiz .cl-tile { min-width: 40px; height: 40px; font-size: 1.1rem; } .cl-quiz .cl-sl { height: 34px; } .cl-quiz .cl-mi { min-height: 36px; padding: 4px 8px; }
+  .cl-quiz .cl-spell { margin: 2px 0 6px; } .cl-quiz .cl-match { gap: 6px; }
+}
+
+/* v1.41.5 (แพตช์เดิม) ตั้งค่ากราฟิกแบบ Roblox */
+.cl-gfx { bottom: auto; max-height: calc(100% - 20px); }
+.cl-gfx-body { padding: 4px 14px 14px; overflow-y: auto; display: grid; gap: 12px; }
+.cl-gfx-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: .88rem; }
+.cl-gfx-row.col { flex-direction: column; align-items: stretch; }
+.cl-gfx-row b { color: #F7E58C; } .cl-gfx-row small { color: #9AA6CC; font-size: .72rem; }
+.cl-gfx-pick { display: inline-flex; border-radius: 10px; overflow: hidden; border: 1px solid rgba(255, 255, 255, .18); }
+.cl-gfx-pick button { min-height: 36px; padding: 0 12px; border: 0; background: transparent; color: #C9D3F2; font-weight: 700; font-size: .8rem; cursor: pointer; }
+.cl-gfx-pick button.on { background: #F7E58C; color: #2A2350; }
+.cl-gfx-q { display: grid; grid-template-columns: 40px 1fr 40px; align-items: center; gap: 8px; }
+.cl-gfx-pm { width: 40px; height: 40px; border-radius: 50%; border: 2px solid rgba(255, 255, 255, .7); background: transparent; color: #fff; display: grid; place-items: center; cursor: pointer; }
+.cl-gfx-pm:disabled { opacity: .35; cursor: default; }
+.cl-gfx-bar { display: grid; grid-template-columns: repeat(10, 1fr); gap: 3px; }
+.cl-gfx-seg { height: 22px; border: 0; border-radius: 4px; background: rgba(255, 255, 255, .14); cursor: pointer; padding: 0; }
+.cl-gfx-seg:first-child { border-radius: 8px 4px 4px 8px; } .cl-gfx-seg:last-child { border-radius: 4px 8px 8px 4px; }
+.cl-gfx-seg.on { background: #E9EEF9; } .cl-gfx-seg:disabled { cursor: default; } .cl-gfx-seg:disabled.on { background: #AAB4D2; }
+.cl-gfx-note { margin: 0; font-size: .74rem; color: #9AA6CC; line-height: 1.5; } .cl-gfx-note .icon { vertical-align: -2px; color: #8FD69A; }
+.cl-stats { position: absolute; left: 50%; bottom: 8px; transform: translateX(-50%); white-space: nowrap; z-index: 6; padding: 3px 8px; border-radius: 8px; background: rgba(0, 0, 0, .55); color: #B8F5C0; font: 700 .72rem/1.4 ui-monospace, SFMono-Regular, Menlo, monospace; pointer-events: none; }
+/* v1.41.5 (แพตช์เดิม) เมนูแบบ Roblox: ผู้ใช้ในห้อง (ตัวละครจริง) · อัตราเฟรม */
+.cl-gfx .cl-tabs button { display: inline-flex; align-items: center; justify-content: center; gap: 5px; }
+.cl-gfx .cl-tabs .icon { width: 14px; height: 14px; }
+.cl-menu-acts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.cl-menu-acts .btn { justify-content: center; min-height: 40px; white-space: nowrap; }
+.cl-menu-h { margin: 2px 0 0; font-size: .86rem; color: #C9D3F2; } .cl-menu-h b { color: #F7E58C; }
+.cl-users { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); }
+.cl-user { width: 100%; display: grid; justify-items: center; gap: 2px; padding: 8px 6px 10px; border-radius: 14px; border: 1px solid rgba(255, 255, 255, .12); background: rgba(255, 255, 255, .05); color: #EAF0FF; cursor: pointer; text-align: center; }
+.cl-user:hover, .cl-user:focus-visible { background: rgba(255, 255, 255, .1); border-color: rgba(247, 229, 140, .6); }
+.cl-user-pic { width: 88px; height: 124px; padding: 6px 4px 4px; box-sizing: border-box; display: flex; align-items: flex-end; justify-content: center; border-radius: 10px; background: radial-gradient(ellipse at 50% 85%, rgba(255, 255, 255, .16), rgba(255, 255, 255, 0) 70%); overflow: hidden; }
+.cl-user-pic img { display: block; max-width: 100%; max-height: 100%; width: auto; height: auto; }   /* ภาพตัดขอบแล้ว (fullBody) = เต็มตัวหัวถึงรองเท้า · ย่อให้พอดีกรอบตามสัดส่วน */
+.cl-user b { font-size: .8rem; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .cl-user b small { color: #8FD69A; font-weight: 700; }
+.cl-user > small { font-size: .68rem; color: #9AA6CC; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cl-gfx-pick.wide { display: grid; grid-template-columns: 1.6fr 1fr 1fr 1fr; width: 100%; }
+.cl-gfx-sub { color: #9AA6CC; font-size: .72rem; line-height: 1.5; }
+.cl-catch-fish { flex: 0 0 auto; }
+
+/* ---------- v1.41.5 (แพตช์เดิม) แปลงผัก + ร้านเมล็ดพืช ---------- */
+.cl-tabs.six { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.cl-tabs.six button { min-height: 32px; }
+.cl-act.wait { background: linear-gradient(180deg, #E4E8F2, #C3CBDD); color: #39415A; box-shadow: 0 4px 0 #8C96AF; }
+.cl-quiz-head.garden { color: #2F6B34; } .cl-quiz-head.garden .icon { color: #3C9BD8; }
+.cl-quiz-p.sent { font-size: 1.05rem; line-height: 1.5; font-weight: 700; }
+.cl-blank { display: inline-block; min-width: 3.2em; border-bottom: 3px solid #3C7DC4; margin: 0 .2em; vertical-align: -2px; height: 1em; }
+.cl-crop-ic { display: block; flex: none; }
+.cl-plots { list-style: none; margin: 0 0 10px; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.cl-plot { position: relative; display: grid; justify-items: center; align-content: start; gap: 3px; padding: 18px 6px 9px; border-radius: 14px; text-align: center;
+  border: 1px solid rgba(186, 140, 92, .45); background: linear-gradient(180deg, rgba(120, 78, 44, .32), rgba(90, 58, 34, .22)); min-width: 0; }
+.cl-plot.empty { border-style: dashed; background: rgba(255, 255, 255, .04); }
+.cl-plot.ready { border-color: #F4D06F; box-shadow: 0 0 0 2px rgba(244, 208, 111, .25); }
+.cl-plot-n { position: absolute; top: 4px; left: 8px; font-size: .66rem; color: #C9B79F; font-weight: 700; }
+.cl-plot-ic .icon { width: 28px; height: 28px; color: #8FD69A; opacity: .7; }
+.cl-plot b { font-size: .84rem; } .cl-plot small { font-size: .68rem; color: #C9D3F2; }
+.cl-plot em { font-style: normal; font-size: .68rem; font-weight: 800; color: #AFC0E8; } .cl-plot em.ok { color: #F4D06F; } .cl-plot em.go { color: #8FD3F7; }
+.cl-plot .cl-book-bar { width: 80%; }
+.cl-plant-pick { border: 1px solid #8FD69A; }
+.cl-plant-pick b { display: inline-flex; align-items: center; gap: 6px; } .cl-plant-pick b .icon { width: 16px; height: 16px; color: #8FD69A; }
+.cl-seed-pick { list-style: none; margin: 6px 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+.cl-seed-btn { width: 100%; display: grid; justify-items: center; gap: 1px; padding: 6px 2px; border-radius: 12px; border: 1px solid rgba(255, 255, 255, .18); background: rgba(255, 255, 255, .07); color: inherit; cursor: pointer; font: inherit; }
+.cl-seed-btn b { font-size: .74rem; } .cl-seed-btn small { font-size: .62rem; color: #C9D3F2; }
+.cl-seed-btn:hover:not(:disabled) { border-color: #8FD69A; background: rgba(143, 214, 154, .14); }
+.cl-seed-btn:disabled { opacity: .45; cursor: not-allowed; }
+.cl-seed .cl-crop-ic { justify-self: center; }
+.cl-qty { display: inline-flex; align-items: center; gap: 6px; margin-top: 4px; }
+.cl-qty button { width: 28px; height: 28px; border-radius: 8px; border: 1px solid rgba(255, 255, 255, .22); background: rgba(255, 255, 255, .08); color: inherit; display: inline-grid; place-items: center; cursor: pointer; }
+.cl-qty b { min-width: 1.6em; text-align: center; }
+.cl-dex-card.locked .cl-crop-ic { filter: grayscale(1) brightness(.55); opacity: .7; }
+.cl-catch-crop svg { animation: cl-flop .5s ease-in-out 3 alternate; }
+@media (max-width: 420px) { .cl-seed-pick { grid-template-columns: repeat(4, minmax(0, 1fr)); } .cl-plots { gap: 6px; } .cl-seed { grid-template-columns: 52px 1fr; } }
+/* v1.41.5 (แพตช์เดิม) เปิดจากร้าน/แปลงผักในแมป = หน้าเดียว ไม่มีแท็บกระดานอันดับ */
+.cl-board.solo .cl-tabs { display: none; }
+img.cl-crop-ic { object-fit: contain; filter: drop-shadow(0 2px 3px rgba(0, 0, 0, .35)); }
+.cl-dex-card.locked img.cl-crop-ic { filter: grayscale(1) brightness(.5); }
+.cl-catch-crop img { animation: cl-flop .5s ease-in-out 3 alternate; }
+.cl-catch-crop img.cl-crop-ic { width: 76px; height: 76px; }

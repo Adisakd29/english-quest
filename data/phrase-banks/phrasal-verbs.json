@@ -1,0 +1,2306 @@
+{
+ "bank": "phrasal",
+ "version": 1,
+ "license": "EnglishQuest (เขียนเอง)",
+ "sets": [
+  {
+   "id": "pv-daily",
+   "title": "ชีวิตประจำวัน",
+   "titleEn": "Daily Life",
+   "tier": "basic",
+   "items": [
+    {
+     "id": "pv-wake-up",
+     "verb": "wake up",
+     "th": "ตื่นนอน",
+     "sep": "intr",
+     "example": "I wake up at six every day.",
+     "exampleTh": "ฉันตื่นนอนตอนหกโมงทุกวัน",
+     "fill": "What time do you ___ on Sundays?",
+     "wrong": [
+      "turn off",
+      "put on",
+      "throw away"
+     ],
+     "demo": null,
+     "note": null,
+     "order": {
+      "chips": [
+       "I",
+       "wake",
+       "up",
+       "at six"
+      ],
+      "accept": [
+       [
+        "I",
+        "wake",
+        "up",
+        "at six"
+       ]
+      ]
+     }
+    },
+    {
+     "id": "pv-get-up",
+     "verb": "get up",
+     "th": "ลุกจากเตียง",
+     "sep": "intr",
+     "example": "I get up as soon as my alarm rings.",
+     "exampleTh": "ฉันลุกจากเตียงทันทีที่นาฬิกาปลุกดัง",
+     "fill": "I ___ as soon as my alarm rings.",
+     "wrong": [
+      "look for",
+      "pick up",
+      "turn on"
+     ],
+     "demo": null,
+     "note": "wake up = ลืมตาตื่น · get up = ลุกออกจากเตียง",
+     "order": {
+      "chips": [
+       "I",
+       "get",
+       "up",
+       "as soon as",
+       "my alarm rings"
+      ],
+      "accept": [
+       [
+        "I",
+        "get",
+        "up",
+        "as soon as",
+        "my alarm rings"
+       ]
+      ]
+     }
+    },
+    {
+     "id": "pv-turn-on",
+     "verb": "turn on",
+     "th": "เปิด (ไฟ เครื่องใช้ไฟฟ้า)",
+     "sep": "sep",
+     "example": "Can you turn on the light?",
+     "exampleTh": "ช่วยเปิดไฟหน่อยได้ไหม",
+     "fill": "It's dark in here. Can you ___ the light?",
+     "wrong": [
+      "throw away",
+      "wake up",
+      "give up"
+     ],
+     "demo": [
+      "the light",
+      "it"
+     ],
+     "note": null,
+     "order": {
+      "chips": [
+       "Can",
+       "you",
+       "turn",
+       "on",
+       "the light"
+      ],
+      "accept": [
+       [
+        "Can",
+        "you",
+        "turn",
+        "on",
+        "the light"
+       ],
+       [
+        "Can",
+        "you",
+        "turn",
+        "the light",
+        "on"
+       ]
+      ]
+     }
+    },
+    {
+     "id": "pv-turn-off",
+     "verb": "turn off",
+     "th": "ปิด (ไฟ เครื่องใช้ไฟฟ้า)",
+     "sep": "sep",
+     "example": "Please turn off the TV before you go to bed.",
+     "exampleTh": "ปิดทีวีก่อนเข้านอนด้วยนะ",
+     "fill": "Don't forget to ___ the TV before bed.",
+     "wrong": [
+      "wake up",
+      "look for",
+      "get up"
+     ],
+     "demo": [
+      "the TV",
+      "it"
+     ],
+     "note": null,
+     "order": {
+      "chips": [
+       "Can",
+       "you",
+       "turn",
+       "off",
+       "it"
+      ],
+      "accept": [
+       [
+        "Can",
+        "you",
+        "turn",
+        "it",
+        "off"
+       ]
+      ]
+     }
+    },
+    {
+     "id": "pv-turn-down-volume",
+     "verb": "turn down",
+     "th": "ลดระดับ (เสียง ไฟ ความร้อน)",
+     "sep": "sep",
+     "example": "Could you turn down the music? I am trying to sleep.",
+     "exampleTh": "ช่วยลดเสียงเพลงหน่อยได้ไหม ฉันกำลังจะนอน",
+     "fill": "The music is too loud. Please ___ the volume.",
+     "wrong": [
+      "wake up",
+      "throw away",
+      "look for"
+     ],
+     "demo": [
+      "the volume",
+      "it"
+     ],
+     "note": "turn down มีอีกความหมาย = ปฏิเสธข้อเสนอ (ชุด \"การทำงาน\")",
+     "order": {
+      "chips": [
+       "Could",
+       "you",
+       "turn",
+       "down",
+       "the volume"
+      ],
+      "accept": [
+       [
+        "Could",
+        "you",
+        "turn",
+        "down",
+        "the volume"
+       ],
+       [
+        "Could",
+        "you",
+        "turn",
+        "the volume",
+        "down"
+       ]
+      ]
+     }
+    },
+    {
+     "id": "pv-put-on",
+     "verb": "put on",
+     "th": "สวมใส่ (เสื้อผ้า)",
+     "sep": "sep",
+     "example": "Put on your coat; it is cold outside.",
+     "exampleTh": "ใส่เสื้อโค้ตสิ ข้างนอกหนาว",
+     "fill": "It is cold, so you should ___ a jacket.",
+     "wrong": [
+      "take off",
+      "turn off",
+      "wake up"
+     ],
+     "demo": [
+      "your coat",
+      "it"
+     ],
+     "note": null,
+     "order": {
+      "chips": [
+       "You",
+       "should",
+       "put",
+       "on",
+       "a jacket"
+      ],
+      "accept": [
+       [
+        "You",
+        "should",
+        "put",
+        "on",
+        "a jacket"
+       ],
+       [
+        "You",
+        "should",
+        "put",
+        "a jacket",
+        "on"
+       ]
+      ]
+     }
+    },
+    {
+     "id": "pv-take-off-clothes",
+     "verb": "take off",
+     "th": "ถอด (เสื้อผ้า รองเท้า)",
+     "sep": "sep",
+     "example": "Please take off your shoes before you come in.",
+     "exampleTh": "กรุณาถอดรองเท้าก่อนเข้ามา",
+     "fill": "In Thai homes, we ___ our shoes before we go inside.",
+     "wrong": [
+      "turn on",
+      "wake up",
+      "get up"
+     ],
+     "demo": [
+      "your shoes",
+      "them"
+     ],
+     "note": "take off มีอีกความหมาย = (เครื่องบิน) ขึ้นบิน (ชุด \"การเดินทาง\")",
+     "order": {
+      "chips": [
+       "Please",
+       "take",
+       "off",
+       "them"
+      ],
+      "accept": [
+       [
+        "Please",
+        "take",
+        "them",
+        "off"
+       ]
+      ]
+     }
+    },
+    {
+     "id": "pv-look-for",
+     "verb": "look for",
+     "th": "มองหา (ค้นหา)",
+     "sep": "insep",
+     "example": "I'm looking for my keys.",
+     "exampleTh": "ฉันกำลังหากุญแจอยู่",
+     "fill": "I can't find my phone. Can you help me ___ it?",
+     "wrong": [
+      "wake up",
+      "get up",
+      "turn off"
+     ],
+     "demo": [
+      "my keys",
+      "them"
+     ],
+     "note": "แยกไม่ได้: look for them (ไม่ใช่ look them for)",
+     "order": {
+      "chips": [
+       "Can",
+       "you",
+       "help",
+       "me",
+       "look",
+       "for",
+       "my phone"
+      ],
+      "accept": [
+       [
+        "Can",
+        "you",
+        "help",
+        "me",
+        "look",
+        "for",
+        "my phone"
+       ]
+      ]
+     }
+    },
+    {
+     "id": "pv-pick-up-lift",
+     "verb": "pick up",
+     "th": "หยิบ (ยกขึ้นจากพื้น)",
+     "sep": "sep",
+     "example": "Can you pick up that pen for me?",
+     "exampleTh": "ช่วยหยิบปากกาด้ามนั้นให้หน่อยได้ไหม",
+     "fill": "Please ___ your toys from the floor.",
+     "wrong": [
+      "turn on",
+      "wake up",
+      "get up"
+     ],
+     "demo": [
+      "the pen",
+      "it"
+     ],
+     "note": "pick up มีอีกความหมาย = ไปรับใครสักคน (ชุด \"การเดินทาง\")",
+     "order": {
+      "chips": [
+       "Please",
+       "pick",
+       "up",
+       "your toys"
+      ],
+      "accept": [
+       [
+        "Please",
+        "pick",
+        "up",
+        "your toys"
+       ],
+       [
+        "Please",
+        "pick",
+        "your toys",
+        "up"
+       ]
+      ]
+     }
+    },
+    {
+     "id": "pv-throw-away",
+     "verb": "throw away",
+     "th": "ทิ้ง (ขยะ ของไม่ใช้)",
+     "sep": "sep",
+     "example": "Don't throw away that box; we can use it.",
+     "exampleTh": "อย่าทิ้งกล่องนั้นนะ เรายังใช้ได้",
+     "fill": "Don't ___ plastic bottles. Recycle them!",
+     "wrong": [
+      "wake up",
+      "get up",
+      "turn on"
+     ],
+     "demo": [
+      "the box",
+      "it"
+     ],
+     "note": null,
+     "order": {
+      "chips": [
+       "Please",
+       "don't",
+       "throw",
+       "away",
+       "them"
+      ],
+      "accept": [
+       [
+        "Please",
+        "don't",
+        "throw",
+        "them",
+        "away"
+       ]
+      ]
+     }
+    }
+   ],
+   "tierTh": "พื้นฐาน"
+  },
+  {
+   "id": "pv-study",
+   "title": "การเรียน",
+   "titleEn": "Study",
+   "tier": "basic",
+   "items": [
+    {
+     "id": "pv-look-up",
+     "verb": "look up",
+     "th": "เปิดหา (ในพจนานุกรม อินเทอร์เน็ต)",
+     "sep": "sep",
+     "example": "If you don't know a word, look it up in the dictionary.",
+     "exampleTh": "ถ้าไม่รู้ความหมายของคำ ให้เปิดหาในพจนานุกรม",
+     "fill": "I need to ___ this word in the dictionary.",
+     "wrong": [
+      "give up",
+      "catch up",
+      "hand in"
+     ],
+     "demo": [
+      "the word",
+      "it"
+     ],
+     "note": null,
+     "order": {
+      "chips": [
+       "You",
+       "can",
+       "look",
+       "up",
+       "it",
+       "online"
+      ],
+      "accept": [
+       [
+        "You",
+        "can",
+        "look",
+        "it",
+        "up",
+        "online"
+       ]
+      ]
+     }
+    },
+    {
+     "id": "pv-hand-in",
+     "verb": "hand in",
+     "th": "ส่ง (การบ้าน รายงาน)",
+     "sep": "sep",
+     "example": "Please hand in your homework on Friday.",
+     "exampleTh": "กรุณาส่งการบ้านวันศุกร์",
+     "fill": "You must ___ your report by Monday.",
+     "wrong": [
+      "look up",
+      "catch up",
+      "find out"
+     ],
+     "demo": [
+      "your homework",
+      "it"
+     ],
+     "note": null,
+     "order": {
+      "chips": [
+       "You",
+       "must",
+       "hand",
+       "in",
+       "your report"
+      ],
+      "accept": [
+       [
+        "You",
+        "must",
+        "hand",
+        "in",
+        "your report"
+       ],
+       [
+        "You",
+        "must",
+        "hand",
+        "your report",
+        "in"
+       ]
+      ]
+     }
+    },
+    {
+     "id": "pv-go-over",
+     "verb": "go over",
+     "th": "ทบทวน (ตรวจดูอีกครั้ง)",
+     "sep": "insep",
+     "example": "Let's go over the notes before the test.",
+     "exampleTh": "มาทบทวนโน้ตกันก่อนสอบ",
+     "fill": "Let's ___ the answers together.",
+     "wrong": [
+      "wake up",
+      "catch up",
+      "get up"
+     ],
+     "demo": [
+      "the notes",
+      "them"
+     ],
+     "note": "แยกไม่ได้: go over them",
+     "order": {
+      "chips": [
+       "Let's",
+       "go",
+       "over",
+       "the notes"
+      ],
+      "accept": [
+       [
+        "Let's",
+        "go",
+        "over",
+        "the notes"
+       ]
+      ]
+     }
+    },
+    {
+     "id": "pv-figure-out",
+     "verb": "figure out",
+     "th": "คิดออก (หาคำตอบได้)",
+     "sep": "sep",
+     "example": "I can't figure out this maths problem.",
+     "exampleTh": "ฉันคิดโจทย์คณิตข้อนี้ไม่ออก",
+     "fill": "It took me an hour to ___ the answer.",
+     "wrong": [
+      "wake up",
+      "get up",
+      "catch up"
+     ],
+     "demo": [
+      "the answer",
+      "it"
+     ],
+     "note": null,
+     "order": {
+      "chips": [
+       "I",
+       "figured",
+       "out",
+       "the answer"
+      ],
+      "accept": [
+       [
+        "I",
+        "figured",
+        "out",
+        "the answer"
+       ],
+       [
+        "I",
+        "figured",
+        "the answer",
+        "out"
+       ]
+      ]
+     }
+    },
+    {
+     "id": "pv-fill-in",
+     "verb": "fill in",
+     "th": "กรอก (แบบฟอร์ม)",
+     "sep": "sep",
+     "example": "Please fill in this form.",
+     "exampleTh": "กรุณากรอกแบบฟอร์มนี้",
+     "fill": "Please ___ the application form with a black pen.",
+     "wrong": [
+      "look up",
+      "give up",
+      "catch up"
+     ],
+     "demo": [
+      "the form",
+      "it"
+     ],
+     "note": "อังกฤษแบบอเมริกันนิยม fill out",
+     "order": {
+      "chips": [
+       "Please",
+       "fill",
+       "in",
+       "it"
+      ],
+      "accept": [
+       [
+        "Please",
+        "fill",
+        "it",
+        "in"
+       ]
+      ]
+     }
+    },
+    {
+     "id": "pv-write-down",
+     "verb": "write down",
+     "th": "จดลงไป",
+     "sep": "sep",
+     "example": "Write down the new words in your notebook.",
+     "exampleTh": "จดคำศัพท์ใหม่ลงสมุด",
+     "fill": "Let me ___ your phone number so I do not forget it.",
+     "wrong": [
+      "give up",
+      "catch up",
+      "wake up"
+     ],
+     "demo": [
+      "the words",
+      "them"
+     ],
+     "note": null,
+     "order": {
+      "chips": [
+       "Please",
+       "write",
+       "down",
+       "the new words"
+      ],
+      "accept": [
+       [
+        "Please",
+        "write",
+        "down",
+        "the new words"
+       ],
+       [
+        "Please",
+        "write",
+        "the new words",
+        "down"
+       ]
+      ]
+     }
+    },
+    {
+     "id": "pv-catch-up",
+     "verb": "catch up",
+     "th": "ตามให้ทัน (งาน บทเรียน)",
+     "sep": "intr",
+     "example": "I missed a week of school, so I need to catch up.",
+     "exampleTh": "ฉันขาดเรียนไปหนึ่งสัปดาห์ เลยต้องตามให้ทัน",
+     "fill": "I was sick last week, so I have to work hard to ___.",
+     "wrong": [
+      "look up",
+      "fill in",
+      "hand in"
+     ],
+     "demo": null,
+     "note": null,
+     "order": {
+      "chips": [
+       "I",
+       "need",
+       "to",
+       "catch",
+       "up",
+       "with the class"
+      ],
+      "accept": [
+       [
+        "I",
+        "need",
+        "to",
+        "catch",
+        "up",
+        "with the class"
+       ]
+      ]
+     }
+    },
+    {
+     "id": "pv-give-up",
+     "verb": "give up",
+     "th": "ยอมแพ้ (เลิกพยายาม)",
+     "sep": "intr",
+     "example": "Don't give up! You can do it.",
+     "exampleTh": "อย่ายอมแพ้นะ คุณทำได้",
+     "fill": "The test is hard, but don't ___!",
+     "wrong": [
+      "look up",
+      "write down",
+      "fill in"
+     ],
+     "demo": null,
+     "note": null,
+     "order": {
+      "chips": [
+       "She",
+       "never",
+       "gives",
+       "up"
+      ],
+      "accept": [
+       [
+        "She",
+        "never",
+        "gives",
+        "up"
+       ]
+      ]
+     }
+    },
+    {
+     "id": "pv-find-out",
+     "verb": "find out",
+     "th": "ทราบ (หาข้อมูลจนรู้)",
+     "sep": "clause",
+     "example": "I found out that the test was moved to Monday.",
+     "exampleTh": "ฉันเพิ่งรู้ว่าการสอบเลื่อนไปวันจันทร์",
+     "fill": "Let's ___ what time the library opens.",
+     "wrong": [
+      "catch up",
+      "give up",
+      "wake up"
+     ],
+     "demo": null,
+     "note": "มักตามด้วยประโยค (what / when / that ...)",
+     "order": {
+      "chips": [
+       "Let's",
+       "find",
+       "out",
+       "what time",
+       "the library opens"
+      ],
+      "accept": [
+       [
+        "Let's",
+        "find",
+        "out",
+        "what time",
+        "the library opens"
+       ]
+      ]
+     }
+    },
+    {
+     "id": "pv-point-out",
+     "verb": "point out",
+     "th": "ชี้ให้เห็น",
+     "sep": "sep",
+     "example": "The teacher pointed out my mistakes.",
+     "exampleTh": "ครูชี้ให้เห็นข้อผิดพลาดของฉัน",
+     "fill": "Can you ___ any mistakes in my essay?",
+     "wrong": [
+      "catch up",
+      "give up",
+      "wake up"
+     ],
+     "demo": [
+      "the mistake",
+      "it"
+     ],
+     "note": null,
+     "order": {
+      "chips": [
+       "The",
+       "teacher",
+       "pointed",
+       "out",
+       "my mistakes"
+      ],
+      "accept": [
+       [
+        "The",
+        "teacher",
+        "pointed",
+        "out",
+        "my mistakes"
+       ],
+       [
+        "The",
+        "teacher",
+        "pointed",
+        "my mistakes",
+        "out"
+       ]
+      ]
+     }
+    }
+   ],
+   "tierTh": "พื้นฐาน"
+  },
+  {
+   "id": "pv-work",
+   "title": "การทำงาน",
+   "titleEn": "Work",
+   "tier": "mid",
+   "items": [
+    {
+     "id": "pv-turn-down-offer",
+     "verb": "turn down",
+     "th": "ปฏิเสธ (ข้อเสนอ คำเชิญ)",
+     "sep": "sep",
+     "example": "She turned down the job offer.",
+     "exampleTh": "เธอปฏิเสธข้อเสนองานนั้น",
+     "fill": "The salary was too low, so he decided to ___ the offer.",
+     "wrong": [
+      "carry out",
+      "call back",
+      "run out of"
+     ],
+     "demo": [
+      "the offer",
+      "it"
+     ],
+     "note": "turn down มีอีกความหมาย = ลดเสียง (ชุด \"ชีวิตประจำวัน\")",
+     "order": {
+      "chips": [
+       "She",
+       "turned",
+       "down",
+       "the offer"
+      ],
+      "accept": [
+       [
+        "She",
+        "turned",
+        "down",
+        "the offer"
+       ],
+       [
+        "She",
+        "turned",
+        "the offer",
+        "down"
+       ]
+      ]
+     }
+    },
+    {
+     "id": "pv-set-up",
+     "verb": "set up",
+     "th": "ก่อตั้ง (จัดตั้ง)",
+     "sep": "sep",
+     "example": "They set up their own company in 2020.",
+     "exampleTh": "พวกเขาก่อตั้งบริษัทของตัวเองในปี 2020",
+     "fill": "She wants to ___ her own business.",
+     "wrong": [
+      "call back",
+      "run out of",
+      "put off"
+     ],
+     "demo": [
+      "a company",
+      "it"
+     ],
+     "note": null,
+     "order": {
+      "chips": [
+       "They",
+       "set",
+       "up",
+       "a company"
+      ],
+      "accept": [
+       [
+        "They",
+        "set",
+        "up",
+        "a company"
+       ],
+       [
+        "They",
+        "set",
+        "a company",
+        "up"
+       ]
+      ]
+     }
+    },
+    {
+     "id": "pv-carry-out",
+     "verb": "carry out",
+     "th": "ดำเนินการ (ทำตามแผน)",
+     "sep": "sep",
+     "example": "The team carried out a survey of 500 customers.",
+     "exampleTh": "ทีมทำแบบสำรวจลูกค้า 500 คน",
+     "fill": "We need to ___ more tests before we launch the product.",
+     "wrong": [
+      "call back",
+      "check in",
+      "get off"
+     ],
+     "demo": [
+      "the survey",
+      "it"
+     ],
+     "note": null,
+     "order": {
+      "chips": [
+       "The",
+       "team",
+       "carried",
+       "out",
+       "the survey"
+      ],
+      "accept": [
+       [
+        "The",
+        "team",
+        "carried",
+        "out",
+        "the survey"
+       ],
+       [
+        "The",
+        "team",
+        "carried",
+        "the survey",
+        "out"
+       ]
+      ]
+     }
+    },
+    {
+     "id": "pv-call-back",
+     "verb": "call back",
+     "th": "โทรกลับ",
+     "sep": "sep",
+     "example": "I'm busy now. Can I call you back later?",
+     "exampleTh": "ตอนนี้ยุ่งอยู่ เดี๋ยวโทรกลับได้ไหม",
+     "fill": "Sorry, I missed your call. I'll ___ the customer as soon as possible.",
+     "wrong": [
+      "carry out",
+      "turn down",
+      "set up"
+     ],
+     "demo": [
+      "the customer",
+      "her"
+     ],
+     "note": null,
+     "order": {
+      "chips": [
+       "Can",
+       "I",
+       "call",
+       "back",
+       "you",
+       "later"
+      ],
+      "accept": [
+       [
+        "Can",
+        "I",
+        "call",
+        "you",
+        "back",
+        "later"
+       ]
+      ]
+     }
+    },
+    {
+     "id": "pv-put-off",
+     "verb": "put off",
+     "th": "เลื่อนออกไป",
+     "sep": "sep",
+     "example": "They put off the meeting until next week.",
+     "exampleTh": "พวกเขาเลื่อนการประชุมไปสัปดาห์หน้า",
+     "fill": "Let's ___ the meeting until Friday.",
+     "wrong": [
+      "call back",
+      "come up with",
+      "run out of"
+     ],
+     "demo": [
+      "the meeting",
+      "it"
+     ],
+     "note": null,
+     "order": {
+      "chips": [
+       "They",
+       "put",
+       "off",
+       "the meeting"
+      ],
+      "accept": [
+       [
+        "They",
+        "put",
+        "off",
+        "the meeting"
+       ],
+       [
+        "They",
+        "put",
+        "the meeting",
+        "off"
+       ]
+      ]
+     }
+    },
+    {
+     "id": "pv-take-over",
+     "verb": "take over",
+     "th": "รับช่วงต่อ (เข้าควบคุม)",
+     "sep": "sep",
+     "example": "A bigger company took over our firm last year.",
+     "exampleTh": "บริษัทที่ใหญ่กว่าเข้าซื้อกิจการเราเมื่อปีที่แล้ว",
+     "fill": "Can you ___ my class while I am away?",
+     "wrong": [
+      "run out of",
+      "look forward to",
+      "get off"
+     ],
+     "demo": [
+      "the project",
+      "it"
+     ],
+     "note": null,
+     "order": {
+      "chips": [
+       "Anna",
+       "will",
+       "take",
+       "over",
+       "the project"
+      ],
+      "accept": [
+       [
+        "Anna",
+        "will",
+        "take",
+        "over",
+        "the project"
+       ],
+       [
+        "Anna",
+        "will",
+        "take",
+        "the project",
+        "over"
+       ]
+      ]
+     }
+    },
+    {
+     "id": "pv-deal-with",
+     "verb": "deal with",
+     "th": "จัดการ (รับมือ)",
+     "sep": "insep",
+     "example": "I have to deal with a lot of emails every day.",
+     "exampleTh": "ฉันต้องจัดการอีเมลจำนวนมากทุกวัน",
+     "fill": "Who is going to ___ this problem?",
+     "wrong": [
+      "call back",
+      "check in",
+      "set off"
+     ],
+     "demo": [
+      "the problem",
+      "it"
+     ],
+     "note": "แยกไม่ได้: deal with it",
+     "order": {
+      "chips": [
+       "Who",
+       "will",
+       "deal",
+       "with",
+       "the problem"
+      ],
+      "accept": [
+       [
+        "Who",
+        "will",
+        "deal",
+        "with",
+        "the problem"
+       ]
+      ]
+     }
+    },
+    {
+     "id": "pv-come-up-with",
+     "verb": "come up with",
+     "th": "คิดขึ้นมา (ไอเดีย แผน)",
+     "sep": "insep",
+     "example": "She came up with a great idea.",
+     "exampleTh": "เธอคิดไอเดียเจ๋ง ๆ ขึ้นมาได้",
+     "fill": "We need to ___ a better plan.",
+     "wrong": [
+      "call back",
+      "check out",
+      "get off"
+     ],
+     "demo": [
+      "a plan",
+      "it"
+     ],
+     "note": null,
+     "order": {
+      "chips": [
+       "She",
+       "came",
+       "up",
+       "with",
+       "a great idea"
+      ],
+      "accept": [
+       [
+        "She",
+        "came",
+        "up",
+        "with",
+        "a great idea"
+       ]
+      ]
+     }
+    },
+    {
+     "id": "pv-run-out-of",
+     "verb": "run out of",
+     "th": "(ของ เวลา) หมด",
+     "sep": "insep",
+     "example": "The printer has run out of paper.",
+     "exampleTh": "เครื่องพิมพ์กระดาษหมด",
+     "fill": "We're going to ___ time if we don't hurry.",
+     "wrong": [
+      "come up with",
+      "call back",
+      "check in"
+     ],
+     "demo": [
+      "paper",
+      "it"
+     ],
+     "note": null,
+     "order": {
+      "chips": [
+       "We",
+       "have",
+       "run",
+       "out",
+       "of",
+       "paper"
+      ],
+      "accept": [
+       [
+        "We",
+        "have",
+        "run",
+        "out",
+        "of",
+        "paper"
+       ]
+      ]
+     }
+    },
+    {
+     "id": "pv-follow-up",
+     "verb": "follow up",
+     "th": "ติดตามผล",
+     "sep": "intr",
+     "example": "I'll follow up on your request tomorrow.",
+     "exampleTh": "พรุ่งนี้ฉันจะติดตามเรื่องที่คุณขอ",
+     "fill": "I'll ___ on this email next week.",
+     "wrong": [
+      "set up",
+      "carry out",
+      "turn down"
+     ],
+     "demo": null,
+     "note": "มักตามด้วย on + เรื่องที่ติดตาม",
+     "order": {
+      "chips": [
+       "I'll",
+       "follow",
+       "up",
+       "on",
+       "your request"
+      ],
+      "accept": [
+       [
+        "I'll",
+        "follow",
+        "up",
+        "on",
+        "your request"
+       ]
+      ]
+     }
+    }
+   ],
+   "tierTh": "กลาง"
+  },
+  {
+   "id": "pv-travel",
+   "title": "การเดินทาง",
+   "titleEn": "Travel",
+   "tier": "mid",
+   "items": [
+    {
+     "id": "pv-check-in",
+     "verb": "check in",
+     "th": "เช็กอิน (ลงทะเบียนเข้าพัก ขึ้นเครื่อง)",
+     "sep": "intr",
+     "example": "We checked in at the hotel at three o'clock.",
+     "exampleTh": "เราเช็กอินที่โรงแรมตอนบ่ายสามโมง",
+     "fill": "You must ___ at least two hours before your flight.",
+     "wrong": [
+      "pick up",
+      "drop off",
+      "look forward to"
+     ],
+     "demo": null,
+     "note": null,
+     "order": {
+      "chips": [
+       "We",
+       "checked",
+       "in",
+       "at the hotel"
+      ],
+      "accept": [
+       [
+        "We",
+        "checked",
+        "in",
+        "at the hotel"
+       ]
+      ]
+     }
+    },
+    {
+     "id": "pv-check-out",
+     "verb": "check out",
+     "th": "เช็กเอาต์ (คืนห้องพัก)",
+     "sep": "intr",
+     "example": "We have to check out of the hotel by noon.",
+     "exampleTh": "เราต้องเช็กเอาต์จากโรงแรมก่อนเที่ยง",
+     "fill": "Guests must ___ by 11 a.m.",
+     "wrong": [
+      "pick up",
+      "drop off",
+      "get on"
+     ],
+     "demo": null,
+     "note": null,
+     "order": {
+      "chips": [
+       "We",
+       "checked",
+       "out",
+       "of the hotel"
+      ],
+      "accept": [
+       [
+        "We",
+        "checked",
+        "out",
+        "of the hotel"
+       ]
+      ]
+     }
+    },
+    {
+     "id": "pv-set-off",
+     "verb": "set off",
+     "th": "ออกเดินทาง",
+     "sep": "intr",
+     "example": "We set off early to avoid the traffic.",
+     "exampleTh": "เราออกเดินทางแต่เช้าเพื่อเลี่ยงรถติด",
+     "fill": "If we ___ at six, we'll arrive before lunch.",
+     "wrong": [
+      "pick up",
+      "drop off",
+      "look forward to"
+     ],
+     "demo": null,
+     "note": null,
+     "order": {
+      "chips": [
+       "We",
+       "set",
+       "off",
+       "early"
+      ],
+      "accept": [
+       [
+        "We",
+        "set",
+        "off",
+        "early"
+       ]
+      ]
+     }
+    },
+    {
+     "id": "pv-get-on",
+     "verb": "get on",
+     "th": "ขึ้น (รถเมล์ รถไฟ เครื่องบิน)",
+     "sep": "insep",
+     "example": "Get on the bus at the next stop.",
+     "exampleTh": "ขึ้นรถเมล์ที่ป้ายถัดไป",
+     "fill": "Hurry! We need to ___ the train now.",
+     "wrong": [
+      "set off",
+      "check in",
+      "get around"
+     ],
+     "demo": [
+      "the bus",
+      "it"
+     ],
+     "note": "รถเมล์ รถไฟ เครื่องบิน ใช้ get on · รถยนต์/แท็กซี่ใช้ get into",
+     "order": {
+      "chips": [
+       "We",
+       "got",
+       "on",
+       "the train"
+      ],
+      "accept": [
+       [
+        "We",
+        "got",
+        "on",
+        "the train"
+       ]
+      ]
+     }
+    },
+    {
+     "id": "pv-get-off",
+     "verb": "get off",
+     "th": "ลง (จากรถเมล์ รถไฟ)",
+     "sep": "insep",
+     "example": "Get off the bus at the museum.",
+     "exampleTh": "ลงรถเมล์ที่พิพิธภัณฑ์",
+     "fill": "We need to ___ the bus at the next stop.",
+     "wrong": [
+      "set off",
+      "check in",
+      "get around"
+     ],
+     "demo": [
+      "the bus",
+      "it"
+     ],
+     "note": null,
+     "order": {
+      "chips": [
+       "She",
+       "got",
+       "off",
+       "the bus"
+      ],
+      "accept": [
+       [
+        "She",
+        "got",
+        "off",
+        "the bus"
+       ]
+      ]
+     }
+    },
+    {
+     "id": "pv-take-off-plane",
+     "verb": "take off",
+     "th": "(เครื่องบิน) ขึ้นบิน",
+     "sep": "intr",
+     "example": "The plane took off on time.",
+     "exampleTh": "เครื่องบินขึ้นบินตรงเวลา",
+     "fill": "Please fasten your seat belt; the plane is about to ___.",
+     "wrong": [
+      "pick up",
+      "drop off",
+      "look forward to"
+     ],
+     "demo": null,
+     "note": "take off มีอีกความหมาย = ถอด (เสื้อผ้า) (ชุด \"ชีวิตประจำวัน\")",
+     "order": {
+      "chips": [
+       "The plane",
+       "took",
+       "off",
+       "on time"
+      ],
+      "accept": [
+       [
+        "The plane",
+        "took",
+        "off",
+        "on time"
+       ]
+      ]
+     }
+    },
+    {
+     "id": "pv-pick-up-person",
+     "verb": "pick up",
+     "th": "ไปรับ (ใครบางคน)",
+     "sep": "sep",
+     "example": "I'll pick you up at the airport.",
+     "exampleTh": "ฉันจะไปรับคุณที่สนามบิน",
+     "fill": "Can you ___ Grandma from the station?",
+     "wrong": [
+      "check in",
+      "set off",
+      "get around"
+     ],
+     "demo": [
+      "my sister",
+      "her"
+     ],
+     "note": "pick up มีอีกความหมาย = หยิบขึ้นมา (ชุด \"ชีวิตประจำวัน\")",
+     "order": {
+      "chips": [
+       "I'll",
+       "pick",
+       "up",
+       "you",
+       "at the airport"
+      ],
+      "accept": [
+       [
+        "I'll",
+        "pick",
+        "you",
+        "up",
+        "at the airport"
+       ]
+      ]
+     }
+    },
+    {
+     "id": "pv-drop-off",
+     "verb": "drop off",
+     "th": "ไปส่ง (ใครบางคน ของ)",
+     "sep": "sep",
+     "example": "Can you drop me off at the station?",
+     "exampleTh": "ช่วยไปส่งฉันที่สถานีได้ไหม",
+     "fill": "I'll ___ the kids at school on my way to work.",
+     "wrong": [
+      "check in",
+      "set off",
+      "get around"
+     ],
+     "demo": [
+      "the kids",
+      "them"
+     ],
+     "note": null,
+     "order": {
+      "chips": [
+       "I'll",
+       "drop",
+       "off",
+       "the kids",
+       "at school"
+      ],
+      "accept": [
+       [
+        "I'll",
+        "drop",
+        "off",
+        "the kids",
+        "at school"
+       ],
+       [
+        "I'll",
+        "drop",
+        "the kids",
+        "off",
+        "at school"
+       ]
+      ]
+     }
+    },
+    {
+     "id": "pv-look-forward-to",
+     "verb": "look forward to",
+     "th": "ตั้งตารอ",
+     "sep": "insep",
+     "example": "I'm looking forward to the trip.",
+     "exampleTh": "ฉันตั้งตารอทริปนี้",
+     "fill": "I ___ seeing you next week.",
+     "wrong": [
+      "check out",
+      "set off",
+      "get around"
+     ],
+     "demo": [
+      "the trip",
+      "it"
+     ],
+     "note": "ตามด้วยคำนาม หรือ กริยา -ing (look forward to seeing ...)",
+     "order": {
+      "chips": [
+       "I'm",
+       "looking",
+       "forward",
+       "to",
+       "the trip"
+      ],
+      "accept": [
+       [
+        "I'm",
+        "looking",
+        "forward",
+        "to",
+        "the trip"
+       ]
+      ]
+     }
+    },
+    {
+     "id": "pv-get-around",
+     "verb": "get around",
+     "th": "เดินทางไปไหนมาไหน (ในเมือง)",
+     "sep": "intr",
+     "example": "It is easy to get around Bangkok by Skytrain.",
+     "exampleTh": "เดินทางไปไหนมาไหนในกรุงเทพฯ ด้วยรถไฟฟ้าได้ง่าย",
+     "fill": "What's the best way to ___ the city?",
+     "wrong": [
+      "check in",
+      "set off",
+      "take off"
+     ],
+     "demo": null,
+     "note": null,
+     "order": {
+      "chips": [
+       "It",
+       "is",
+       "easy",
+       "to",
+       "get",
+       "around",
+       "by train"
+      ],
+      "accept": [
+       [
+        "It",
+        "is",
+        "easy",
+        "to",
+        "get",
+        "around",
+        "by train"
+       ]
+      ]
+     }
+    }
+   ],
+   "tierTh": "กลาง"
+  },
+  {
+   "id": "pv-home",
+   "title": "บ้านและครอบครัว",
+   "titleEn": "Home & Family",
+   "tier": "basic",
+   "items": [
+    {
+     "id": "pv-clean-up",
+     "verb": "clean up",
+     "th": "ทำความสะอาด (ให้สะอาดเรียบร้อย)",
+     "sep": "sep",
+     "example": "Please clean up your room before dinner.",
+     "exampleTh": "เก็บกวาดห้องของลูกก่อนมื้อเย็นนะ",
+     "fill": "Your room is a mess. Please ___ your room before dinner.",
+     "wrong": [
+      "grow up",
+      "take after",
+      "get along"
+     ],
+     "demo": [
+      "your room",
+      "it"
+     ],
+     "note": null
+    },
+    {
+     "id": "pv-grow-up",
+     "verb": "grow up",
+     "th": "เติบโต (เป็นผู้ใหญ่)",
+     "sep": "intr",
+     "example": "I grew up in Chiang Mai.",
+     "exampleTh": "ฉันเติบโตที่เชียงใหม่",
+     "fill": "I want to be a doctor when I ___.",
+     "wrong": [
+      "clean up",
+      "look after",
+      "put away"
+     ],
+     "demo": null,
+     "note": null
+    },
+    {
+     "id": "pv-look-after",
+     "verb": "look after",
+     "th": "ดูแล (คน สัตว์ ของ)",
+     "sep": "insep",
+     "example": "Can you look after my cat while I am away?",
+     "exampleTh": "ช่วยดูแลแมวของฉันตอนฉันไม่อยู่ได้ไหม",
+     "fill": "Who will ___ the baby while you are at work?",
+     "wrong": [
+      "grow up",
+      "get along",
+      "eat out"
+     ],
+     "demo": [
+      "the baby",
+      "her"
+     ],
+     "note": null
+    },
+    {
+     "id": "pv-take-after",
+     "verb": "take after",
+     "th": "เหมือน (พ่อแม่ ญาติ) — หน้าตาหรือนิสัย",
+     "sep": "insep",
+     "example": "She takes after her mother; they are both very kind.",
+     "exampleTh": "เธอเหมือนแม่ ทั้งคู่ใจดีมาก",
+     "fill": "Do you ___ your mother or your father?",
+     "wrong": [
+      "grow up",
+      "eat out",
+      "move in"
+     ],
+     "demo": [
+      "her mother",
+      "her"
+     ],
+     "note": null
+    },
+    {
+     "id": "pv-get-along",
+     "verb": "get along",
+     "th": "เข้ากันได้ดี (กับคนอื่น)",
+     "sep": "intr",
+     "example": "I get along well with my sister.",
+     "exampleTh": "ฉันเข้ากับพี่สาวได้ดี",
+     "fill": "Do you ___ with your brother?",
+     "wrong": [
+      "take after",
+      "put away",
+      "look after"
+     ],
+     "demo": null,
+     "note": "ตามด้วย with + คน (get along with someone)"
+    },
+    {
+     "id": "pv-put-away",
+     "verb": "put away",
+     "th": "เก็บเข้าที่",
+     "sep": "sep",
+     "example": "Put your toys away when you finish playing.",
+     "exampleTh": "เล่นเสร็จแล้วเก็บของเล่นเข้าที่ด้วย",
+     "fill": "Please ___ your toys when you finish playing.",
+     "wrong": [
+      "grow up",
+      "get along",
+      "eat out"
+     ],
+     "demo": [
+      "your toys",
+      "them"
+     ],
+     "note": null
+    },
+    {
+     "id": "pv-bring-up",
+     "verb": "bring up",
+     "th": "เลี้ยงดู (ลูก)",
+     "sep": "sep",
+     "example": "My grandparents brought me up.",
+     "exampleTh": "ปู่ย่าเป็นคนเลี้ยงดูฉันมา",
+     "fill": "It is not easy to ___ three children alone.",
+     "wrong": [
+      "get along",
+      "grow up",
+      "eat out"
+     ],
+     "demo": [
+      "three children",
+      "them"
+     ],
+     "note": "bring up มีอีกความหมาย = ยกเรื่องขึ้นมาพูด"
+    },
+    {
+     "id": "pv-eat-out",
+     "verb": "eat out",
+     "th": "ไปกินข้าวนอกบ้าน",
+     "sep": "intr",
+     "example": "We eat out every Friday night.",
+     "exampleTh": "เราไปกินข้าวนอกบ้านทุกคืนวันศุกร์",
+     "fill": "I'm too tired to cook. Let's ___ tonight.",
+     "wrong": [
+      "put away",
+      "take after",
+      "look after"
+     ],
+     "demo": null,
+     "note": null
+    },
+    {
+     "id": "pv-move-in",
+     "verb": "move in",
+     "th": "ย้ายเข้ามาอยู่",
+     "sep": "intr",
+     "example": "Our new neighbours moved in last week.",
+     "exampleTh": "เพื่อนบ้านใหม่ย้ายเข้ามาอยู่เมื่อสัปดาห์ที่แล้ว",
+     "fill": "The new neighbours will ___ next week.",
+     "wrong": [
+      "look after",
+      "bring up",
+      "put away"
+     ],
+     "demo": null,
+     "note": null
+    },
+    {
+     "id": "pv-hang-up",
+     "verb": "hang up",
+     "th": "วางสาย (โทรศัพท์)",
+     "sep": "intr",
+     "example": "Don't hang up — I'm still talking!",
+     "exampleTh": "อย่าเพิ่งวางสาย ฉันยังพูดไม่จบ",
+     "fill": "Please don't ___; I haven't finished talking.",
+     "wrong": [
+      "look after",
+      "bring up",
+      "take after"
+     ],
+     "demo": null,
+     "note": null
+    }
+   ],
+   "tierTh": "พื้นฐาน"
+  },
+  {
+   "id": "pv-social",
+   "title": "เพื่อนและการเข้าสังคม",
+   "titleEn": "Friends & Social Life",
+   "tier": "mid",
+   "items": [
+    {
+     "id": "pv-hang-out",
+     "verb": "hang out",
+     "th": "ไปเที่ยวเล่น (ใช้เวลาด้วยกัน)",
+     "sep": "intr",
+     "example": "We usually hang out at the mall after school.",
+     "exampleTh": "หลังเลิกเรียนเรามักไปเที่ยวเล่นที่ห้าง",
+     "fill": "Do you want to ___ at my place this weekend?",
+     "wrong": [
+      "call off",
+      "let down",
+      "put up with"
+     ],
+     "demo": null,
+     "note": null
+    },
+    {
+     "id": "pv-call-off",
+     "verb": "call off",
+     "th": "ยกเลิก (งาน นัด กิจกรรม)",
+     "sep": "sep",
+     "example": "They called off the party because of the rain.",
+     "exampleTh": "พวกเขายกเลิกปาร์ตี้เพราะฝนตก",
+     "fill": "We had to ___ the picnic because of the storm.",
+     "wrong": [
+      "hang out",
+      "show up",
+      "get over"
+     ],
+     "demo": [
+      "the party",
+      "it"
+     ],
+     "note": null
+    },
+    {
+     "id": "pv-show-up",
+     "verb": "show up",
+     "th": "มาถึง (มาตามนัด)",
+     "sep": "intr",
+     "example": "Only five people showed up to the meeting.",
+     "exampleTh": "มีคนมาประชุมแค่ห้าคน",
+     "fill": "We waited for an hour, but he didn't ___.",
+     "wrong": [
+      "call off",
+      "let down",
+      "put up with"
+     ],
+     "demo": null,
+     "note": null
+    },
+    {
+     "id": "pv-let-down",
+     "verb": "let down",
+     "th": "ทำให้ผิดหวัง",
+     "sep": "sep",
+     "example": "I promised to help, and I will not let you down.",
+     "exampleTh": "ฉันสัญญาว่าจะช่วย และจะไม่ทำให้เธอผิดหวัง",
+     "fill": "Please don't ___ your team; they are counting on you.",
+     "wrong": [
+      "show up",
+      "hang out",
+      "grow up"
+     ],
+     "demo": [
+      "your friends",
+      "them"
+     ],
+     "note": null
+    },
+    {
+     "id": "pv-make-up",
+     "verb": "make up",
+     "th": "คืนดีกัน",
+     "sep": "intr",
+     "example": "They had a fight but made up the next day.",
+     "exampleTh": "พวกเขาทะเลาะกัน แต่วันรุ่งขึ้นก็คืนดีกัน",
+     "fill": "They argued yesterday, but I hope they ___ soon.",
+     "wrong": [
+      "call off",
+      "let down",
+      "look up to"
+     ],
+     "demo": null,
+     "note": "make up มีหลายความหมาย เช่น แต่งเรื่อง · แต่งหน้า — ข้อนี้คือ \"คืนดีกัน\""
+    },
+    {
+     "id": "pv-break-up",
+     "verb": "break up",
+     "th": "เลิกกัน (คู่รัก)",
+     "sep": "intr",
+     "example": "Tom and Lisa broke up last month.",
+     "exampleTh": "ทอมกับลิซ่าเลิกกันเมื่อเดือนที่แล้ว",
+     "fill": "They decided to ___ after five years together.",
+     "wrong": [
+      "call off",
+      "let down",
+      "look up to"
+     ],
+     "demo": null,
+     "note": null
+    },
+    {
+     "id": "pv-get-over",
+     "verb": "get over",
+     "th": "หายจาก (ความเสียใจ อาการป่วย)",
+     "sep": "insep",
+     "example": "It took her months to get over the bad news.",
+     "exampleTh": "เธอใช้เวลาหลายเดือนกว่าจะทำใจกับข่าวร้ายได้",
+     "fill": "It took him a long time to ___ his illness.",
+     "wrong": [
+      "show up",
+      "hang out",
+      "grow up"
+     ],
+     "demo": [
+      "the cold",
+      "it"
+     ],
+     "note": null
+    },
+    {
+     "id": "pv-look-up-to",
+     "verb": "look up to",
+     "th": "นับถือ (ยกย่องเป็นแบบอย่าง)",
+     "sep": "insep",
+     "example": "I have always looked up to my older brother.",
+     "exampleTh": "ฉันนับถือพี่ชายมาตลอด",
+     "fill": "Many young players ___ famous athletes.",
+     "wrong": [
+      "show up",
+      "hang out",
+      "break up"
+     ],
+     "demo": [
+      "my teacher",
+      "him"
+     ],
+     "note": "คนละคำกับ look up (เปิดหาคำ) ในชุด \"การเรียน\""
+    },
+    {
+     "id": "pv-put-up-with",
+     "verb": "put up with",
+     "th": "ทน (กับสิ่งที่ไม่ชอบ)",
+     "sep": "insep",
+     "example": "I can't put up with this noise any longer.",
+     "exampleTh": "ฉันทนเสียงดังนี้ต่อไปไม่ไหวแล้ว",
+     "fill": "How do you ___ such a noisy neighbour?",
+     "wrong": [
+      "show up",
+      "hang out",
+      "break up"
+     ],
+     "demo": [
+      "the noise",
+      "it"
+     ],
+     "note": null
+    },
+    {
+     "id": "pv-ask-out",
+     "verb": "ask out",
+     "th": "ชวนไปเดต",
+     "sep": "sep",
+     "example": "He finally asked her out.",
+     "exampleTh": "ในที่สุดเขาก็ชวนเธอไปเดต",
+     "fill": "He is too shy to ___ the girl in his class.",
+     "wrong": [
+      "show up",
+      "hang out",
+      "grow up"
+     ],
+     "demo": [
+      "the girl",
+      "her"
+     ],
+     "note": null
+    }
+   ],
+   "tierTh": "กลาง"
+  },
+  {
+   "id": "pv-problems",
+   "title": "ปัญหาและการแก้ไข",
+   "titleEn": "Problems & Solutions",
+   "tier": "mid",
+   "items": [
+    {
+     "id": "pv-break-down",
+     "verb": "break down",
+     "th": "(รถ เครื่องจักร) เสีย",
+     "sep": "intr",
+     "example": "Our car broke down on the highway.",
+     "exampleTh": "รถของเราเสียกลางทางด่วน",
+     "fill": "I hope the bus doesn't ___ again today.",
+     "wrong": [
+      "sort out",
+      "look into",
+      "put out"
+     ],
+     "demo": null,
+     "note": null
+    },
+    {
+     "id": "pv-sort-out",
+     "verb": "sort out",
+     "th": "จัดการแก้ไข (ปัญหา)",
+     "sep": "sep",
+     "example": "Don't worry, we'll sort out the problem.",
+     "exampleTh": "ไม่ต้องห่วง เราจะจัดการปัญหานี้เอง",
+     "fill": "Let's ___ this problem before the meeting.",
+     "wrong": [
+      "calm down",
+      "show up",
+      "grow up"
+     ],
+     "demo": [
+      "the problem",
+      "it"
+     ],
+     "note": null
+    },
+    {
+     "id": "pv-calm-down",
+     "verb": "calm down",
+     "th": "ใจเย็นลง (สงบลง)",
+     "sep": "intr",
+     "example": "Calm down and tell me what happened.",
+     "exampleTh": "ใจเย็น ๆ แล้วเล่าให้ฟังว่าเกิดอะไรขึ้น",
+     "fill": "Please ___ and tell me what happened.",
+     "wrong": [
+      "sort out",
+      "look into",
+      "put out"
+     ],
+     "demo": null,
+     "note": null
+    },
+    {
+     "id": "pv-look-into",
+     "verb": "look into",
+     "th": "ตรวจสอบ (หาสาเหตุ)",
+     "sep": "insep",
+     "example": "The police are looking into the accident.",
+     "exampleTh": "ตำรวจกำลังตรวจสอบอุบัติเหตุ",
+     "fill": "The manager promised to ___ the complaint.",
+     "wrong": [
+      "calm down",
+      "show up",
+      "grow up"
+     ],
+     "demo": [
+      "the complaint",
+      "it"
+     ],
+     "note": null
+    },
+    {
+     "id": "pv-run-into",
+     "verb": "run into",
+     "th": "เจอ (ปัญหา) โดยไม่คาดคิด",
+     "sep": "insep",
+     "example": "We ran into some problems with the new software.",
+     "exampleTh": "เราเจอปัญหากับโปรแกรมใหม่",
+     "fill": "If you ___ any problems, call me.",
+     "wrong": [
+      "calm down",
+      "break down",
+      "carry on"
+     ],
+     "demo": null,
+     "note": "run into มีอีกความหมาย = เจอใครโดยบังเอิญ"
+    },
+    {
+     "id": "pv-put-out",
+     "verb": "put out",
+     "th": "ดับ (ไฟ)",
+     "sep": "sep",
+     "example": "The firefighters put out the fire quickly.",
+     "exampleTh": "นักดับเพลิงดับไฟได้อย่างรวดเร็ว",
+     "fill": "Use water to ___ the fire.",
+     "wrong": [
+      "break down",
+      "calm down",
+      "show up"
+     ],
+     "demo": [
+      "the fire",
+      "it"
+     ],
+     "note": null
+    },
+    {
+     "id": "pv-back-up",
+     "verb": "back up",
+     "th": "สำรองข้อมูล",
+     "sep": "sep",
+     "example": "Always back up your files.",
+     "exampleTh": "สำรองไฟล์ไว้เสมอ",
+     "fill": "Remember to ___ your files before you update your computer.",
+     "wrong": [
+      "break down",
+      "calm down",
+      "carry on"
+     ],
+     "demo": [
+      "your files",
+      "them"
+     ],
+     "note": null
+    },
+    {
+     "id": "pv-turn-out",
+     "verb": "turn out",
+     "th": "(ผล) ออกมาว่า · กลายเป็นว่า",
+     "sep": "intr",
+     "example": "The test turned out to be easy.",
+     "exampleTh": "ข้อสอบกลายเป็นว่าง่าย",
+     "fill": "Don't worry. I'm sure everything will ___ fine.",
+     "wrong": [
+      "back up",
+      "look into",
+      "put out"
+     ],
+     "demo": null,
+     "note": null
+    },
+    {
+     "id": "pv-cut-down-on",
+     "verb": "cut down on",
+     "th": "ลดปริมาณ (การกิน การใช้)",
+     "sep": "insep",
+     "example": "I'm trying to cut down on sugar.",
+     "exampleTh": "ฉันพยายามลดน้ำตาล",
+     "fill": "You should ___ sugar if you want to be healthy.",
+     "wrong": [
+      "calm down",
+      "break down",
+      "carry on"
+     ],
+     "demo": [
+      "sugar",
+      "it"
+     ],
+     "note": null
+    },
+    {
+     "id": "pv-carry-on",
+     "verb": "carry on",
+     "th": "ทำต่อไป",
+     "sep": "intr",
+     "example": "Sorry for interrupting — please carry on.",
+     "exampleTh": "ขอโทษที่ขัดจังหวะ เชิญต่อเลย",
+     "fill": "Sorry to interrupt you. Please ___.",
+     "wrong": [
+      "sort out",
+      "look into",
+      "put out"
+     ],
+     "demo": null,
+     "note": "คนละคำกับ carry out (ดำเนินการ) ในชุด \"การทำงาน\""
+    }
+   ],
+   "tierTh": "กลาง"
+  },
+  {
+   "id": "pv-shopping",
+   "title": "การซื้อของและเงิน",
+   "titleEn": "Shopping & Money",
+   "tier": "mid",
+   "items": [
+    {
+     "id": "pv-try-on",
+     "verb": "try on",
+     "th": "ลองสวม (เสื้อผ้า รองเท้า)",
+     "sep": "sep",
+     "example": "Can I try on this jacket?",
+     "exampleTh": "ขอลองสวมแจ็กเก็ตตัวนี้ได้ไหม",
+     "fill": "Can I ___ these shoes in a bigger size?",
+     "wrong": [
+      "save up",
+      "shop around",
+      "line up"
+     ],
+     "demo": [
+      "this jacket",
+      "it"
+     ],
+     "note": null
+    },
+    {
+     "id": "pv-pay-back",
+     "verb": "pay back",
+     "th": "ใช้เงินคืน",
+     "sep": "sep",
+     "example": "I'll pay you back tomorrow.",
+     "exampleTh": "พรุ่งนี้ฉันจะคืนเงินให้",
+     "fill": "I promise I will ___ the money next week.",
+     "wrong": [
+      "try on",
+      "sell out",
+      "shop around"
+     ],
+     "demo": [
+      "the money",
+      "it"
+     ],
+     "note": null
+    },
+    {
+     "id": "pv-save-up",
+     "verb": "save up",
+     "th": "เก็บเงิน (เพื่อซื้อของ)",
+     "sep": "intr",
+     "example": "I'm saving up for a new bike.",
+     "exampleTh": "ฉันกำลังเก็บเงินซื้อจักรยานคันใหม่",
+     "fill": "I'm going to ___ for a new bicycle.",
+     "wrong": [
+      "try on",
+      "pay back",
+      "pick out"
+     ],
+     "demo": null,
+     "note": null
+    },
+    {
+     "id": "pv-sell-out",
+     "verb": "sell out",
+     "th": "ขายหมด",
+     "sep": "intr",
+     "example": "The concert tickets sold out in ten minutes.",
+     "exampleTh": "ตั๋วคอนเสิร์ตขายหมดในสิบนาที",
+     "fill": "Buy your tickets early; they always ___ quickly.",
+     "wrong": [
+      "try on",
+      "pay back",
+      "pick out"
+     ],
+     "demo": null,
+     "note": null
+    },
+    {
+     "id": "pv-shop-around",
+     "verb": "shop around",
+     "th": "เดินดูเปรียบเทียบราคา",
+     "sep": "intr",
+     "example": "It's a good idea to shop around before you buy a phone.",
+     "exampleTh": "ควรเดินดูเปรียบเทียบราคาก่อนซื้อโทรศัพท์",
+     "fill": "Before you buy a new laptop, you should ___ for the best price.",
+     "wrong": [
+      "try on",
+      "pay back",
+      "pick out"
+     ],
+     "demo": null,
+     "note": null
+    },
+    {
+     "id": "pv-pick-out",
+     "verb": "pick out",
+     "th": "เลือก (จากหลาย ๆ อัน)",
+     "sep": "sep",
+     "example": "Can you help me pick out a gift for Mum?",
+     "exampleTh": "ช่วยเลือกของขวัญให้แม่หน่อยได้ไหม",
+     "fill": "Can you help me ___ a present for my mother?",
+     "wrong": [
+      "save up",
+      "sell out",
+      "shop around"
+     ],
+     "demo": [
+      "a gift",
+      "it"
+     ],
+     "note": "คนละคำกับ pick up (หยิบ · ไปรับ)"
+    },
+    {
+     "id": "pv-take-back",
+     "verb": "take back",
+     "th": "นำ (ของ) ไปคืนร้าน",
+     "sep": "sep",
+     "example": "These shoes are too small, so I'll take them back.",
+     "exampleTh": "รองเท้าคู่นี้เล็กไป ฉันจะเอาไปคืนร้าน",
+     "fill": "You can ___ any item to the shop within 30 days.",
+     "wrong": [
+      "save up",
+      "sell out",
+      "shop around"
+     ],
+     "demo": [
+      "the shoes",
+      "them"
+     ],
+     "note": null
+    },
+    {
+     "id": "pv-add-up",
+     "verb": "add up",
+     "th": "รวม (ตัวเลข)",
+     "sep": "sep",
+     "example": "Can you add up these numbers for me?",
+     "exampleTh": "ช่วยรวมตัวเลขเหล่านี้ให้หน่อย",
+     "fill": "Please ___ the prices to see how much we spent.",
+     "wrong": [
+      "save up",
+      "sell out",
+      "shop around"
+     ],
+     "demo": [
+      "the prices",
+      "them"
+     ],
+     "note": null
+    },
+    {
+     "id": "pv-hand-out",
+     "verb": "hand out",
+     "th": "แจก (ให้หลายคน)",
+     "sep": "sep",
+     "example": "They were handing out free samples at the door.",
+     "exampleTh": "พวกเขาแจกตัวอย่างสินค้าฟรีที่ประตู",
+     "fill": "The shop will ___ free samples on Saturday.",
+     "wrong": [
+      "save up",
+      "sell out",
+      "shop around"
+     ],
+     "demo": [
+      "free samples",
+      "them"
+     ],
+     "note": "คนละคำกับ hand in (ส่งงาน) ในชุด \"การเรียน\""
+    },
+    {
+     "id": "pv-line-up",
+     "verb": "line up",
+     "th": "เข้าแถว (ต่อคิว)",
+     "sep": "intr",
+     "example": "People lined up outside the shop before it opened.",
+     "exampleTh": "ผู้คนเข้าแถวหน้าร้านก่อนร้านเปิด",
+     "fill": "Please ___ here and wait for your turn.",
+     "wrong": [
+      "try on",
+      "pay back",
+      "pick out"
+     ],
+     "demo": null,
+     "note": null
+    }
+   ],
+   "tierTh": "กลาง"
+  }
+ ]
+}

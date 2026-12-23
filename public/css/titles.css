@@ -1,0 +1,78 @@
+/* v1.36.0 ระบบฉายา — ป้ายฉายา (แชทโลก / โปรไฟล์ / ผู้เยี่ยมชม) · ฉายาผู้ดูแลระบบ · กล่องเลือกฉายา (public/js/titles.js) */
+.eq-title { display: inline-flex; align-items: center; gap: 4px; max-width: 100%; vertical-align: middle; padding: 1px 9px 1px 7px; border-radius: 99px;
+  font-weight: 800; font-size: .78rem; line-height: 1.5; color: #fde68a; background: rgba(253, 230, 138, .12); border: 1px solid rgba(253, 230, 138, .35); }
+.eq-title > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+.eq-title .icon { flex: none; }
+
+/* ฉายาเฉพาะผู้ดูแลระบบ: โล่ทอง บนพื้นแดงเข้ม ขอบทอง */
+.title-style-admin { color: #fff4d6; background: linear-gradient(180deg, #b3122e, #7a0a1f); border: 1px solid #f2c64e;
+  box-shadow: 0 0 0 1px rgba(242, 198, 78, .25), 0 0 10px rgba(179, 18, 46, .45); }
+.title-style-admin > span { font-weight: 900; letter-spacing: .3px; }
+.title-style-admin .icon { color: #f2c64e; }
+
+/* หลังชื่อในแชทโลก */
+.gc-meta .gc-title { margin-left: 2px; font-size: .7rem; padding: 0 7px 0 5px; max-width: 11em; }
+.gc-meta .gc-title .title-spark { display: none; }
+.gcm-txt .gcm-title { margin: 0 2px 0 4px; font-size: .64rem; padding: 0 6px 0 4px; max-width: 8em; gap: 3px; }
+.gcm-txt .gcm-title .title-spark { display: none; }
+
+/* หัวโปรไฟล์ของฉัน: ฉายา + ปุ่มเลือกฉายา */
+#screen-profile .pf-title-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 2px 0 6px; }
+#screen-profile .pf-title-row .pf-title { margin: 0; }
+.pf-title-edit { display: inline-flex; align-items: center; gap: 4px; min-height: 32px; padding: 0 10px; border-radius: 99px; font: inherit; font-size: .76rem; font-weight: 800;
+  color: inherit; background: rgba(255, 255, 255, .12); border: 1px solid rgba(255, 255, 255, .3); cursor: pointer; }
+.pf-title-edit:hover { background: rgba(255, 255, 255, .2); }
+.pf-title-edit:focus-visible { outline: 3px solid var(--color-focus, #ffb020); outline-offset: 2px; }
+@media (pointer: coarse) { .pf-title-edit { min-height: 44px; } }
+.up-title-row { margin: 2px 0 6px; }
+
+/* กล่องเลือกฉายา */
+.tp-card { max-width: 480px; }
+.tp-list { border: 0; padding: 0; margin: 8px 0 12px; display: grid; gap: 8px; max-height: min(52vh, 420px); overflow: auto; }
+.tp-opt { display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 8px 12px; border-radius: 12px; border: 1px solid var(--color-border, rgba(255, 255, 255, .2)); cursor: pointer; }
+.tp-opt:has(input:checked) { border-color: #f2c64e; box-shadow: 0 0 0 2px rgba(242, 198, 78, .35); }
+.tp-opt input { width: 20px; height: 20px; flex: none; accent-color: #f2c64e; }
+.tp-main { display: grid; gap: 3px; min-width: 0; justify-items: start; text-align: left; }
+.tp-opt { text-align: left; }
+.tp-main small { color: var(--color-text-muted); font-size: .76rem; }
+@media (prefers-reduced-motion: reduce) { .title-style-admin { box-shadow: none; } }
+
+/* v1.36.1 ฉายาขั้นตามเลเวล (มือใหม่ → ตำนาน) — สีไล่ตามขั้น · ตัวอักษรขาวบนพื้นเข้ม (คอนทราสต์ ≥ 4.5:1) */
+.eq-title.title-style-rank1 { background: #2F6B3A; border-color: #6FBF73; color: #fff; }
+.eq-title.title-style-rank2 { background: #1F6470; border-color: #5EC4D0; color: #fff; }
+.eq-title.title-style-rank3 { background: #24508F; border-color: #7FA8E8; color: #fff; }
+.eq-title.title-style-rank4 { background: #5B3A9A; border-color: #B79BEF; color: #fff; }
+.eq-title.title-style-rank5 { background: #8A3A78; border-color: #E89BD6; color: #fff; }
+.eq-title.title-style-rank6 { background: linear-gradient(135deg, #7A4A12, #A8641A); border-color: #F2C46B; color: #fff; }
+.eq-title.title-style-rank7 { background: linear-gradient(135deg, #3B2A06, #7A5A10); border-color: #FFD966; color: #FFF4CC; box-shadow: 0 0 0 1px rgba(255, 217, 102, .35), 0 0 10px rgba(255, 217, 102, .25); }
+.eq-title[class*="title-style-rank"] .icon { color: inherit; opacity: .95; }
+.tp-next { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: .85rem; }
+
+/* v1.39.0 ฉายาล้มบอส — boss (ม่วงเข้ม ขอบทอง · ไอคอนดาบไขว้) · frost (ฟ้าน้ำแข็ง · Frost Giant) */
+.eq-title.title-style-boss { background: linear-gradient(135deg, #3A1F5C, #5B2A86); border-color: #E8B84A; color: #FFF4D6; }
+.eq-title.title-style-boss .icon { color: #F2D27A; }
+.eq-title.title-style-frost { background: linear-gradient(135deg, #12456B, #1F6F9E); border-color: #A9E2FF; color: #F0FAFF; }
+.eq-title.title-style-frost .icon { color: #CFF0FF; }
+.tp-boss-next { margin: 8px 0; }
+.tp-boss-next ul { list-style: none; margin: 4px 0 0; padding: 0; display: grid; gap: 6px; }
+.tp-boss-next li { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; }
+.tp-boss-next li .eq-title { opacity: .7; filter: grayscale(.4); }
+.tp-boss-next small { color: var(--color-text-muted); font-size: .8rem; }
+
+/* v1.39.0 ฉายาประจำโหมด — ขั้นทองแดง (mode1 · เหรียญ) · เงิน (mode2 · รางวัล) · ทอง (mode3 · ดาว) */
+.eq-title.title-style-mode1 { background: linear-gradient(135deg, #8A4B22, #B0683A); border-color: #E0A274; color: #FFF1E6; }
+.eq-title.title-style-mode1 .icon { color: #FFD3B0; }
+.eq-title.title-style-mode2 { background: linear-gradient(135deg, #4B5563, #7B8794); border-color: #D7DEE6; color: #FFFFFF; }
+.eq-title.title-style-mode2 .icon { color: #EEF2F6; }
+.eq-title.title-style-mode3 { background: linear-gradient(135deg, #8C6A00, #C99A06); border-color: #FFE27A; color: #FFFBEA; }
+.eq-title.title-style-mode3 .icon { color: #FFF0A8; }
+.tp-mode-next li { flex-wrap: wrap; }
+.tp-bar { flex: 1 0 100%; height: 5px; border-radius: 99px; background: var(--color-border); overflow: hidden; }
+.tp-bar > span { display: block; height: 100%; background: var(--color-primary); border-radius: 99px; }
+
+/* v1.39.0 ฉายาลับ — พื้นดำ ขอบไล่สีทอง-ม่วง-ฟ้า */
+.eq-title.title-style-secret { background: linear-gradient(#141021, #141021) padding-box, linear-gradient(120deg, #F6C945, #C084FC, #5EEAD4, #F6C945) border-box;
+  border: 1.5px solid transparent; color: #FFF6D8; }
+.eq-title.title-style-secret .icon { color: #F6C945; }
+.tp-secrets .is-locked { opacity: .85; }
+.tp-secret-q { display: inline-flex; align-items: center; gap: 4px; padding: 1px 10px; border-radius: 99px; border: 1.5px dashed var(--color-border); font-weight: 800; letter-spacing: .12em; }
