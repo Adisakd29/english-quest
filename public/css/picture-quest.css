@@ -1,0 +1,137 @@
+/* =====================================================================
+   v1.30.0 Picture Quest — public/js/picture-quest.js
+   ===================================================================== */
+.pq-hero { margin: 6px 0 12px; }
+.pq-scenes { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+@media (min-width: 900px) { .pq-scenes { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.pq-scene { width: 100%; min-height: 96px; display: grid; grid-template-columns: 52px minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 12px; text-align: left;
+  border-radius: var(--gl-radius, 18px); border: 1px solid var(--gl-line); background: var(--gl-card); color: var(--gl-text); box-shadow: var(--shadow-sm); font: inherit; cursor: pointer; }
+.pq-scene.is-done { border-color: #1f9d55; }
+.pq-scene-ic { width: 52px; height: 52px; border-radius: 14px; display: grid; place-items: center; background: linear-gradient(160deg, #34D399, #0E9F6E); color: #fff; }
+.pq-scene-body { display: grid; gap: 4px; min-width: 0; }
+.pq-scene-body b small { font-weight: 600; color: var(--gl-muted); }
+.pq-scene-body > small { color: var(--gl-muted); font-size: .8rem; display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+.pq-scene-go { display: inline-flex; align-items: center; gap: 4px; font-weight: 800; font-size: .85rem; color: var(--color-primary); white-space: nowrap; }
+.pq-bar { display: block; height: 8px; border-radius: 99px; background: rgba(127, 140, 170, .25); overflow: hidden; }
+.pq-bar > i { display: block; height: 100%; background: linear-gradient(90deg, #34D399, #0E9F6E); border-radius: inherit; transition: width .3s; }
+.icon-xs { width: 12px; height: 12px; }
+
+/* หน้าเล่น */
+.pq-top { display: flex; align-items: center; gap: 10px; margin: 6px 0 8px; }
+.pq-top .game-exit { margin: 0; }
+.pq-top-t { flex: 1 1 auto; min-width: 0; display: grid; gap: 4px; }
+.pq-h { margin: 0; font-size: 1.15rem; }
+.pq-h small { font-weight: 600; color: var(--gl-muted); }
+.pq-prog { display: flex; align-items: center; gap: 8px; }
+.pq-prog .pq-bar { flex: 1 1 auto; }
+.pq-prog b { font-size: .9rem; white-space: nowrap; }
+.pq-tools { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
+.pq-tools .btn { min-height: 40px; min-width: 40px; }
+.pq-tools [data-pq-find] { margin-left: auto; }
+.pq-stage { position: relative; overflow: hidden; border-radius: 16px; border: 1px solid var(--gl-line); background: #1c2230; touch-action: none; user-select: none; -webkit-user-select: none;
+  width: 100%; aspect-ratio: 3 / 2; max-width: calc(64vh * 1.5); margin: 0 auto; }   /* สัดส่วนเดียวกับภาพ (1200×800) · ไม่เกินความสูงจอ */
+.pq-world { position: absolute; left: 0; top: 0; width: 100%; transform-origin: 0 0; will-change: transform; }
+.pq-svg { display: block; width: 100%; height: auto; }
+.pq-art > svg { overflow: visible; }
+.pq-hit { fill: rgba(255, 255, 255, 0); stroke: transparent; stroke-width: 4; cursor: pointer; outline: none; }
+.pq-hit:hover { fill: rgba(255, 255, 255, .12); stroke: rgba(255, 255, 255, .6); stroke-dasharray: 10 8; }
+.pq-hit:focus-visible { stroke: #FFD54A; stroke-width: 7; stroke-dasharray: 12 8; fill: rgba(255, 213, 74, .14); }
+.pq-obj.is-sel .pq-hit { fill: rgba(255, 213, 74, .1); stroke: #FFD54A; stroke-width: 7; stroke-dasharray: none; filter: drop-shadow(0 0 3px #111827); }
+.pq-obj.is-sel .pq-hit + * , .pq-obj.is-sel::after { }
+.pq-obj.is-sel .pq-hit { filter: drop-shadow(0 0 0 #FFD54A); }
+.pq-obj.is-sel { --sel: 1; }
+.pq-obj.is-sel .pq-hit { outline: none; }
+.pq-obj.is-found .pq-hit { fill: rgba(16, 185, 129, .14); stroke: #0E9F6E; stroke-width: 5; stroke-dasharray: 4 6; }
+.pq-mark circle { fill: #0E9F6E; stroke: #fff; stroke-width: 5; }
+.pq-mark path { fill: none; stroke: #fff; stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
+.pq-mark text, .pq-badge text { font: 900 26px system-ui, sans-serif; fill: #fff; paint-order: stroke; stroke: #111827; stroke-width: 6px; }
+.pq-badge circle { fill: #FFD54A; stroke: #111827; stroke-width: 5; }
+.pq-badge text { fill: #111827; stroke: none; }
+.pq-mark, .pq-badge { pointer-events: none; }
+/* v1.30.0 ป้ายคำศัพท์บนภาพ (ชิ้นที่ทายถูก) */
+.pq-label rect { fill: rgba(6, 78, 59, .92); stroke: #fff; stroke-width: 2.5; }
+.pq-label text { font-family: system-ui, sans-serif; font-weight: 800; fill: #fff; }
+@media (prefers-reduced-motion: no-preference) { .pq-mark.is-pop { animation: pq-pop .45s cubic-bezier(.2, 1.6, .4, 1); transform-box: fill-box; transform-origin: center; } }
+@keyframes pq-pop { from { opacity: 0; transform: scale(.4); } }
+.pq-exp { display: inline-block; padding: 1px 8px; border-radius: 99px; background: #FEF3C7; color: #92400E; font-weight: 800; font-size: .82rem; }
+/* ช่องตอบเป็น type=search (iOS ไม่ขึ้นแถบ AutoFill Contact) → ซ่อนปุ่มล้างของเบราว์เซอร์ */
+.pq-input { -webkit-appearance: none; appearance: none; }
+.pq-input::-webkit-search-cancel-button, .pq-input::-webkit-search-decoration { -webkit-appearance: none; display: none; }
+@media (prefers-reduced-motion: no-preference) { .pq-obj.is-flash .pq-hit { animation: pq-flash .45s ease-in-out 3; } }
+@keyframes pq-flash { 50% { fill: rgba(255, 213, 74, .5); } }
+.pq-help { display: flex; gap: 6px; align-items: center; margin: 6px 0; font-size: .78rem; color: var(--gl-muted); }
+
+/* ช่องตอบ */
+.pq-bar-ans { display: grid; gap: 6px; margin: 8px 0 16px; padding: 10px 12px; border-radius: 16px; border: 1px solid var(--gl-line); background: var(--gl-card); box-shadow: var(--shadow-sm); }
+.pq-ans-top { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline; }
+.pq-ans-top b { font-size: .95rem; }
+.pq-hint { font-size: .85rem; color: var(--gl-muted); }
+.pq-pattern { letter-spacing: .12em; font-family: ui-monospace, Menlo, monospace; color: var(--gl-text); }
+.pq-ans-row { display: flex; gap: 8px; align-items: center; }
+.pq-input { flex: 1 1 auto; font-size: 16px !important; min-height: 46px; }
+.pq-send { min-width: 52px; min-height: 46px; }
+.pq-ans-actions .btn { min-height: 40px; }
+.pq-fb { margin: 0; min-height: 1.3em; font-size: .9rem; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.pq-fb.is-ok { color: #0E9F6E; } .pq-fb.is-bad { color: #DC2626; } .pq-fb.is-warn { color: #B45309; }
+:root[data-theme="dark"] .pq-fb.is-ok { color: #4ADE80; } :root[data-theme="dark"] .pq-fb.is-bad { color: #F87171; } :root[data-theme="dark"] .pq-fb.is-warn { color: #FBBF24; }
+@media (max-width: 899px) {
+  /* มือถือ/แท็บเล็ต: ช่องตอบติดล่างจอ (ลอยเหนือคีย์บอร์ดด้วย --pq-kb) · เว้นที่ด้านล่างให้ภาพเลื่อนได้ */
+  #screen-picquest .pq-bar-ans { position: fixed; left: 8px; right: 8px; bottom: calc(8px + env(safe-area-inset-bottom, 0px) + var(--pq-kb, 0px)); z-index: 60; margin: 0; box-shadow: 0 8px 28px rgba(0, 0, 0, .35); }
+  #screen-picquest .container { padding-bottom: 200px; }
+  .pq-kb-open #screen-picquest .pq-help, .pq-kb-open #screen-picquest .pq-ans-actions { display: none; }
+  /* v1.30.0 คีย์บอร์ดเปิด: ภาพคงสัดส่วนเดิม (เดิมยืดสูง 38vh → มีแถบมืดใต้ภาพ) · ช่องตอบชิดคีย์บอร์ด (ไม่บวก safe-area ที่คีย์บอร์ดบังอยู่แล้ว) */
+  .pq-kb-open #screen-picquest .pq-bar-ans { bottom: calc(6px + var(--pq-kb, 0px)); padding-bottom: 8px; }
+  .pq-kb-open #screen-picquest .pq-fb:empty { display: none; }
+}
+
+/* สรุป */
+.pq-sum { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+@media (min-width: 900px) { .pq-sum { grid-template-columns: 1fr 1fr; } }
+.pq-sum li { display: grid; grid-template-columns: 32px 1fr; gap: 10px; padding: 10px 12px; border-radius: 14px; background: var(--gl-card); border: 1px solid var(--gl-line); }
+.pq-sum-n { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: #0E9F6E; color: #fff; font-weight: 900; }
+.pq-sum b { font-size: 1.05rem; } .pq-sum p { margin: 4px 0 0; } .pq-sum small { color: var(--gl-muted); }
+.pq-tag { display: inline-flex; align-items: center; gap: 3px; padding: 1px 8px; border-radius: 99px; background: rgba(245, 158, 11, .16); font-size: .74rem; }
+
+/* การ์ดในล็อบบี้ */
+.hl-pq-slot:empty { display: none; }
+.hl-pq-slot { margin-top: 10px; }
+.pq-home { width: 100%; display: grid; grid-template-columns: 56px minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 20px; cursor: pointer; text-align: left; font: inherit; color: #EEF3FF;
+  background: linear-gradient(135deg, rgba(16, 185, 129, .28), rgba(14, 116, 144, .3)); border: 1px solid rgba(110, 231, 183, .45); box-shadow: 0 6px 18px rgba(0, 0, 0, .2); }
+.pq-home-art { width: 56px; height: 56px; border-radius: 14px; display: grid; place-items: center; background: linear-gradient(160deg, #34D399, #0E9F6E); color: #fff; }
+.pq-home-body { display: grid; gap: 2px; min-width: 0; }
+.pq-kicker { font-size: .68rem; font-weight: 900; letter-spacing: .12em; color: #A7F3D0; }
+.pq-home-body small { opacity: .85; font-size: .78rem; }
+.pq-home-go { display: inline-flex; align-items: center; gap: 4px; padding: 8px 12px; border-radius: 99px; background: #FBBF24; color: #3a2400; font-weight: 900; font-size: .85rem; }
+
+/* ---------- v1.30.0 แป้นพิมพ์บนจอ (แบบ Raid Spelling Strike · ไม่เปิดคีย์บอร์ดของเครื่องบนมือถือ) ---------- */
+.pq-kb { display: grid; gap: 5px; user-select: none; -webkit-user-select: none; touch-action: manipulation; max-width: 560px; width: 100%; margin: 2px auto 0; }
+.pq-kb-row { display: flex; justify-content: center; gap: 4px; }
+.pq-key { flex: 1 1 0; max-width: 46px; min-width: 0; height: 44px; border-radius: 9px; border: 1px solid var(--gl-line); cursor: pointer; padding: 0;
+  background: var(--gl-card-2, #F1F4F8); color: var(--gl-text, inherit); font: 800 17px/1 system-ui, sans-serif; box-shadow: 0 2px 0 rgba(0, 0, 0, .18); -webkit-tap-highlight-color: transparent;
+  display: grid; place-items: center; }
+.pq-key:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 0 0 rgba(0, 0, 0, .2); background: rgba(52, 211, 153, .3); }
+.pq-key:disabled { opacity: .45; cursor: default; }
+.pq-key-wide { flex: 1.5 1 0; max-width: 68px; }
+.pq-key-clear { font-size: 14px; font-weight: 700; }
+.pq-key-space { flex: 3 1 0; max-width: none; font-size: 14px; font-weight: 700; color: var(--gl-muted); }
+.pq-key-go { flex: 2 1 0; max-width: none; display: flex; gap: 6px; align-items: center; justify-content: center; font-size: 15px; color: #fff;
+  background: linear-gradient(180deg, #34D399, #0E9F6E); border-color: #0B7F58; box-shadow: 0 3px 0 #0B6B4A; }
+@media (max-width: 380px) { .pq-key { height: 40px; font-size: 15px; } .pq-kb-row { gap: 3px; } }
+@media (pointer: coarse) {
+  .pq-send { display: none; }               /* ใช้ปุ่ม "ตรวจคำตอบ" บนแป้นพิมพ์ */
+  .pq-input { caret-color: transparent; }    /* ช่องแสดงคำที่พิมพ์ (อ่านอย่างเดียว) */
+}
+@media (max-width: 899px) {
+  #screen-picquest .container { padding-bottom: 330px; }
+  #screen-picquest .pq-help { display: none; }
+  #screen-picquest .pq-bar-ans { gap: 5px; padding: 8px 10px; }
+  #screen-picquest .pq-ans-actions .btn { min-height: 36px; padding-block: 4px; }
+  #screen-picquest .pq-fb:empty { display: none; }
+}
+@media (pointer: fine) and (min-width: 900px) {
+  .pq-kb { display: none; }   /* คอมพิวเตอร์: พิมพ์ด้วยคีย์บอร์ดจริง (แป้นบนจอสำหรับมือถือ/แท็บเล็ต) */
+}
+@media (min-width: 900px) {
+  /* คอมพิวเตอร์: แผงตอบติดขอบล่างจอเสมอ (ภาพใหญ่ไม่ดันช่องตอบ/ผลตรวจหลุดจอ) */
+  #screen-picquest .pq-bar-ans { position: sticky; bottom: 10px; z-index: 5; box-shadow: 0 8px 28px rgba(0, 0, 0, .22); }
+}

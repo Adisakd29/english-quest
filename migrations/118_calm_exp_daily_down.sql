@@ -1,0 +1,2 @@
+ALTER TABLE user_calm DROP COLUMN IF EXISTS day_ms;
+ALTER TABLE user_calm DROP COLUMN IF EXISTS day_key;

@@ -1,0 +1,2 @@
+DROP TABLE IF EXISTS ny_story;
+DROP TABLE IF EXISTS ny_hunt;

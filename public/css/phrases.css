@@ -1,0 +1,68 @@
+/* v1.32.0 Collocations + Phrasal Verbs (public/js/phrases.js) — ใช้คอมโพเนนต์ wk-* ของอังกฤษเพื่อการทำงานเป็นฐาน */
+.ph-entries { display: grid; gap: 10px; margin: 0 0 12px; }
+@media (min-width: 820px) { .ph-entries { grid-template-columns: 1fr 1fr; } }
+.ph-entry .wa-entry-ic { background: linear-gradient(180deg, #a78bfa, #7c3aed); color: #fff; }
+.ph-entry[data-ph-open="collocations"] .wa-entry-ic { background: linear-gradient(180deg, #34d399, #059669); }
+
+.ph-title-sub { display: block; font-size: 0.55em; font-weight: 700; opacity: .8; margin-top: 2px; }
+.ph-tier { display: inline-block; margin-left: 4px; padding: 1px 8px; border-radius: 99px; font-size: 0.72rem; font-weight: 800; vertical-align: middle;
+  background: color-mix(in srgb, #10b981 16%, transparent); color: #047857; }
+.ph-tier.is-mid { background: color-mix(in srgb, #7c3aed 16%, transparent); color: #6d28d9; }
+:root[data-theme="dark"] .ph-tier { color: #6ee7b7; } :root[data-theme="dark"] .ph-tier.is-mid { color: #c4b5fd; }
+.ph-ic { background: linear-gradient(180deg, #34d399, #059669) !important; color: #fff !important; }
+.ph-ic.is-mid { background: linear-gradient(180deg, #a78bfa, #7c3aed) !important; }
+.ph-resume { color: var(--color-primary, #3d68c4); display: inline-flex; align-items: center; gap: 3px; }
+
+.ph-switch { display: flex; gap: 6px; margin: 0 0 12px; padding: 4px; border-radius: 999px; background: var(--color-surface-2, rgba(0,0,0,.06)); width: max-content; max-width: 100%; }
+.ph-switch-btn { min-height: 40px; padding: 0 14px; border: 0; border-radius: 999px; background: transparent; color: inherit; font: inherit; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+.ph-switch-btn.is-on { background: var(--color-surface, #fff); box-shadow: 0 1px 4px rgba(0,0,0,.14); color: var(--color-primary, #3d68c4); }
+.ph-switch-btn:focus-visible { outline: 3px solid var(--color-focus, #ffb020); outline-offset: 2px; }
+.ph-review { margin: 0 0 12px; border-color: color-mix(in srgb, #f59e0b 55%, transparent); }
+.ph-review .wa-entry-ic { background: linear-gradient(180deg, #fbbf24, #f59e0b); color: #3a2400; }
+
+/* หน้าเรียน */
+.ph-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.ph-sep { white-space: normal; line-height: 1.35; padding: 3px 10px; text-align: left; }
+.ph-sep.is-sep { background: color-mix(in srgb, #3b82f6 14%, transparent); color: #1d4ed8; }
+.ph-sep.is-insep { background: color-mix(in srgb, #f97316 14%, transparent); color: #c2410c; }
+:root[data-theme="dark"] .ph-sep.is-sep { color: #93c5fd; } :root[data-theme="dark"] .ph-sep.is-insep { color: #fdba74; }
+.ph-demo { list-style: none; margin: 6px 0 4px; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.ph-demo li { display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px; border-radius: 10px; font-weight: 700; font-size: .9rem;
+  background: color-mix(in srgb, #10b981 12%, transparent); color: inherit; }
+.ph-demo li.is-no { background: color-mix(in srgb, #ef4444 12%, transparent); text-decoration: line-through; text-decoration-color: rgba(239, 68, 68, .7); }
+.ph-demo li.is-ok .icon { color: #059669; } .ph-demo li.is-no .icon { color: #dc2626; }
+.ph-demo li small { font-weight: 800; color: #dc2626; text-decoration: none; }
+.ph-note { margin: 6px 0 0; font-size: .84rem; color: var(--color-text-muted, #5b6390); display: flex; gap: 6px; align-items: flex-start; }
+.ph-note .icon { flex: none; margin-top: 2px; }
+
+/* แบบฝึก */
+.ph-q .wk-cloze { font-size: 1.12rem; line-height: 1.6; }
+.ph-focus { background: color-mix(in srgb, #fbbf24 45%, transparent); color: inherit; padding: 0 3px; border-radius: 4px; font-weight: 800; }
+.ph-hint { margin: 4px 0 10px; font-size: .88rem; color: var(--color-text-muted, #5b6390); display: flex; gap: 6px; align-items: center; }
+.ph-type { display: flex; gap: 8px; margin: 8px 0 4px; }
+.ph-type .ph-input { flex: 1; min-width: 0; min-height: 48px; font-size: 1.05rem; }
+.ph-order { display: grid; gap: 10px; margin: 6px 0 4px; }
+.ph-line { min-height: 56px; padding: 8px; border-radius: 14px; border: 2px dashed var(--color-border, #d9deee); display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.ph-line-empty { color: var(--color-text-muted, #5b6390); font-size: .88rem; padding: 0 4px; }
+.ph-bank { display: flex; flex-wrap: wrap; gap: 8px; }
+.ph-chip { min-height: 44px; padding: 0 14px; border-radius: 12px; border: 1.5px solid var(--color-border, #d9deee); background: var(--color-surface, #fff); color: inherit;
+  font: 700 1rem var(--font-body, system-ui); cursor: pointer; box-shadow: 0 2px 0 rgba(0,0,0,.12); touch-action: manipulation; }
+.ph-chip.is-placed { border-color: var(--color-primary, #3d68c4); background: color-mix(in srgb, var(--color-primary, #3d68c4) 10%, var(--color-surface, #fff)); }
+.ph-chip:disabled { opacity: .35; cursor: default; box-shadow: none; }
+.ph-chip.is-placed:disabled { opacity: 1; }
+.ph-chip:focus-visible { outline: 3px solid var(--color-focus, #ffb020); outline-offset: 2px; }
+.ph-order-actions { display: flex; gap: 8px; justify-content: flex-end; flex-wrap: wrap; }
+.ph-exp { display: inline-block; align-self: flex-start; width: max-content; margin-left: 8px; padding: 1px 9px; border-radius: 99px; background: #FEF3C7; color: #92400E; font-weight: 800; font-size: .82rem; }
+.ph-noexp { display: block; color: var(--color-text-muted, #5b6390); font-weight: 600; }
+
+/* ผล */
+.ph-res-actions { flex-wrap: wrap; }
+.ph-results { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 8px; }
+.ph-results li { display: grid; grid-template-columns: auto 1fr; gap: 10px; padding: 10px 12px; border-radius: 14px; border: 1px solid var(--color-border, #d9deee); background: var(--color-surface, #fff); }
+.ph-results li.is-right > .icon { color: #059669; } .ph-results li.is-wrong > .icon { color: #dc2626; }
+.ph-results li.is-wrong { border-color: color-mix(in srgb, #ef4444 45%, transparent); }
+.ph-results p { margin: 2px 0 0; }
+.ph-results small { color: var(--color-text-muted, #5b6390); font-weight: 700; }
+.ph-res-ans { font-size: .9rem; }
+.ph-res-ex { font-size: .86rem; color: var(--color-text-muted, #5b6390); }
+@media (max-width: 380px) { .ph-chip { padding: 0 10px; font-size: .95rem; } .ph-switch-btn { padding: 0 10px; } }

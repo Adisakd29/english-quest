@@ -1,0 +1,649 @@
+{
+ "exam": "onet3",
+ "setId": "ON3-S2",
+ "title": "O-NET ม.3 ชุดฝึกที่ 2",
+ "version": 1,
+ "original": true,
+ "level": 1,
+ "sections": [
+  {
+   "id": "listening_speaking",
+   "groups": [
+    {
+     "id": "ON3-S2-G01",
+     "type": "o3_conv",
+     "instructionTh": "อ่านบทสนทนา แล้วเลือกคำตอบที่เหมาะสมที่สุดเติมในช่องว่าง",
+     "title": "A brother and sister are cooking dinner for their parents.",
+     "dialogue": [
+      {
+       "speaker": "Tee",
+       "text": "Mum and Dad will be home at seven. What should we cook?"
+      },
+      {
+       "speaker": "Bee",
+       "text": "How about tom kha gai? ___1___"
+      },
+      {
+       "speaker": "Tee",
+       "text": "Good idea. Do we have everything we need?"
+      },
+      {
+       "speaker": "Bee",
+       "text": "Let me check... We've got chicken and coconut milk, but there's no galangal."
+      },
+      {
+       "speaker": "Tee",
+       "text": "___2___ I'll run to the shop on the corner."
+      },
+      {
+       "speaker": "Bee",
+       "text": "Thanks! Be careful, the road is still wet."
+      },
+      {
+       "speaker": "Tee",
+       "text": "I'm back! Here's the galangal."
+      },
+      {
+       "speaker": "Bee",
+       "text": "___3___ Now, can you wash the mushrooms for me?"
+      }
+     ],
+     "items": [
+      {
+       "id": "ON3-S2-001",
+       "blank": 1,
+       "stem": "",
+       "options": [
+        "I've never heard of it.",
+        "It's too hard for us.",
+        "We just had it for lunch.",
+        "It's Dad's favourite."
+       ],
+       "answer": 3,
+       "skill": "functional_language",
+       "explanationTh": "บีเสนอเมนูต้มข่าไก่ แล้วทีตอบว่า \"Good idea.\" จึงต้องเป็นเหตุผลสนับสนุนข้อเสนอ เช่น เป็นเมนูโปรดของพ่อ ตัวเลือกอื่นเป็นเหตุผลที่ไม่ควรทำเมนูนี้ ซึ่งขัดกับ \"Good idea.\""
+      },
+      {
+       "id": "ON3-S2-002",
+       "blank": 2,
+       "stem": "",
+       "options": [
+        "It's not my fault.",
+        "Count me out.",
+        "Leave it to me.",
+        "Same to you."
+       ],
+       "answer": 2,
+       "skill": "functional_language",
+       "explanationTh": "ทีอาสาไปซื้อข่าเองตามประโยค \"I'll run to the shop\" จึงใช้ \"Leave it to me.\" (ปล่อยให้เป็นหน้าที่ฉัน) ส่วน \"Count me out.\" แปลว่าไม่ขอเข้าร่วม ขัดกับการอาสา"
+      },
+      {
+       "id": "ON3-S2-003",
+       "blank": 3,
+       "stem": "",
+       "options": [
+        "You're welcome.",
+        "You're a star!",
+        "Don't mention it.",
+        "Help yourself."
+       ],
+       "answer": 1,
+       "skill": "social_response",
+       "explanationTh": "เมื่อทีนำข่ามาให้ บีควรขอบคุณหรือชม \"You're a star!\" ส่วน \"You're welcome.\" และ \"Don't mention it.\" เป็นคำตอบรับคำขอบคุณ ซึ่งผู้ให้เป็นคนพูด ไม่ใช่ผู้รับ"
+      }
+     ]
+    },
+    {
+     "id": "ON3-S2-G02",
+     "type": "o3_conv",
+     "instructionTh": "อ่านบทสนทนา แล้วเลือกคำตอบที่เหมาะสมที่สุดเติมในช่องว่าง",
+     "title": "A volunteer leader is talking to two students at a beach clean-up.",
+     "dialogue": [
+      {
+       "speaker": "Khun Lek",
+       "text": "Good morning, everyone. Thank you for coming so early."
+      },
+      {
+       "speaker": "Pim",
+       "text": "___1___ We're happy to help."
+      },
+      {
+       "speaker": "Khun Lek",
+       "text": "Here are your gloves and bags. Please put plastic and glass in different bags."
+      },
+      {
+       "speaker": "Max",
+       "text": "___2___ What should we do with old fishing nets?"
+      },
+      {
+       "speaker": "Khun Lek",
+       "text": "Good question. Leave them in a pile near the tent. They're too heavy to carry alone."
+      },
+      {
+       "speaker": "Max",
+       "text": "OK. And what time do we finish?"
+      },
+      {
+       "speaker": "Khun Lek",
+       "text": "At ten. ___3___ It'll be far too hot after that."
+      },
+      {
+       "speaker": "Pim",
+       "text": "Good thinking. Let's get started, Max."
+      }
+     ],
+     "items": [
+      {
+       "id": "ON3-S2-004",
+       "blank": 1,
+       "stem": "",
+       "options": [
+        "It's our pleasure.",
+        "Same to you.",
+        "Sorry we're late.",
+        "It isn't our job."
+       ],
+       "answer": 0,
+       "skill": "social_response",
+       "explanationTh": "คุณเล็กขอบคุณที่มาแต่เช้า พิมจึงตอบรับคำขอบคุณว่า \"It's our pleasure.\" และต่อด้วย \"We're happy to help.\" ส่วน \"Sorry we're late.\" ขัดกับที่มาแต่เช้า"
+      },
+      {
+       "id": "ON3-S2-005",
+       "blank": 2,
+       "stem": "",
+       "options": [
+        "That's a shame.",
+        "I'll do it later.",
+        "Can I ask something?",
+        "I don't agree."
+       ],
+       "answer": 2,
+       "skill": "functional_language",
+       "explanationTh": "แม็กซ์ตามด้วยคำถามเรื่องอวนเก่า และคุณเล็กตอบ \"Good question.\" จึงต้องเป็นการขออนุญาตถามคำถามก่อน ตัวเลือกอื่นไม่นำไปสู่คำถาม"
+      },
+      {
+       "id": "ON3-S2-006",
+       "blank": 3,
+       "stem": "",
+       "options": [
+        "Please come back again at noon.",
+        "We want to avoid the midday sun.",
+        "We can stay until the evening.",
+        "Lunch will be at nine o'clock."
+       ],
+       "answer": 1,
+       "skill": "functional_language",
+       "explanationTh": "ประโยคถัดไปบอกว่า \"It'll be far too hot after that.\" จึงเป็นเหตุผลว่าต้องเลิกสิบโมงเพื่อหลีกเลี่ยงแดดเที่ยง ตัวเลือกอื่นขัดกับเวลาเลิกงานตอนสิบโมง"
+      }
+     ]
+    },
+    {
+     "id": "ON3-S2-G03",
+     "type": "o3_conv",
+     "instructionTh": "อ่านบทสนทนา แล้วเลือกคำตอบที่เหมาะสมที่สุดเติมในช่องว่าง",
+     "title": "Two friends are visiting a science museum.",
+     "dialogue": [
+      {
+       "speaker": "Ice",
+       "text": "Look! This robot can draw your face in just two minutes."
+      },
+      {
+       "speaker": "Ploy",
+       "text": "___1___ I want a picture of myself!"
+      },
+      {
+       "speaker": "Ice",
+       "text": "Me too, but look at the line. There must be thirty people waiting."
+      },
+      {
+       "speaker": "Ploy",
+       "text": "___2___ Let's see the space room first and come back later."
+      },
+      {
+       "speaker": "Ice",
+       "text": "OK. Oh no, my battery is almost dead. Can I borrow your phone to take photos?"
+      },
+      {
+       "speaker": "Ploy",
+       "text": "___3___ Just don't drop it, please."
+      },
+      {
+       "speaker": "Ice",
+       "text": "I promise I'll be careful."
+      }
+     ],
+     "items": [
+      {
+       "id": "ON3-S2-007",
+       "blank": 1,
+       "stem": "",
+       "options": [
+        "So what?",
+        "No way!",
+        "Not again!",
+        "Who cares?"
+       ],
+       "answer": 1,
+       "skill": "social_response",
+       "explanationTh": "พลอยตื่นเต้นและอยากได้รูปตัวเอง จึงอุทานแสดงความประหลาดใจ \"No way!\" ส่วน \"So what?\" และ \"Who cares?\" แสดงความไม่สนใจ ขัดกับ \"I want a picture of myself!\""
+      },
+      {
+       "id": "ON3-S2-008",
+       "blank": 2,
+       "stem": "",
+       "options": [
+        "Go ahead.",
+        "Well done.",
+        "Never mind.",
+        "Good for you."
+       ],
+       "answer": 2,
+       "skill": "functional_language",
+       "explanationTh": "แถวยาวมาก พลอยจึงบอกว่า \"Never mind.\" (ไม่เป็นไร) แล้วเสนอให้ไปดูห้องอื่นก่อน ตัวเลือกอื่นเป็นการชมหรือการอนุญาต ซึ่งไม่เข้ากับสถานการณ์"
+      },
+      {
+       "id": "ON3-S2-009",
+       "blank": 3,
+       "stem": "",
+       "options": [
+        "Yes, I borrowed it.",
+        "Sure, here you go.",
+        "No, it isn't mine.",
+        "Sorry, I don't have one."
+       ],
+       "answer": 1,
+       "skill": "social_response",
+       "explanationTh": "พลอยพูดต่อว่า \"Just don't drop it, please.\" แสดงว่ายอมให้ยืมโทรศัพท์ จึงต้องตอบตกลงและส่งให้ ส่วน \"Sorry, I don't have one.\" เป็นการปฏิเสธ ขัดกับประโยคต่อมา"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "reading",
+   "groups": [
+    {
+     "id": "ON3-S2-G04",
+     "type": "o3_instructions",
+     "instructionTh": "อ่านขั้นตอนต่อไปนี้ แล้วเลือกลำดับที่ถูกต้อง",
+     "title": "How to make a simple vegetable omelette",
+     "text": "Here is an easy way to make a vegetable omelette for lunch.\nA. Pour the egg mixture into the hot oil and spread it out.\nB. Put the chopped vegetables into a bowl and break two eggs on top.\nC. When the bottom turns golden, turn the omelette over and cook the other side.\nD. Wash a tomato and some spring onions, then chop them into small pieces.\nE. Heat some oil in a pan until it is very hot.\nF. Add a little fish sauce and beat everything together with a fork.",
+     "items": [
+      {
+       "id": "ON3-S2-010",
+       "stem": "What is the correct order of the steps?",
+       "options": [
+        "D – F – B – E – A – C",
+        "B – D – F – E – A – C",
+        "D – B – F – A – E – C",
+        "D – B – F – E – A – C"
+       ],
+       "answer": 3,
+       "skill": "coherence",
+       "explanationTh": "ต้องล้างและหั่นผัก (D) ก่อนใส่ผักที่หั่นแล้วกับไข่ลงชาม (B) แล้วเติมน้ำปลาตีให้เข้ากัน (F) ตั้งน้ำมันให้ร้อน (E) เทไข่ลงน้ำมันร้อน (A) แล้วกลับด้าน (C) ลำดับอื่นผิด เช่น ตีไข่ก่อนใส่ไข่ หรือเทไข่ก่อนตั้งน้ำมัน"
+      }
+     ]
+    },
+    {
+     "id": "ON3-S2-G05",
+     "type": "o3_description",
+     "instructionTh": "อ่านข้อความ แล้วเลือกสิ่งที่ตรงกับคำบรรยายมากที่สุด",
+     "text": "This animal lives in the Night House at Sai Ngam Zoo. It is about the size of a pet cat. It has thick grey fur, a long tail with black and white stripes, and large round eyes that help it see in the dark. During the day, it sleeps inside a hollow log. At night, it comes out to eat fruit and insects.",
+     "items": [
+      {
+       "id": "ON3-S2-011",
+       "stem": "Which of the following is described above?",
+       "options": [
+        "A cat-sized grey animal with a striped tail and big eyes that sleeps in a log by day",
+        "A cat-sized brown animal with a striped tail and big eyes that sleeps in a tree by day",
+        "A dog-sized grey animal with a striped tail and big eyes that hunts for food by day",
+        "A cat-sized grey animal with a plain tail and small eyes that sleeps in a log by day"
+       ],
+       "answer": 0,
+       "skill": "detail",
+       "explanationTh": "ข้อความบอกว่าสัตว์ตัวนี้ขนาดเท่าแมว ขนสีเทา หางลายขาวดำ ตาโตกลม และ \"sleeps inside a hollow log\" ตอนกลางวัน ตัวเลือกอื่นผิดรายละเอียด เช่น ขนสีน้ำตาล หางไม่มีลาย หรือขนาดเท่าสุนัข"
+      }
+     ]
+    },
+    {
+     "id": "ON3-S2-G06",
+     "type": "o3_story",
+     "instructionTh": "อ่านเรื่องสั้น แล้วตอบคำถาม",
+     "text": "Beam needed twenty volunteer hours for school, so she signed up to read stories at the Saturday corner of Thung Fah Community Library. She chose it because it sounded easy.\nIt was not. Five children sat on the mat each week, and four of them listened well. The fifth, a small boy named Ton, never looked at her. He sat at the back with a pencil and drew on scrap paper the whole time. \"He isn't even listening,\" Beam told the librarian. \"Why does he come?\"\n\"Keep reading,\" the librarian said. \"You never know.\"\nOn Beam's last Saturday, just after she had finished her twentieth hour, Ton walked up to her for the first time. He held out a thick pile of paper tied with string. On the front, in large uneven letters, it said: STORIES BEAM READ.\nInside was a picture for every story from the past ten weeks: the clever crab, the lost kite, the giant who was afraid of the dark. Every detail was there, even the colour of the kite's tail.\nBeam looked at the drawings for a long time. Then she went to the librarian's desk and picked up a form.\n\"Another twenty hours?\" the librarian asked.\n\"Another twenty hours,\" said Beam.",
+     "items": [
+      {
+       "id": "ON3-S2-012",
+       "stem": "Why did Beam first choose to volunteer at the library?",
+       "options": [
+        "Her younger brother went to the Saturday corner.",
+        "She wanted to become a librarian in the future.",
+        "The librarian asked her to help with the children.",
+        "She thought it would be an easy way to get her hours."
+       ],
+       "answer": 3,
+       "skill": "detail",
+       "explanationTh": "เรื่องบอกว่า \"She chose it because it sounded easy.\" และเธอต้องการชั่วโมงจิตอาสา 20 ชั่วโมง ตัวเลือกอื่นไม่มีข้อมูลในเรื่อง"
+      },
+      {
+       "id": "ON3-S2-013",
+       "stem": "Which of the following is TRUE according to the story?",
+       "options": [
+        "Ton had really been listening to the stories.",
+        "Beam stopped reading to Ton after a few weeks.",
+        "Ton could read all of the stories by himself.",
+        "The librarian made the book of drawings."
+       ],
+       "answer": 0,
+       "skill": "inference",
+       "explanationTh": "ต้นวาดภาพทุกเรื่องที่บีมอ่าน \"Every detail was there, even the colour of the kite's tail.\" แสดงว่าเขาตั้งใจฟังตลอด สมุดภาพเป็นของต้นทำเอง และบีมอ่านต่อจนครบสิบสัปดาห์"
+      },
+      {
+       "id": "ON3-S2-014",
+       "stem": "How did Beam most likely feel at the end of the story?",
+       "options": [
+        "Moved, and ready to keep volunteering",
+        "Bored, and glad that her work was over",
+        "Worried that she had not finished her hours",
+        "Angry that Ton had ignored her for weeks"
+       ],
+       "answer": 0,
+       "skill": "inference",
+       "explanationTh": "บีมมองภาพอยู่นานแล้วไปหยิบใบสมัครเพื่อทำ \"Another twenty hours\" แสดงว่าเธอซาบซึ้งและอยากเป็นอาสาต่อ ทั้งที่ครบชั่วโมงแล้ว ตัวเลือกอื่นขัดกับการสมัครต่อ"
+      },
+      {
+       "id": "ON3-S2-015",
+       "stem": "What is the best title for the story?",
+       "options": [
+        "How to Draw a Kite",
+        "Twenty Easy Saturdays",
+        "A Library Without Books",
+        "The Boy Who Was Listening"
+       ],
+       "answer": 3,
+       "skill": "main_idea",
+       "explanationTh": "จุดหักมุมของเรื่องคือเด็กที่ดูเหมือนไม่ฟัง แท้จริงฟังทุกเรื่องและวาดออกมา จึงเหมาะกับชื่อ \"The Boy Who Was Listening\" ส่วนการอาสาไม่ได้ง่ายตามที่บีมคิด และการวาดว่าวเป็นเพียงรายละเอียด"
+      }
+     ]
+    },
+    {
+     "id": "ON3-S2-G07",
+     "type": "o3_news",
+     "instructionTh": "อ่านข่าวและเอกสารข้อเท็จจริง แล้วตอบคำถาม",
+     "text": "Teens Fix Neighbours' Broken Things for Free\nKHLONG SAI — Every Saturday morning, the hall of Khlong Sai Community Centre is full of broken things: fans that do not spin, rice cookers that do not heat, and bicycles with flat tyres. By lunchtime, most of them are working again.\nThe \"Repair Corner\" was started in June by fourteen students from Khlong Sai Secondary School and two retired electricians, Mr. Prasert Wongdee and Mrs. Anong Saetang. The volunteers have fixed 312 items so far, and only a few could not be saved.\n\"People used to throw things away when they broke,\" says Mr. Prasert. \"Now they bring them here, and the students learn real skills at the same time.\"\nStudent volunteer Fern, 15, says the work has changed her. \"Before, I was afraid of tools. Now I can change a bicycle chain in five minutes.\"\nThe group does not charge money, but visitors can leave a donation in a box by the door. All the money is used to buy spare parts. Because the corner has become so popular, the centre plans to open a second session on Wednesday evenings from next month.\nFact Sheet: Repair Corner\nWhere: Khlong Sai Community Centre, Hall 2\nWhen: Saturdays, 9:00 a.m. – 12:00 p.m.\nWhat we fix: small electrical items, bicycles, clothes, toys\nWhat we do not fix: phones, computers, anything that uses gas\nPlease bring: the item and any parts you have\nLimit: two items per person",
+     "items": [
+      {
+       "id": "ON3-S2-016",
+       "stem": "What is the news mainly about?",
+       "options": [
+        "A shop that sells second-hand fans and bicycles",
+        "A school course that trains students to be electricians",
+        "A free repair service run by teen and older volunteers",
+        "A community centre that needs money for a new hall"
+       ],
+       "answer": 2,
+       "skill": "main_idea",
+       "explanationTh": "ข่าวพูดถึง \"Repair Corner\" ที่นักเรียน 14 คนกับช่างไฟฟ้าเกษียณ 2 คนซ่อมของให้เพื่อนบ้านฟรี ไม่ใช่หลักสูตรของโรงเรียนหรือร้านขายของมือสอง"
+      },
+      {
+       "id": "ON3-S2-017",
+       "stem": "Mr. Lim wants to get his broken laptop fixed. What does the fact sheet tell him?",
+       "options": [
+        "He has to pay for the spare parts first.",
+        "The Repair Corner does not fix computers.",
+        "He should come on a Wednesday evening.",
+        "He must bring at least two items with him."
+       ],
+       "answer": 1,
+       "skill": "detail",
+       "explanationTh": "ใน Fact Sheet หัวข้อ \"What we do not fix\" ระบุว่า \"phones, computers\" จึงซ่อมแล็ปท็อปไม่ได้ ส่วน \"two items\" เป็นจำนวนสูงสุด ไม่ใช่ขั้นต่ำ และไม่ต้องจ่ายเงินเพราะเป็นบริการฟรี"
+      },
+      {
+       "id": "ON3-S2-018",
+       "stem": "Which of the following is TRUE according to the news?",
+       "options": [
+        "Fern was good with tools before she joined.",
+        "The volunteers have fixed every item so far.",
+        "Donations are used to buy spare parts.",
+        "Each repair costs visitors a small fee."
+       ],
+       "answer": 2,
+       "skill": "detail",
+       "explanationTh": "ข่าวบอกว่า \"All the money is used to buy spare parts.\" ส่วนบริการนี้ \"does not charge money\" เฟิร์นเคย \"afraid of tools\" และมีของบางชิ้นที่ \"could not be saved\""
+      },
+      {
+       "id": "ON3-S2-019",
+       "stem": "What can be inferred about the Repair Corner?",
+       "options": [
+        "It is only open to students of the school.",
+        "The electricians are paid by the community centre.",
+        "It will close when the students finish school.",
+        "One session a week is not enough for everyone."
+       ],
+       "answer": 3,
+       "skill": "inference",
+       "explanationTh": "ศูนย์ชุมชนจะเปิดรอบที่สองวันพุธ \"Because the corner has become so popular\" แสดงว่ารอบวันเสาร์รอบเดียวไม่พอสำหรับผู้มาใช้บริการ ตัวเลือกอื่นไม่มีข้อมูลสนับสนุน"
+      }
+     ]
+    },
+    {
+     "id": "ON3-S2-G08",
+     "type": "o3_feature",
+     "instructionTh": "อ่านบทความ แล้วตอบคำถาม",
+     "text": "Most museums show treasures that once belonged to kings and queens. A small museum in the town of Hallbrook, England, shows things that ordinary people lost.\nFor more than eighty years, Hallbrook railway station kept every item that was left behind on its trains and never collected. There were hats, gloves, school bags, a violin, a set of false teeth and even a toy giraffe nearly as tall as a person. In 2015, a group of local volunteers decided that these objects had stories to tell, and they opened a museum in the old station waiting room.\nEach object has a small card with three facts: when it was found, which train it was on, and a guess about who owned it. Visitors can write their own guesses on sticky notes and add them to the \"Story Wall\" near the exit. Some of the guesses are funny; others are surprisingly sad.\nThe museum's most famous object is a sixty-year-old letter that was never posted. In 2021, the volunteers found the family of the woman who wrote it, and her grandson came to read it for the first time.\nEntry is free, and the museum is run entirely by volunteers. It is open on Thursdays, Saturdays and Sundays.",
+     "items": [
+      {
+       "id": "ON3-S2-020",
+       "stem": "What is the passage mainly about?",
+       "options": [
+        "A museum of objects that people left on trains",
+        "Volunteers who return lost things to passengers",
+        "A family that found a letter from their grandmother",
+        "A railway station famous for its old waiting room"
+       ],
+       "answer": 0,
+       "skill": "main_idea",
+       "explanationTh": "บทความทั้งเรื่องพูดถึงพิพิธภัณฑ์ที่จัดแสดง \"things that ordinary people lost\" บนรถไฟ ส่วนห้องรอรถไฟเป็นเพียงที่ตั้ง และจดหมายเป็นเพียงวัตถุชิ้นหนึ่งในพิพิธภัณฑ์"
+      },
+      {
+       "id": "ON3-S2-021",
+       "stem": "What is the purpose of the Story Wall?",
+       "options": [
+        "To show the days when the museum is open",
+        "To list the names of people who lost things",
+        "To let visitors share guesses about the owners",
+        "To thank the volunteers who started the museum"
+       ],
+       "answer": 2,
+       "skill": "purpose_tone",
+       "explanationTh": "ผู้ชมเขียน \"their own guesses\" ลงกระดาษโน้ตแล้วติดที่ Story Wall จึงเป็นที่ให้ผู้ชมแบ่งปันการคาดเดาว่าใครเป็นเจ้าของของแต่ละชิ้น ไม่ใช่รายชื่อเจ้าของจริงหรือวันเปิดทำการ"
+      },
+      {
+       "id": "ON3-S2-022",
+       "stem": "Which of the following is TRUE according to the passage?",
+       "options": [
+        "The museum is open every day of the week.",
+        "Visitors must pay extra to see the famous letter.",
+        "The toy giraffe was finally returned to its owner.",
+        "The museum is in a room that was part of the station."
+       ],
+       "answer": 3,
+       "skill": "detail",
+       "explanationTh": "อาสาสมัครเปิดพิพิธภัณฑ์ \"in the old station waiting room\" ส่วนค่าเข้าชม \"free\" เปิดเพียงวันพฤหัส เสาร์ และอาทิตย์ และไม่มีการพูดถึงการคืนยีราฟของเล่น"
+      },
+      {
+       "id": "ON3-S2-023",
+       "stem": "Which question can be answered from the passage?",
+       "options": [
+        "What time does the museum close?",
+        "How many objects does the museum have?",
+        "Who opened the museum in 2015?",
+        "Who lost the violin on the train?"
+       ],
+       "answer": 2,
+       "skill": "detail",
+       "explanationTh": "บทความบอกว่า \"a group of local volunteers ... opened a museum\" ในปี 2015 ส่วนจำนวนวัตถุ เจ้าของไวโอลิน และเวลาปิด ไม่ได้ระบุไว้"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "writing",
+   "groups": [
+    {
+     "id": "ON3-S2-G09",
+     "type": "o3_text_completion",
+     "instructionTh": "อ่านข้อความ แล้วเลือกคำหรือวลีที่เหมาะสมที่สุดเติมในช่องว่าง",
+     "title": "Cook and Share Day",
+     "text": "Cook and Share Day: Volunteers Needed!\nThung Fah Community Kitchen ___1___ a free lunch for 200 elderly neighbours on Sunday, 14 March. We need volunteers aged 13 and over to help us chop vegetables, cook rice and serve food. You don't need to be a great cook. ___2___, you should be able to arrive by 8 a.m. and stay until 2 p.m. All volunteers will receive a free apron and lunch. Please tie back long hair and wear closed shoes, ___3___ you will not be allowed into the kitchen. To join, please ___4___ the form at the front desk by 7 March.",
+     "items": [
+      {
+       "id": "ON3-S2-024",
+       "blank": 1,
+       "stem": "",
+       "options": [
+        "is going to serve",
+        "was serving",
+        "has served",
+        "served"
+       ],
+       "answer": 0,
+       "skill": "grammar",
+       "explanationTh": "งานจัดขึ้น \"on Sunday, 14 March\" ซึ่งเป็นแผนในอนาคต (ต้องสมัครภายใน 7 มีนาคม) จึงใช้ \"is going to serve\" ตัวเลือกอื่นเป็นอดีตหรือ Present Perfect ซึ่งไม่เข้ากับประกาศรับอาสาสมัครล่วงหน้า"
+      },
+      {
+       "id": "ON3-S2-025",
+       "blank": 2,
+       "stem": "",
+       "options": [
+        "However",
+        "For example",
+        "Because",
+        "Therefore"
+       ],
+       "answer": 0,
+       "skill": "connector",
+       "explanationTh": "ประโยคก่อนหน้าบอกว่าไม่ต้องทำอาหารเก่ง แต่ประโยคนี้บอกเงื่อนไขที่ต้องทำให้ได้ จึงใช้คำเชื่อมขัดแย้ง \"However\" ส่วน \"Because\" ไม่ใช้ขึ้นต้นประโยคตามด้วยจุลภาคแบบนี้"
+      },
+      {
+       "id": "ON3-S2-026",
+       "blank": 3,
+       "stem": "",
+       "options": [
+        "because",
+        "or",
+        "and",
+        "so"
+       ],
+       "answer": 1,
+       "skill": "connector",
+       "explanationTh": "\"wear closed shoes, or you will not be allowed\" หมายถึง ถ้าไม่ทำ จะเข้าครัวไม่ได้ จึงใช้ \"or\" (มิฉะนั้น) ส่วน \"and\" และ \"so\" ทำให้ความหมายกลับกันว่าการใส่รองเท้าทำให้เข้าครัวไม่ได้"
+      },
+      {
+       "id": "ON3-S2-027",
+       "blank": 4,
+       "stem": "",
+       "options": [
+        "fill in",
+        "fill up",
+        "give up",
+        "take off"
+       ],
+       "answer": 0,
+       "skill": "vocabulary",
+       "explanationTh": "การกรอกแบบฟอร์มใช้ phrasal verb \"fill in the form\" ส่วน \"fill up\" หมายถึงเติมให้เต็ม \"take off\" หมายถึงถอดออก และ \"give up\" หมายถึงยอมแพ้"
+      }
+     ]
+    },
+    {
+     "id": "ON3-S2-G10",
+     "type": "o3_review",
+     "instructionTh": "อ่านบทวิจารณ์ แล้วเลือกคำหรือวลีที่เหมาะสมที่สุดเติมในช่องว่าง",
+     "title": "Book review: Five-Ingredient Dinners",
+     "text": "Five-Ingredient Dinners is a cookbook for busy families ___1___ do not have much time to cook. The book, first ___2___ in 2026 by a former school cook, Malee Sornsri, has already become popular with teenagers. Every dish uses only five main ingredients, so shopping is quick and ___3___. My favourite is the ginger chicken with rice, which took me just twenty minutes. ___4___ recipes, the book also explains useful kitchen skills, such as how to cut an onion safely. The photos are bright and clear, and the book has a ___5___ cover that is easy to wipe clean. I would recommend it to any teenager who wants to start cooking at home.",
+     "items": [
+      {
+       "id": "ON3-S2-028",
+       "blank": 1,
+       "stem": "",
+       "options": [
+        "where",
+        "who",
+        "which",
+        "whose"
+       ],
+       "answer": 1,
+       "skill": "grammar",
+       "explanationTh": "คำนามข้างหน้าคือ \"families\" ซึ่งเป็นคน และตามด้วยกริยา \"do not have\" จึงใช้ \"who\" ส่วน \"which\" ใช้กับสิ่งของ และ \"whose\" ต้องตามด้วยคำนาม"
+      },
+      {
+       "id": "ON3-S2-029",
+       "blank": 2,
+       "stem": "",
+       "options": [
+        "publishing",
+        "to publish",
+        "publishes",
+        "published"
+       ],
+       "answer": 3,
+       "skill": "grammar",
+       "explanationTh": "หนังสือเป็นสิ่งที่ \"ถูกตีพิมพ์\" จึงใช้ past participle \"published\" (= which was first published) ส่วน \"publishing\" มีความหมายว่าหนังสือเป็นผู้ตีพิมพ์เอง"
+      },
+      {
+       "id": "ON3-S2-030",
+       "blank": 3,
+       "stem": "",
+       "options": [
+        "simplify",
+        "simple",
+        "simplicity",
+        "simply"
+       ],
+       "answer": 1,
+       "skill": "vocabulary",
+       "explanationTh": "\"quick and ___\" ต้องใช้คำคุณศัพท์คู่กับ \"quick\" หลัง verb to be จึงเป็น \"simple\" ส่วน \"simply\" เป็นคำกริยาวิเศษณ์ \"simplicity\" เป็นคำนาม และ \"simplify\" เป็นคำกริยา"
+      },
+      {
+       "id": "ON3-S2-031",
+       "blank": 4,
+       "stem": "",
+       "options": [
+        "Instead of",
+        "Because of",
+        "Except for",
+        "Besides"
+       ],
+       "answer": 3,
+       "skill": "connector",
+       "explanationTh": "มีคำว่า \"also\" แสดงว่าหนังสือมีทั้งสูตรอาหารและอธิบายทักษะเพิ่ม จึงใช้ \"Besides\" (นอกจาก...แล้ว) ส่วน \"Instead of\" แปลว่าแทนที่จะ และ \"Except for\" แปลว่ายกเว้น"
+      },
+      {
+       "id": "ON3-S2-032",
+       "blank": 5,
+       "stem": "",
+       "options": [
+        "green lovely plastic",
+        "plastic green lovely",
+        "lovely green plastic",
+        "lovely plastic green"
+       ],
+       "answer": 2,
+       "skill": "grammar",
+       "explanationTh": "ลำดับคำคุณศัพท์คือ ความคิดเห็น (lovely) – สี (green) – วัสดุ (plastic) จึงเป็น \"a lovely green plastic cover\" ลำดับอื่นผิดหลัก"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "review": {
+  "passed": true,
+  "method": "validator + independent blind-solve (AI reviewer ไม่เห็นเฉลย) — ยังไม่ได้ตรวจโดยครูผู้สอน · รูปแบบวิเคราะห์จากข้อสอบจริง O-NET ม.3 ปีการศึกษา 2559–2568 (ไม่ได้ใช้ตัวข้อสอบ)",
+  "date": "2026-12-03",
+  "rounds": 1,
+  "agree": 32,
+  "keyMatch": 32,
+  "total": 32
+ }
+}

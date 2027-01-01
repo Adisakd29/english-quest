@@ -1,0 +1,682 @@
+{
+ "exam": "onet3",
+ "setId": "ON3-S5",
+ "title": "O-NET ม.3 ชุดฝึกที่ 5",
+ "version": 1,
+ "original": true,
+ "level": 1,
+ "sections": [
+  {
+   "id": "listening_speaking",
+   "groups": [
+    {
+     "id": "ON3-S5-G01",
+     "type": "o3_conv",
+     "instructionTh": "อ่านสถานการณ์และบทสนทนา แล้วเลือกคำตอบที่เหมาะสมที่สุดเติมในช่องว่าง",
+     "title": "Two friends are talking during a morning run in the park.",
+     "dialogue": [
+      {
+       "speaker": "Nida",
+       "text": "Can we slow down a little? My legs feel like jelly."
+      },
+      {
+       "speaker": "Tom",
+       "text": "___1___ We've already run three kilometres. That's great for your first week."
+      },
+      {
+       "speaker": "Nida",
+       "text": "Really? I thought I was the slowest runner here."
+      },
+      {
+       "speaker": "Tom",
+       "text": "Everyone starts somewhere. ___2___"
+      },
+      {
+       "speaker": "Nida",
+       "text": "You're right. Last Monday I had to stop after just one kilometre."
+      },
+      {
+       "speaker": "Tom",
+       "text": "Exactly. Shall we walk for two minutes and then finish the last lap?"
+      },
+      {
+       "speaker": "Nida",
+       "text": "___3___ But promise you won't laugh if I finish last."
+      },
+      {
+       "speaker": "Tom",
+       "text": "Deal!"
+      }
+     ],
+     "items": [
+      {
+       "id": "ON3-S5-001",
+       "blank": 1,
+       "stem": "",
+       "options": [
+        "Hurry up. You're too slow.",
+        "Sure. You're doing really well.",
+        "I'm sorry to hear that.",
+        "Why are you always so lazy?"
+       ],
+       "answer": 1,
+       "skill": "functional_language",
+       "explanationTh": "ทอมตอบต่อว่า \"That's great for your first week.\" ซึ่งเป็นการชมและให้กำลังใจ จึงต้องเป็น \"Sure. You're doing really well.\" ส่วนตัวเลือกที่ต่อว่าหรือเร่งให้เร็วขึ้นขัดกับน้ำเสียงให้กำลังใจ และ \"I'm sorry to hear that.\" ใช้แสดงความเสียใจ ไม่เข้ากับสถานการณ์"
+      },
+      {
+       "id": "ON3-S5-002",
+       "blank": 2,
+       "stem": "",
+       "options": [
+        "Don't forget to bring water next time.",
+        "Maybe running just isn't for you.",
+        "Look how far you've come since last week.",
+        "You should run faster than everyone else."
+       ],
+       "answer": 2,
+       "skill": "social_response",
+       "explanationTh": "นิดาตอบว่า \"You're right. Last Monday I had to stop after just one kilometre.\" คือยอมรับว่าตัวเองพัฒนาขึ้นจากสัปดาห์ก่อน จึงต้องเป็น \"Look how far you've come since last week.\" ตัวเลือกอื่นไม่เชื่อมกับการเปรียบเทียบกับวันจันทร์ที่แล้ว"
+      },
+      {
+       "id": "ON3-S5-003",
+       "blank": 3,
+       "stem": "",
+       "options": [
+        "Sounds like a plan.",
+        "What a pity!",
+        "I'd rather not, thanks.",
+        "Never mind."
+       ],
+       "answer": 0,
+       "skill": "functional_language",
+       "explanationTh": "ทอมชวนเดินพักแล้ววิ่งต่อ นิดาตอบต่อว่า \"But promise you won't laugh...\" แสดงว่าเธอตกลง จึงต้องเป็น \"Sounds like a plan.\" ส่วน \"I'd rather not\" เป็นการปฏิเสธ และ \"What a pity!\" / \"Never mind.\" ไม่ใช่การตอบรับคำชวน"
+      }
+     ]
+    },
+    {
+     "id": "ON3-S5-G02",
+     "type": "o3_conv",
+     "instructionTh": "อ่านสถานการณ์และบทสนทนา แล้วเลือกคำตอบที่เหมาะสมที่สุดเติมในช่องว่าง",
+     "title": "A student phones a wildlife rescue centre about a young bird she has found.",
+     "dialogue": [
+      {
+       "speaker": "Ben",
+       "text": "Green Hill Wildlife Rescue, Ben speaking. How can I help?"
+      },
+      {
+       "speaker": "Ploy",
+       "text": "Hi. I found a small bird on the ground near my school. ___1___"
+      },
+      {
+       "speaker": "Ben",
+       "text": "Don't worry. Is it hurt, or does it just look very young?"
+      },
+      {
+       "speaker": "Ploy",
+       "text": "It has feathers, but it can't fly yet. It's hopping around under a tree."
+      },
+      {
+       "speaker": "Ben",
+       "text": "Then it's probably learning to fly, and its parents are nearby. ___2___"
+      },
+      {
+       "speaker": "Ploy",
+       "text": "Really? So I shouldn't take it home?"
+      },
+      {
+       "speaker": "Ben",
+       "text": "That's right. Just keep cats and dogs away. If it's still there tomorrow, call us again."
+      },
+      {
+       "speaker": "Ploy",
+       "text": "___3___ I'm glad I phoned first."
+      }
+     ],
+     "items": [
+      {
+       "id": "ON3-S5-004",
+       "blank": 1,
+       "stem": "",
+       "options": [
+        "Do you sell birds here?",
+        "It flew away a minute ago.",
+        "I'm not sure what to do.",
+        "I'd like to buy some bird food."
+       ],
+       "answer": 2,
+       "skill": "functional_language",
+       "explanationTh": "เบนตอบว่า \"Don't worry.\" แสดงว่าพลอยกำลังกังวลและไม่รู้จะทำอย่างไร จึงตอบ \"I'm not sure what to do.\" ส่วน \"It flew away\" ขัดกับที่ต่อมาเธอยังเห็นนกกระโดดอยู่ และการซื้ออาหารนกหรือถามว่าขายนกไหมไม่ตรงกับการโทรขอความช่วยเหลือ"
+      },
+      {
+       "id": "ON3-S5-005",
+       "blank": 2,
+       "stem": "",
+       "options": [
+        "Try to teach it how to fly.",
+        "Please put it in a box and feed it.",
+        "Take it home and keep it warm.",
+        "The best thing is to leave it alone."
+       ],
+       "answer": 3,
+       "skill": "social_response",
+       "explanationTh": "พลอยถามกลับว่า \"So I shouldn't take it home?\" และเบนยืนยันว่า \"That's right.\" แปลว่าคำแนะนำคือปล่อยนกไว้ที่เดิม จึงตอบ \"The best thing is to leave it alone.\" ส่วนการใส่กล่อง พากลับบ้าน หรือสอนบิน ล้วนขัดกับคำแนะนำนี้"
+      },
+      {
+       "id": "ON3-S5-006",
+       "blank": 3,
+       "stem": "",
+       "options": [
+        "Thanks, that's really helpful.",
+        "That's too bad.",
+        "Take care of yourself.",
+        "Sorry, I didn't catch that."
+       ],
+       "answer": 0,
+       "skill": "social_response",
+       "explanationTh": "พลอยพูดต่อว่า \"I'm glad I phoned first.\" แสดงว่าเธอพอใจกับคำแนะนำ จึงต้องขอบคุณด้วย \"Thanks, that's really helpful.\" ส่วน \"Sorry, I didn't catch that.\" แปลว่าฟังไม่ทัน และ \"That's too bad.\" แสดงความเสียใจ ไม่เข้ากับบริบท"
+      }
+     ]
+    },
+    {
+     "id": "ON3-S5-G03",
+     "type": "o3_conv",
+     "instructionTh": "อ่านสถานการณ์และบทสนทนา แล้วเลือกคำตอบที่เหมาะสมที่สุดเติมในช่องว่าง",
+     "title": "Two classmates are talking about the school library's reading challenge.",
+     "dialogue": [
+      {
+       "speaker": "Arm",
+       "text": "Have you signed up for the library's Read-a-Thon yet?"
+      },
+      {
+       "speaker": "Jane",
+       "text": "Not yet. ___1___"
+      },
+      {
+       "speaker": "Arm",
+       "text": "You read as many books as you can in one month. The class that reads the most pages wins a picnic."
+      },
+      {
+       "speaker": "Jane",
+       "text": "A picnic? ___2___ But I'm a really slow reader."
+      },
+      {
+       "speaker": "Arm",
+       "text": "It doesn't matter. Short books count, and comics count too."
+      },
+      {
+       "speaker": "Jane",
+       "text": "Comics? ___3___ I've got a whole shelf of them at home!"
+      },
+      {
+       "speaker": "Arm",
+       "text": "Great! Let's go and sign up at lunchtime."
+      }
+     ],
+     "items": [
+      {
+       "id": "ON3-S5-007",
+       "blank": 1,
+       "stem": "",
+       "options": [
+        "I've won it twice before.",
+        "When did it finish?",
+        "What do we have to do?",
+        "Where did you buy it?"
+       ],
+       "answer": 2,
+       "skill": "functional_language",
+       "explanationTh": "อาร์มตอบด้วยการอธิบายกติกา \"You read as many books as you can in one month.\" แสดงว่าเจนถามว่าต้องทำอะไรบ้าง ส่วน \"When did it finish?\" ขัดกับที่ยังสมัครได้ และ \"I've won it twice before.\" ไม่ทำให้อาร์มต้องอธิบายกติกา"
+      },
+      {
+       "id": "ON3-S5-008",
+       "blank": 2,
+       "stem": "",
+       "options": [
+        "I'm afraid I can't swim.",
+        "That's a terrible idea.",
+        "It's not my cup of tea.",
+        "That sounds like fun."
+       ],
+       "answer": 3,
+       "skill": "social_response",
+       "explanationTh": "เจนพูดต่อว่า \"But I'm a really slow reader.\" คำว่า But แสดงความขัดแย้งกับสิ่งที่พูดก่อนหน้า ซึ่งต้องเป็นความรู้สึกด้านบวก คือ \"That sounds like fun.\" ส่วนสองตัวเลือกที่เป็นความเห็นด้านลบใช้ But ต่อไม่ได้ และเรื่องว่ายน้ำไม่เกี่ยวข้อง"
+      },
+      {
+       "id": "ON3-S5-009",
+       "blank": 3,
+       "stem": "",
+       "options": [
+        "Now that's good news!",
+        "I'd rather not say.",
+        "What a shame!",
+        "I can't stand them."
+       ],
+       "answer": 0,
+       "skill": "functional_language",
+       "explanationTh": "เจนบอกว่า \"I've got a whole shelf of them at home!\" แสดงว่าดีใจที่การ์ตูนนับได้ จึงตอบ \"Now that's good news!\" ส่วน \"What a shame!\" แสดงความเสียดาย และ \"I can't stand them.\" แปลว่าเกลียด ขัดกับที่มีการ์ตูนเต็มชั้น"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "reading",
+   "groups": [
+    {
+     "id": "ON3-S5-G04",
+     "type": "o3_instructions",
+     "instructionTh": "อ่านขั้นตอนที่สลับลำดับกันอยู่ แล้วเลือกลำดับที่ถูกต้อง",
+     "title": "How to cover a library book with plastic",
+     "text": "Our school library asks volunteers to protect new books like this:\nA. Fold the extra plastic over the edges of the front and back covers.\nB. Wipe the book cover with a clean, dry cloth to remove any dust.\nC. Close the book and leave it under a pile of heavy books overnight.\nD. Cut around the book, leaving about five centimetres of extra plastic on every side.\nE. Open the book and lay it flat in the middle of the plastic sheet.\nF. Stick the folded plastic down with tape on the inside of the covers.",
+     "items": [
+      {
+       "id": "ON3-S5-010",
+       "stem": "What is the correct order of the steps?",
+       "options": [
+        "B – D – E – A – F – C",
+        "B – E – D – A – F – C",
+        "B – E – A – D – F – C",
+        "E – B – D – F – A – C"
+       ],
+       "answer": 1,
+       "skill": "coherence",
+       "explanationTh": "ต้องเช็ดปกก่อน (B) แล้ววางหนังสือบนแผ่นพลาสติก (E) จึงจะตัดรอบหนังสือได้ (D) จากนั้นพับส่วนเกิน (A) ติดเทป (F) และปิดหนังสือทับไว้ข้ามคืน (C) ลำดับอื่นผิดเพราะตัดก่อนวางหนังสือ หรือพับ/ติดเทปก่อนตัดหรือก่อนพับ"
+      }
+     ]
+    },
+    {
+     "id": "ON3-S5-G05",
+     "type": "o3_description",
+     "instructionTh": "อ่านคำบรรยาย แล้วเลือกสิ่งที่ตรงกับคำบรรยายมากที่สุด",
+     "text": "Our class water bottle is easy to recognise. It is made of light blue metal, not plastic, so it keeps water cold for hours. There is a black handle on the lid, which makes it easy to carry. On one side there is a narrow window, so you can see how much water is left, and next to the window are the times 9, 12, 3 and 6 to remind you to keep drinking.",
+     "items": [
+      {
+       "id": "ON3-S5-011",
+       "stem": "Which of the following is described above?",
+       "options": [
+        "a light blue metal bottle with a black handle on the lid and times beside a window",
+        "a light blue plastic bottle with a black handle on the lid and times beside a window",
+        "a light blue metal bottle with a black strap around it and times printed on the lid",
+        "a black metal bottle with a light blue handle on the lid and no window on the side"
+       ],
+       "answer": 0,
+       "skill": "detail",
+       "explanationTh": "ข้อความบอกว่าขวดทำจาก \"light blue metal, not plastic\" มี \"a black handle on the lid\" และมีเวลาเขียนอยู่ข้างหน้าต่าง ตัวเลือกอื่นผิดเพราะเป็นพลาสติก มีสายคล้องแทนหูจับ หรือสลับสีและไม่มีหน้าต่าง"
+      }
+     ]
+    },
+    {
+     "id": "ON3-S5-G06",
+     "type": "o3_story",
+     "instructionTh": "อ่านเรื่องสั้น แล้วตอบคำถาม",
+     "title": "Wild Neighbours",
+     "text": "Kiet had one goal for the school holidays: to win the Riverside Photo Contest. The theme was \"Wild Neighbours\", and the first prize was a new camera. Every morning he sat quietly by the river behind his grandmother's house, waiting for the bright blue kingfisher that sometimes fished there.\n\nOn the last day before the deadline, he heard a strange squeaking sound. In the reeds, a young otter was caught in an old fishing net. It was tired and frightened. Kiet looked at his camera. The light was perfect, and this was the kind of picture everyone would love. But the otter was pulling harder and harder, and the net was getting tighter.\n\nKiet put the camera down and phoned his uncle, who worked at the national park. Together they cut the net carefully, and the otter slid back into the water and disappeared.\n\nThat evening Kiet felt miserable. \"I chose the otter,\" he told his grandmother, \"and now I have nothing to send.\"\n\nA week later, the results were announced, and Kiet's name was on the list after all. Without telling him, his uncle had taken a photo on his phone: a boy kneeling in the mud, gently holding the net while a small otter looked up at him. The judges called it \"the best kind of wild neighbour\".",
+     "items": [
+      {
+       "id": "ON3-S5-012",
+       "stem": "What do we learn about Kiet from the story?",
+       "options": [
+        "He had already photographed the kingfisher.",
+        "He cared more about the otter than about the prize.",
+        "He worked as a volunteer at the national park.",
+        "He did not want to enter the contest at first."
+       ],
+       "answer": 1,
+       "skill": "inference",
+       "explanationTh": "แม้แสงจะสวยและเป็นภาพที่ทุกคนจะชอบ แต่เกียรติ \"put the camera down\" แล้วช่วยนาก แสดงว่าเขาห่วงนากมากกว่ารางวัล ส่วนคนที่ทำงานอุทยานคือลุง เขายังไม่ได้ภาพนกกระเต็น และเขาตั้งใจชนะการประกวดตั้งแต่แรก"
+      },
+      {
+       "id": "ON3-S5-013",
+       "stem": "Which of the following is TRUE according to the story?",
+       "options": [
+        "Kiet sent a photo of the kingfisher to the contest.",
+        "Kiet's uncle took the photo that the judges liked.",
+        "The first prize in the contest was a new phone.",
+        "The otter was caught in a net near the school."
+       ],
+       "answer": 1,
+       "skill": "detail",
+       "explanationTh": "เรื่องบอกว่า \"his uncle had taken a photo on his phone\" และกรรมการชื่นชมภาพนั้น ส่วนนากติดอวนในแม่น้ำหลังบ้านยาย ไม่ใช่ใกล้โรงเรียน เกียรติไม่มีภาพส่ง และรางวัลที่หนึ่งคือกล้องถ่ายรูป"
+      },
+      {
+       "id": "ON3-S5-014",
+       "stem": "Why did Kiet feel miserable that evening?",
+       "options": [
+        "His camera had fallen into the river.",
+        "His uncle was angry that he touched the net.",
+        "The otter had bitten him during the rescue.",
+        "He thought he had lost his chance to win."
+       ],
+       "answer": 3,
+       "skill": "inference",
+       "explanationTh": "เกียรติพูดว่า \"now I have nothing to send\" คือคิดว่าไม่มีภาพส่งประกวดแล้ว จึงหมดโอกาสชนะ เรื่องไม่ได้พูดถึงการถูกนากกัด ลุงโกรธ หรือกล้องตกน้ำ"
+      },
+      {
+       "id": "ON3-S5-015",
+       "stem": "What is the best title for the story?",
+       "options": [
+        "The Picture Kiet Never Took",
+        "Grandmother's House by the River",
+        "An Otter Steals a Camera",
+        "How to Photograph a Kingfisher"
+       ],
+       "answer": 0,
+       "skill": "main_idea",
+       "explanationTh": "จุดเด่นของเรื่องคือภาพที่ชนะเป็นภาพที่ลุงถ่าย ไม่ใช่เกียรติถ่ายเอง ชื่อ \"The Picture Kiet Never Took\" จึงเหมาะที่สุด ส่วนชื่ออื่นเป็นเพียงรายละเอียดย่อยหรือไม่ตรงกับเนื้อเรื่อง"
+      }
+     ]
+    },
+    {
+     "id": "ON3-S5-G07",
+     "type": "o3_news",
+     "instructionTh": "อ่านข่าวและเอกสารประกอบ แล้วตอบคำถาม",
+     "title": "Book Bikes Roll into Klong Sai Villages",
+     "text": "BOOK BIKES ROLL INTO KLONG SAI VILLAGES\n\nKLONG SAI, 14 June — Children in six small villages outside the town of Klong Sai no longer need to travel 20 kilometres to borrow a book. Since last month, the Klong Sai Public Library has been sending three \"Book Bikes\" — tricycles with wooden boxes full of books — to the villages every week.\n\nThe idea came from librarian Wilai Sornchai. \"Many families here don't have a car, and the bus only comes twice a day,\" she said. \"If the children can't come to the library, the library should go to the children.\"\n\nEach bike carries about 150 books, from picture books to science magazines. Volunteers from Klong Sai Secondary School ride the bikes on Saturday mornings and read stories aloud at each village meeting hall.\n\nIn the first four weeks, the bikes lent out 1,240 books, almost twice as many as the library expected. \"My son used to say reading was boring,\" said parent Somchai Daeng. \"Now he waits at the gate every Saturday morning.\"\n\nThe library hopes to add two more bikes before the end of the rainy season, so that it can also visit villages on the other side of the river.\n\nFact Sheet: Borrowing from a Book Bike\n• Who can borrow: anyone with a Klong Sai library card (free — ask a volunteer for a form)\n• How many: up to 3 books per person\n• How long: one week — return them when the bike comes back\n• Lost or damaged book? Tell a volunteer. No fines for children under 12.\n• Heavy rain: the visit moves to Sunday morning.",
+     "items": [
+      {
+       "id": "ON3-S5-016",
+       "stem": "What is the news report mainly about?",
+       "options": [
+        "A school that teaches children to ride tricycles",
+        "A library that takes books to village children by bike",
+        "A village that has built its own new library",
+        "A bus service that takes families to the library"
+       ],
+       "answer": 1,
+       "skill": "main_idea",
+       "explanationTh": "ข่าวเล่าว่าห้องสมุดคลองทรายส่ง \"Book Bikes\" นำหนังสือไปให้เด็กในหมู่บ้านทุกสัปดาห์ ตัวเลือกอื่นพูดถึงสิ่งที่ไม่มีในข่าว เช่น สอนขี่สามล้อ หมู่บ้านสร้างห้องสมุดเอง หรือบริการรถบัส"
+      },
+      {
+       "id": "ON3-S5-017",
+       "stem": "How is the fact sheet useful to someone who has just read the news?",
+       "options": [
+        "It shows which villages the bikes will visit next.",
+        "It explains the rules for borrowing from the bikes.",
+        "It lists the most popular books on the bikes.",
+        "It tells readers how to become a volunteer rider."
+       ],
+       "answer": 1,
+       "skill": "purpose_tone",
+       "explanationTh": "Fact Sheet บอกว่าใครยืมได้ ยืมได้กี่เล่ม นานเท่าไร และถ้าหนังสือหายต้องทำอย่างไร ซึ่งเป็นกติกาการยืม ไม่ได้บอกวิธีเป็นอาสาสมัคร รายชื่อหมู่บ้าน หรือหนังสือยอดนิยม"
+      },
+      {
+       "id": "ON3-S5-018",
+       "stem": "Which of the following is TRUE according to the news report?",
+       "options": [
+        "Children under 12 must pay for books they lose.",
+        "The bikes already visit villages across the river.",
+        "Each of the six villages now has its own Book Bike.",
+        "The bikes lent more books than the library had expected."
+       ],
+       "answer": 3,
+       "skill": "detail",
+       "explanationTh": "ข่าวบอกว่ายืมไป 1,240 เล่ม \"almost twice as many as the library expected\" ส่วนมีจักรยานเพียง 3 คันสำหรับ 6 หมู่บ้าน เด็กอายุต่ำกว่า 12 ไม่ต้องเสียค่าปรับ และหมู่บ้านอีกฝั่งแม่น้ำยังเป็นแผนในอนาคต"
+      },
+      {
+       "id": "ON3-S5-019",
+       "stem": "What can be inferred about Somchai Daeng's son?",
+       "options": [
+        "He lives on the other side of the river.",
+        "He rides one of the Book Bikes himself.",
+        "He prefers to read at the town library.",
+        "He has become more interested in reading."
+       ],
+       "answer": 3,
+       "skill": "inference",
+       "explanationTh": "พ่อบอกว่าลูก \"used to say reading was boring\" แต่ตอนนี้ \"waits at the gate every Saturday\" แสดงว่าสนใจการอ่านมากขึ้น ผู้ขี่จักรยานคืออาสาสมัครจากโรงเรียนมัธยม และหมู่บ้านอีกฝั่งแม่น้ำยังไม่ได้รับบริการ"
+      }
+     ]
+    },
+    {
+     "id": "ON3-S5-G08",
+     "type": "o3_feature",
+     "instructionTh": "อ่านบทความ แล้วตอบคำถาม",
+     "title": "Before Alarm Clocks",
+     "text": "Today, most of us wake up to a beeping phone. But how did people get up on time two hundred years ago, when clocks were expensive and few families owned one?\n\nIn the busy factory towns of nineteenth-century Britain, the answer was a person called a \"knocker-up\". Factory workers had to start very early, and arriving late could mean losing a whole day's pay. So, for a few coins a week, a knocker-up walked through the dark streets before sunrise and tapped on customers' bedroom windows with a long stick. Some used a small tube and blew dried peas at the glass instead. The knocker-up did not move on until someone came to the window.\n\nOf course, this raises a funny question: who woke up the knocker-up? Many of them simply slept during the day and worked all night.\n\nAs cheap alarm clocks became common in the early 1900s, fewer people needed the service, and by the middle of the century the job had almost disappeared.\n\nInterestingly, some people today are going back to an \"old\" idea. Instead of keeping a phone beside the bed, they buy a simple alarm clock and leave their phone in another room. They say it helps them stop scrolling late at night, so they fall asleep earlier and wake up feeling less tired.",
+     "items": [
+      {
+       "id": "ON3-S5-020",
+       "stem": "What is the passage mainly about?",
+       "options": [
+        "Why factory workers in Britain were often late",
+        "How people woke up on time before alarm clocks",
+        "How to choose a good alarm clock for today",
+        "The life story of one famous knocker-up"
+       ],
+       "answer": 1,
+       "skill": "main_idea",
+       "explanationTh": "บทความเล่าว่าเมื่อนาฬิกายังแพง คนจ้าง \"knocker-up\" มาปลุก และอาชีพนี้หายไปเมื่อมีนาฬิกาปลุกราคาถูก จึงเป็นเรื่องวิธีตื่นให้ทันเวลาก่อนมีนาฬิกาปลุก ไม่ได้บอกว่าคนงานมาสายบ่อย ไม่ได้แนะนำวิธีเลือกนาฬิกา และไม่ได้เล่าชีวิตของคนใดคนหนึ่ง"
+      },
+      {
+       "id": "ON3-S5-021",
+       "stem": "Why does the writer mention dried peas?",
+       "options": [
+        "To show another way knocker-ups woke people",
+        "To show that knocker-ups broke many windows",
+        "To describe what workers ate for breakfast",
+        "To explain how knocker-ups were paid"
+       ],
+       "answer": 0,
+       "skill": "purpose_tone",
+       "explanationTh": "ประโยค \"Some used a small tube and blew dried peas at the glass instead\" ใช้คำว่า instead แสดงว่าเป็นอีกวิธีหนึ่งในการปลุกแทนการใช้ไม้ยาว ไม่เกี่ยวกับอาหารเช้า ค่าจ้าง หรือการทำกระจกแตก"
+      },
+      {
+       "id": "ON3-S5-022",
+       "stem": "Which of the following is TRUE according to the passage?",
+       "options": [
+        "Knocker-ups left right after tapping.",
+        "The job grew popular after the early 1900s.",
+        "Many knocker-ups slept during the day.",
+        "Most families in the 1800s owned a clock."
+       ],
+       "answer": 2,
+       "skill": "detail",
+       "explanationTh": "บทความบอกว่า \"Many of them simply slept during the day and worked all night.\" ส่วนคนปลุกจะไม่ไปจนกว่ามีคนมาที่หน้าต่าง ครอบครัวส่วนน้อยมีนาฬิกา และอาชีพนี้ลดลงหลังต้นทศวรรษ 1900"
+      },
+      {
+       "id": "ON3-S5-023",
+       "stem": "Which question can be answered from the passage?",
+       "options": [
+        "How many knocker-ups worked in each town?",
+        "What was the name of the first knocker-up?",
+        "How much did an alarm clock cost in 1900?",
+        "Why did factory workers need to arrive on time?"
+       ],
+       "answer": 3,
+       "skill": "detail",
+       "explanationTh": "บทความตอบได้ว่าคนงานต้องตรงเวลาเพราะ \"arriving late could mean losing a whole day's pay\" ส่วนราคานาฬิกา ชื่อคนปลุกคนแรก และจำนวนคนปลุกในแต่ละเมืองไม่มีในบทความ"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "writing",
+   "groups": [
+    {
+     "id": "ON3-S5-G09",
+     "type": "o3_text_completion",
+     "instructionTh": "อ่านข้อความ (และตาราง) แล้วเลือกคำตอบที่เหมาะสมที่สุดเติมในช่องว่าง",
+     "title": "The 'Move More' month",
+     "text": "The table shows how many minutes of exercise Grade 9 students did each week before and after the school's \"Move More\" month in July. In July, every class except 9/4 ___1___ more exercise than in June. Class 9/3 made the biggest change: its time went up ___2___ 60 to 160 minutes a week. ___3___ class 9/2 started with the most exercise, it finished behind both 9/1 and 9/3. The teachers believe that the more fun the activities are, ___4___ students will join in, so next term they plan to start dance and badminton clubs.",
+     "table": {
+      "caption": "Minutes of exercise per week — Grade 9 classes, Phrae Witthaya School",
+      "columns": [
+       "Class",
+       "June (before)",
+       "July (after)"
+      ],
+      "rows": [
+       [
+        "9/1",
+        "90",
+        "150"
+       ],
+       [
+        "9/2",
+        "120",
+        "135"
+       ],
+       [
+        "9/3",
+        "60",
+        "160"
+       ],
+       [
+        "9/4",
+        "100",
+        "100"
+       ]
+      ]
+     },
+     "items": [
+      {
+       "id": "ON3-S5-024",
+       "blank": 1,
+       "stem": "",
+       "options": [
+        "does",
+        "did",
+        "doing",
+        "will do"
+       ],
+       "answer": 1,
+       "skill": "grammar",
+       "explanationTh": "ข้อความพูดถึงเดือนกรกฎาคมที่ผ่านไปแล้ว (\"In July\") จึงใช้ Past Simple \"did\" ส่วน does เป็นปัจจุบัน doing ใช้เป็นกริยาแท้ไม่ได้ และ will do เป็นอนาคต"
+      },
+      {
+       "id": "ON3-S5-025",
+       "blank": 2,
+       "stem": "",
+       "options": [
+        "at",
+        "since",
+        "by",
+        "from"
+       ],
+       "answer": 3,
+       "skill": "grammar",
+       "explanationTh": "โครงสร้าง \"go up from ... to ...\" ใช้บอกค่าเริ่มต้นและค่าสุดท้าย (จาก 60 เป็น 160) จึงใช้ from ส่วน by ใช้บอกจำนวนที่เพิ่ม at และ since ไม่ใช้คู่กับ to ในความหมายนี้"
+      },
+      {
+       "id": "ON3-S5-026",
+       "blank": 3,
+       "stem": "",
+       "options": [
+        "So",
+        "Because",
+        "Although",
+        "Unless"
+       ],
+       "answer": 2,
+       "skill": "connector",
+       "explanationTh": "ห้อง 9/2 เริ่มต้นออกกำลังกายมากที่สุด (120) แต่จบหลังห้อง 9/1 (150) และ 9/3 (160) สองส่วนนี้ขัดแย้งกัน จึงใช้ Although ส่วน Because ใช้บอกเหตุผล Unless แปลว่า \"ถ้าไม่\" และ So ไม่ขึ้นต้นอนุประโยคแบบนี้"
+      },
+      {
+       "id": "ON3-S5-027",
+       "blank": 4,
+       "stem": "",
+       "options": [
+        "the more",
+        "the most",
+        "more",
+        "much more"
+       ],
+       "answer": 0,
+       "skill": "grammar",
+       "explanationTh": "โครงสร้าง \"the more ..., the more ...\" แปลว่า \"ยิ่ง...ยิ่ง...\" ต้องมี the ทั้งสองส่วน ประโยคแรกคือ \"the more fun the activities are\" จึงต้องตามด้วย \"the more students will join in\""
+      }
+     ]
+    },
+    {
+     "id": "ON3-S5-G10",
+     "type": "o3_review",
+     "instructionTh": "อ่านบทวิจารณ์ แล้วเลือกคำตอบที่เหมาะสมที่สุดเติมในช่องว่าง",
+     "title": "Book Review: The Salt Road Riddle",
+     "text": "If you enjoy mysteries, The Salt Road Riddle, ___1___ last month by Riverbend Books, is a book you will not want to put down. It tells the story of Dao, a thirteen-year-old girl ___2___ grandfather leaves her an old map with a strange message on the back. With her best friend, Dao follows the map along an ancient salt road, solving one clue after another.\n\nThe puzzles are clever, and the ending is truly ___3___ — I didn't guess it at all! ___4___, the middle of the book is a little slow, with too many long descriptions of the countryside.\n\nOverall, it is ___5___ that I would happily recommend to readers aged 12 and up. Four stars out of five.",
+     "items": [
+      {
+       "id": "ON3-S5-028",
+       "blank": 1,
+       "stem": "",
+       "options": [
+        "publishing",
+        "to publish",
+        "published",
+        "publish"
+       ],
+       "answer": 2,
+       "skill": "grammar",
+       "explanationTh": "หนังสือ \"ถูกตีพิมพ์\" โดยสำนักพิมพ์ จึงใช้ Past Participle \"published\" ในความหมายถูกกระทำ (ย่อมาจาก which was published) รูป -ing, to + V และ V1 ไม่ให้ความหมายถูกกระทำ"
+      },
+      {
+       "id": "ON3-S5-029",
+       "blank": 2,
+       "stem": "",
+       "options": [
+        "which",
+        "where",
+        "whose",
+        "who"
+       ],
+       "answer": 2,
+       "skill": "grammar",
+       "explanationTh": "ช่องว่างอยู่หน้าคำนาม grandfather และแสดงความเป็นเจ้าของ (ปู่ของเด็กหญิง) จึงใช้ whose ส่วน who และ which ต้องตามด้วยกริยาหรือประธาน และ where ใช้กับสถานที่"
+      },
+      {
+       "id": "ON3-S5-030",
+       "blank": 3,
+       "stem": "",
+       "options": [
+        "surprised",
+        "surprisingly",
+        "surprise",
+        "surprising"
+       ],
+       "answer": 3,
+       "skill": "vocabulary",
+       "explanationTh": "ตอนจบ \"ทำให้ประหลาดใจ\" จึงใช้คุณศัพท์ -ing \"surprising\" ส่วน surprised ใช้กับคนที่รู้สึกประหลาดใจ surprise เป็นคำนาม/กริยา และ surprisingly เป็นคำวิเศษณ์ซึ่งตามหลัง is ลำพังไม่ได้"
+      },
+      {
+       "id": "ON3-S5-031",
+       "blank": 4,
+       "stem": "",
+       "options": [
+        "For example",
+        "As a result",
+        "However",
+        "Because"
+       ],
+       "answer": 2,
+       "skill": "connector",
+       "explanationTh": "ก่อนหน้าเป็นคำชม (ปริศนาฉลาด ตอนจบน่าประหลาดใจ) ส่วนประโยคนี้เป็นข้อติ (ช่วงกลางเรื่องช้า) จึงใช้ However แสดงความขัดแย้ง ส่วน For example และ As a result ไม่ได้แสดงความขัดแย้ง และ Because ต้องตามด้วยเหตุผล"
+      },
+      {
+       "id": "ON3-S5-032",
+       "blank": 5,
+       "stem": "",
+       "options": [
+        "an exciting short adventure story",
+        "a short exciting story adventure",
+        "an adventure exciting short story",
+        "a story short exciting adventure"
+       ],
+       "answer": 0,
+       "skill": "grammar",
+       "explanationTh": "ลำดับคุณศัพท์ในภาษาอังกฤษคือ ความคิดเห็น (exciting) + ขนาด (short) + คำนามขยาย (adventure) + คำนามหลัก (story) จึงเป็น \"an exciting short adventure story\" ตัวเลือกอื่นเรียงคำผิดลำดับ"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "review": {
+  "passed": true,
+  "method": "validator + independent blind-solve (AI reviewer ไม่เห็นเฉลย) — ยังไม่ได้ตรวจโดยครูผู้สอน · รูปแบบวิเคราะห์จากข้อสอบจริง O-NET ม.3 ปีการศึกษา 2559–2568 (ไม่ได้ใช้ตัวข้อสอบ)",
+  "date": "2026-12-03",
+  "rounds": 1,
+  "agree": 32,
+  "keyMatch": 32,
+  "total": 32
+ }
+}

@@ -1,0 +1,688 @@
+{
+ "exam": "onet3",
+ "setId": "ON3-S3",
+ "title": "O-NET ม.3 ชุดฝึกที่ 3",
+ "version": 1,
+ "original": true,
+ "level": 1,
+ "sections": [
+  {
+   "id": "listening_speaking",
+   "groups": [
+    {
+     "id": "ON3-S3-G01",
+     "type": "o3_conv",
+     "instructionTh": "อ่านสถานการณ์และบทสนทนา แล้วเลือกคำตอบที่เหมาะสมที่สุดเติมในช่องว่าง",
+     "title": "Two classmates are talking about the relay race for sports day.",
+     "dialogue": [
+      {
+       "speaker": "Fah",
+       "text": "Our class still needs one more runner for the relay on sports day. ___1___"
+      },
+      {
+       "speaker": "Ton",
+       "text": "Me? I'm not very fast, but I'll give it a try."
+      },
+      {
+       "speaker": "Fah",
+       "text": "Great! Practice is at four o'clock every day this week."
+      },
+      {
+       "speaker": "Ton",
+       "text": "Oh, I have extra maths classes on Tuesday and Thursday. ___2___"
+      },
+      {
+       "speaker": "Fah",
+       "text": "No problem. Just come on the other days, then."
+      },
+      {
+       "speaker": "Ton",
+       "text": "Thanks. I'm a bit worried that I'll drop the baton, though."
+      },
+      {
+       "speaker": "Fah",
+       "text": "___3___ Everyone drops it at first. That's why we practise."
+      }
+     ],
+     "items": [
+      {
+       "id": "ON3-S3-001",
+       "blank": 1,
+       "stem": "",
+       "options": [
+        "Who won the race last year?",
+        "Can you lend me your shoes?",
+        "How long is the race?",
+        "Why don't you join us?"
+       ],
+       "answer": 3,
+       "skill": "functional_language",
+       "explanationTh": "ต้นแอบตอบว่า “Me? … I'll give it a try.” แสดงว่าฟ้าเพิ่งชวนให้เขามาวิ่ง จึงต้องเป็นประโยคชักชวน “Why don't you join us?” ตัวเลือกอื่นเป็นคำถามที่ไม่ได้ชวน ต้นจึงตอบ “Me?” ไม่ได้"
+      },
+      {
+       "id": "ON3-S3-002",
+       "blank": 2,
+       "stem": "",
+       "options": [
+        "Is it OK if I miss those two days?",
+        "Could you help me with maths?",
+        "I'll be there every day, I promise.",
+        "Can I come on those days instead?"
+       ],
+       "answer": 0,
+       "skill": "functional_language",
+       "explanationTh": "ต้นติดเรียนพิเศษวันอังคารและพฤหัสฯ จึงขออนุญาตขาดซ้อมสองวันนั้น และฟ้าตอบว่า “No problem. Just come on the other days” ส่วนการสัญญาว่าจะมาทุกวันหรือขอมาวันที่ติดเรียนขัดกับเนื้อความ"
+      },
+      {
+       "id": "ON3-S3-003",
+       "blank": 3,
+       "stem": "",
+       "options": [
+        "Don't worry about that.",
+        "What a great idea!",
+        "Yes, you should be.",
+        "Congratulations!"
+       ],
+       "answer": 0,
+       "skill": "social_response",
+       "explanationTh": "ต้นกังวลว่าจะทำไม้ส่งตกหล่น ฟ้าจึงปลอบใจว่า “Don't worry about that.” แล้วบอกว่าทุกคนก็ทำหล่นตอนแรก ส่วน “Yes, you should be.” ขัดกับประโยคปลอบที่ตามมา และการแสดงความยินดีไม่เข้ากับสถานการณ์"
+      }
+     ]
+    },
+    {
+     "id": "ON3-S3-G02",
+     "type": "o3_conv",
+     "instructionTh": "อ่านสถานการณ์และบทสนทนา แล้วเลือกคำตอบที่เหมาะสมที่สุดเติมในช่องว่าง",
+     "title": "A Thai student and an exchange student from Finland are talking about the weather in Bangkok.",
+     "dialogue": [
+      {
+       "speaker": "Lena",
+       "text": "Wow, it's so hot today! Is it always like this in April?"
+      },
+      {
+       "speaker": "Nan",
+       "text": "___1___ April is usually the hottest month of the year here."
+      },
+      {
+       "speaker": "Lena",
+       "text": "In my hometown, it sometimes still snows in April. I can't believe I'm wearing shorts!"
+      },
+      {
+       "speaker": "Nan",
+       "text": "Just wait until the rainy season starts in June. It rains almost every afternoon."
+      },
+      {
+       "speaker": "Lena",
+       "text": "Really? ___2___ I didn't bring one from home."
+      },
+      {
+       "speaker": "Nan",
+       "text": "You can buy one at the shop near our school. They're quite cheap."
+      },
+      {
+       "speaker": "Lena",
+       "text": "Good. ___3___"
+      },
+      {
+       "speaker": "Nan",
+       "text": "Sure. I'll take you there after class."
+      }
+     ],
+     "items": [
+      {
+       "id": "ON3-S3-004",
+       "blank": 1,
+       "stem": "",
+       "options": [
+        "No, it's never hot.",
+        "I hope not.",
+        "I'm afraid so.",
+        "Not at all."
+       ],
+       "answer": 2,
+       "skill": "functional_language",
+       "explanationTh": "น่านตอบต่อว่า “April is usually the hottest month” แปลว่าใช่ เดือนเมษายนร้อนแบบนี้ตลอด จึงใช้ “I'm afraid so.” (เสียใจด้วยนะ ใช่แล้ว) ตัวเลือกอื่นเป็นการปฏิเสธ ซึ่งขัดกับประโยคที่ตามมา"
+      },
+      {
+       "id": "ON3-S3-005",
+       "blank": 2,
+       "stem": "",
+       "options": [
+        "Then I'll need some sunscreen.",
+        "Then I'll need a winter coat.",
+        "Then I'll need a fan.",
+        "Then I'll need a raincoat."
+       ],
+       "answer": 3,
+       "skill": "vocab_in_context",
+       "explanationTh": "น่านเพิ่งบอกว่าฤดูฝนฝนตกเกือบทุกบ่าย เลนาจึงต้องการเสื้อกันฝน (raincoat) และคำว่า “one” ในประโยคถัดไปหมายถึงเสื้อกันฝนตัวหนึ่ง ครีมกันแดด เสื้อกันหนาว และพัดลมไม่เกี่ยวกับฝน"
+      },
+      {
+       "id": "ON3-S3-006",
+       "blank": 3,
+       "stem": "",
+       "options": [
+        "Do you have a spare one?",
+        "What time does it close?",
+        "Could you show me where it is?",
+        "How much did yours cost?"
+       ],
+       "answer": 2,
+       "skill": "functional_language",
+       "explanationTh": "น่านตอบว่า “Sure. I'll take you there after class.” คือจะพาไปที่ร้าน จึงต้องเป็นการขอให้พาไปหรือบอกทางว่าร้านอยู่ที่ไหน ส่วนคำถามเรื่องราคาหรือเวลาปิดร้านตอบด้วยประโยคนี้ไม่ได้"
+      }
+     ]
+    },
+    {
+     "id": "ON3-S3-G03",
+     "type": "o3_conv",
+     "instructionTh": "อ่านสถานการณ์และบทสนทนา แล้วเลือกคำตอบที่เหมาะสมที่สุดเติมในช่องว่าง",
+     "title": "Three members of a village youth group are talking about their recycling project.",
+     "dialogue": [
+      {
+       "speaker": "Mek",
+       "text": "Guess what? We collected 60 kilos of plastic bottles this month!"
+      },
+      {
+       "speaker": "Joy",
+       "text": "___1___ That's twice as much as last month."
+      },
+      {
+       "speaker": "Bam",
+       "text": "Yes, but some people still throw food into the recycling bins. The bottles get dirty and smelly."
+      },
+      {
+       "speaker": "Mek",
+       "text": "Maybe we should make a poster to explain the rules."
+      },
+      {
+       "speaker": "Joy",
+       "text": "___2___ I can draw the pictures."
+      },
+      {
+       "speaker": "Bam",
+       "text": "And I can write the words in Thai and English. ___3___"
+      },
+      {
+       "speaker": "Mek",
+       "text": "Let's meet at the community hall on Saturday morning."
+      }
+     ],
+     "items": [
+      {
+       "id": "ON3-S3-007",
+       "blank": 1,
+       "stem": "",
+       "options": [
+        "What a pity!",
+        "I'm not so sure.",
+        "That's amazing!",
+        "That's not enough."
+       ],
+       "answer": 2,
+       "skill": "social_response",
+       "explanationTh": "จอยพูดต่อว่า “That's twice as much as last month.” (มากเป็นสองเท่าของเดือนที่แล้ว) จึงเป็นการชื่นชมว่า “That's amazing!” ส่วน “What a pity!” และ “That's not enough.” เป็นความรู้สึกด้านลบที่ขัดกับข้อมูล"
+      },
+      {
+       "id": "ON3-S3-008",
+       "blank": 2,
+       "stem": "",
+       "options": [
+        "Who told you that?",
+        "I'd rather not.",
+        "It's too late now.",
+        "That's a good idea."
+       ],
+       "answer": 3,
+       "skill": "functional_language",
+       "explanationTh": "จอยเสนอตัวว่า “I can draw the pictures.” แสดงว่าเห็นด้วยกับไอเดียทำโปสเตอร์ จึงตอบ “That's a good idea.” ส่วน “I'd rather not.” และ “It's too late now.” เป็นการปฏิเสธ ซึ่งขัดกับการอาสาวาดรูป"
+      },
+      {
+       "id": "ON3-S3-009",
+       "blank": 3,
+       "stem": "",
+       "options": [
+        "Where did you put it?",
+        "Why did you do that?",
+        "When shall we do it?",
+        "How much does it cost?"
+       ],
+       "answer": 2,
+       "skill": "functional_language",
+       "explanationTh": "เมฆตอบว่า “Let's meet … on Saturday morning.” เป็นการนัดวันเวลา คำถามก่อนหน้าจึงต้องถามว่าจะทำเมื่อไร “When shall we do it?” ตัวเลือกอื่นถามสถานที่เก็บ เหตุผล หรือราคา ซึ่งไม่ตรงกับคำตอบ"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "reading",
+   "groups": [
+    {
+     "id": "ON3-S3-G04",
+     "type": "o3_instructions",
+     "instructionTh": "อ่านขั้นตอนต่อไปนี้ แล้วเลือกลำดับขั้นตอนที่ถูกต้อง",
+     "title": "How to make a simple rain gauge",
+     "text": "You can measure how much rain falls at your home with an empty plastic bottle. Here are the steps, but they are in the wrong order.\nA. After it rains, hold a ruler against the bottle and measure the water level.\nB. Pour out the water so that the gauge is ready for the next rain.\nC. Cut an empty plastic bottle into two parts, about 10 cm from the top.\nD. Write the number and the date in your weather notebook.\nE. Turn the top part upside down and fit it into the bottom part like a funnel.\nF. Place your finished rain gauge outside in an open area, away from trees.",
+     "items": [
+      {
+       "id": "ON3-S3-010",
+       "stem": "What is the correct order of the steps?",
+       "options": [
+        "C – F – E – A – D – B",
+        "C – E – F – A – D – B",
+        "E – C – F – A – B – D",
+        "C – E – F – D – A – B"
+       ],
+       "answer": 1,
+       "skill": "coherence",
+       "explanationTh": "ต้องตัดขวดก่อน (C) แล้วกลับส่วนบนเป็นกรวย (E) จึงจะได้เครื่องวัดที่ “finished” ไปตั้งข้างนอก (F) เมื่อฝนตกจึงวัดระดับน้ำ (A) จดตัวเลข (D) แล้วเทน้ำทิ้ง (B) ลำดับอื่นจดตัวเลขก่อนวัด หรือตั้งเครื่องก่อนประกอบเสร็จ"
+      }
+     ]
+    },
+    {
+     "id": "ON3-S3-G05",
+     "type": "o3_description",
+     "instructionTh": "อ่านข้อความ แล้วเลือกสิ่งที่ตรงกับคำบรรยายมากที่สุด",
+     "text": "Every student who finishes a race at Ban Rim Khlong School's sports day gets one of these. It is made of light brown wood and cut into the shape of a star. It hangs on a green ribbon. In the middle, there is a small picture of a running shoe, and the words 'Sports Day 2026' go around the edge. The back is plain, so students can write their own names on it.",
+     "items": [
+      {
+       "id": "ON3-S3-011",
+       "stem": "Which of the following is described above?",
+       "options": [
+        "A round wooden medal on a green ribbon with a running shoe in the middle",
+        "A star-shaped metal medal on a green ribbon with a running shoe in the middle",
+        "A star-shaped wooden medal on a green ribbon with a running shoe in the middle",
+        "A star-shaped wooden medal on a blue ribbon with a football in the middle"
+       ],
+       "answer": 2,
+       "skill": "detail",
+       "explanationTh": "ข้อความบอกว่าทำจากไม้ (wood) รูปดาว (shape of a star) ห้อยริบบิ้นสีเขียว และมีรูปรองเท้าวิ่งตรงกลาง ตัวเลือกอื่นผิดเรื่องรูปทรง (round) วัสดุ (metal) หรือสีริบบิ้นและรูปตรงกลาง"
+      }
+     ]
+    },
+    {
+     "id": "ON3-S3-G06",
+     "type": "o3_story",
+     "instructionTh": "อ่านเรื่องต่อไปนี้ แล้วตอบคำถาม",
+     "title": "The Caller",
+     "text": "Every year, the biggest event at Ban Rim Khlong School's sports day is the tug-of-war. This year, Class 3/2 had Pete, the tallest and strongest boy in the school, so everyone expected them to win easily.\nDuring practice, however, something strange happened. Pete pulled so hard and so fast that the others could not follow him. Some pulled when he stopped, and some stopped when he pulled. They lost every practice match, even against the younger students.\nPete was angry. 'You're all too weak!' he shouted.\nInk, the smallest girl in the class, had not been chosen for the team. She had watched every practice from the side. On the last day, she walked over to the team. 'You're not too weak,' she said quietly. 'You just don't pull at the same time. Let me be your caller.'\nPete laughed, but the team had nothing to lose. Ink stood beside them and called, 'One, two, PULL! One, two, PULL!' For the first time, sixteen hands moved together.\nOn sports day, Class 3/2 met Class 3/5 in the final, a team full of football players. Class 3/5 was strong, but its members pulled at different times. After less than a minute, Class 3/2 won.\nLater, Pete gave his medal to Ink. 'You didn't touch the rope once,' he said, 'but you were the strongest one on our team.'",
+     "items": [
+      {
+       "id": "ON3-S3-012",
+       "stem": "Why did Class 3/2 lose their practice matches?",
+       "options": [
+        "Pete was not strong enough to help.",
+        "They did not pull at the same time.",
+        "Ink called out the wrong numbers.",
+        "They only practised against older students."
+       ],
+       "answer": 1,
+       "skill": "detail",
+       "explanationTh": "เรื่องบอกว่า “Some pulled when he stopped, and some stopped when he pulled.” และอิ๊งค์พูดว่า “You just don't pull at the same time.” ส่วนพีทแข็งแรงที่สุด ทีมแพ้แม้แต่รุ่นน้อง และอิ๊งค์ยังไม่ได้เป็นผู้ให้จังหวะตอนนั้น"
+      },
+      {
+       "id": "ON3-S3-013",
+       "stem": "Which of the following is TRUE according to the story?",
+       "options": [
+        "Ink was a member of the team from the start.",
+        "Class 3/2 lost the final match on sports day.",
+        "Pete wanted Ink to be the caller from the first day.",
+        "Class 3/5 had many football players on its team."
+       ],
+       "answer": 3,
+       "skill": "detail",
+       "explanationTh": "เรื่องบอกว่าห้อง 3/5 เป็น “a team full of football players” จึงถูก ส่วนอิ๊งค์ไม่ได้ถูกเลือกเข้าทีม พีทหัวเราะเยาะตอนเธออาสา และห้อง 3/2 ชนะในรอบชิง"
+      },
+      {
+       "id": "ON3-S3-014",
+       "stem": "Why did Ink offer to be the caller?",
+       "options": [
+        "She was angry that Pete had laughed at her.",
+        "She was too tired to pull the rope.",
+        "She wanted to win a medal for herself.",
+        "She saw that the team needed to pull together."
+       ],
+       "answer": 3,
+       "skill": "inference",
+       "explanationTh": "อิ๊งค์ดูการซ้อมทุกครั้งและเห็นว่าปัญหาคือทีมไม่ดึงพร้อมกัน จึงอาสาให้จังหวะ ส่วนพีทหัวเราะหลังจากเธออาสาแล้ว และเธอไม่ได้ต้องการเหรียญหรือเหนื่อยเกินไป"
+      },
+      {
+       "id": "ON3-S3-015",
+       "stem": "What is the best title for the story?",
+       "options": [
+        "The Tallest Boy in School",
+        "The Strongest Voice on the Team",
+        "Football Players Never Lose",
+        "A Long Rope for Class 3/5"
+       ],
+       "answer": 1,
+       "skill": "main_idea",
+       "explanationTh": "แก่นของเรื่องคือเสียงให้จังหวะของอิ๊งค์ทำให้ทีมชนะ และพีทบอกว่าเธอ “the strongest one on our team” ชื่อเรื่องอื่นเน้นตัวละครรองหรือขัดกับเรื่อง เพราะทีมนักฟุตบอลแพ้"
+      }
+     ]
+    },
+    {
+     "id": "ON3-S3-G07",
+     "type": "o3_news",
+     "instructionTh": "อ่านข่าวและเอกสารข้อเท็จจริง แล้วตอบคำถาม",
+     "title": "Village Turns Plastic into Park Benches",
+     "text": "BAN THUNG MAI — Visitors to Ban Thung Mai Community Park can now sit on twelve new benches. They look like wood, but each one is actually made from about 900 plastic bottles and bags collected by the village's young people.\nThe project began last June, when members of the Thung Mai Youth Club noticed that plastic waste was blocking the small canal behind the village school. During the rainy season, the blocked canal flooded two streets. 'We wanted to clean the canal, but we also wanted to stop the plastic from coming back,' said club leader Areeya Chanprasert, 15.\nThe club opened a 'Plastic Bank' at the village hall. Every Saturday, families bring clean plastic and receive points, which they can exchange for school notebooks or rice. In eight months, the Plastic Bank collected more than 2.4 tonnes of plastic.\nA recycling company in the nearby town turns the plastic into boards, and the youth club builds the benches with help from two local carpenters. Next year, the club plans to use the boards to build a reading corner for the village school.\n\nFact Sheet: Thung Mai Plastic Bank\n• Open: Saturdays, 8.00–11.00 a.m., Village Hall\n• Accepted: plastic bottles, bottle caps, clean plastic bags\n• Not accepted: dirty or wet plastic, foam boxes\n• 1 kg of clean plastic = 2 points\n• 10 points = 1 notebook OR 1 kg of rice",
+     "items": [
+      {
+       "id": "ON3-S3-016",
+       "stem": "What is the news report mainly about?",
+       "options": [
+        "Young villagers turning plastic waste into benches",
+        "A canal that flooded two streets in a village",
+        "A company that buys plastic from local families",
+        "A new reading corner built for a village school"
+       ],
+       "answer": 0,
+       "skill": "main_idea",
+       "explanationTh": "ข่าวทั้งเรื่องเล่าว่าเยาวชนในหมู่บ้านเก็บพลาสติกมาทำเป็นม้านั่ง คลองที่น้ำท่วมเป็นแค่สาเหตุที่เริ่มโครงการ บริษัทไม่ได้ซื้อพลาสติกจากชาวบ้าน และมุมอ่านหนังสือเป็นแผนในปีหน้า"
+      },
+      {
+       "id": "ON3-S3-017",
+       "stem": "In what way does the fact sheet help readers of the news report?",
+       "options": [
+        "It tells them what kind of plastic they can bring.",
+        "It gives the names of all the club members.",
+        "It explains how the benches are built.",
+        "It shows how much plastic the club has collected."
+       ],
+       "answer": 0,
+       "skill": "purpose_tone",
+       "explanationTh": "Fact Sheet บอกเวลาเปิด ประเภทพลาสติกที่รับ (Accepted) และไม่รับ (Not accepted) และอัตราแลกแต้ม จึงช่วยให้รู้ว่าควรนำพลาสติกแบบไหนมา ส่วนวิธีทำม้านั่งและปริมาณที่เก็บได้อยู่ในข่าว ไม่ใช่ใน Fact Sheet"
+      },
+      {
+       "id": "ON3-S3-018",
+       "stem": "Which of the following is TRUE?",
+       "options": [
+        "The Plastic Bank is open every day of the week.",
+        "Families receive money for their plastic bottles.",
+        "The blocked canal caused flooding in the village.",
+        "The benches are made from wood found in the canal."
+       ],
+       "answer": 2,
+       "skill": "detail",
+       "explanationTh": "ข่าวบอกว่า “the blocked canal flooded two streets” จึงถูก ส่วนม้านั่งทำจากพลาสติกที่ดูเหมือนไม้ ธนาคารพลาสติกเปิดเฉพาะวันเสาร์ และครอบครัวได้แต้มแลกสมุดหรือข้าว ไม่ใช่เงิน"
+      },
+      {
+       "id": "ON3-S3-019",
+       "stem": "A family brings 5 kg of clean plastic bottles to the Plastic Bank. What can they get?",
+       "options": [
+        "Ten notebooks",
+        "One kilo of rice",
+        "Two notebooks",
+        "Five kilos of rice"
+       ],
+       "answer": 1,
+       "skill": "data_reading",
+       "explanationTh": "พลาสติกสะอาด 1 กก. = 2 แต้ม ดังนั้น 5 กก. = 10 แต้ม ซึ่งแลกได้สมุด 1 เล่ม หรือข้าว 1 กก. (OR) จึงได้ข้าว 1 กิโล ตัวเลือกอื่นให้ของมากเกินกว่าแต้มที่มี"
+      }
+     ]
+    },
+    {
+     "id": "ON3-S3-G08",
+     "type": "o3_feature",
+     "instructionTh": "อ่านบทความต่อไปนี้ แล้วตอบคำถาม",
+     "title": "Three Seasons, Two Winds",
+     "text": "Visitors from Europe or Japan often expect four seasons, but most of Thailand has only three: a hot season, a rainy season and a cool season. The secret behind these seasons is not the sun alone. It is the wind.\nFrom about mid-May to October, a wind called the southwest monsoon blows across the Indian Ocean towards Thailand. Because it travels over warm sea water for thousands of kilometres, it picks up a lot of moisture. When this wet air reaches land and rises, it forms heavy clouds, and the rainy season begins. Many farmers plant their rice at this time so that the young plants get plenty of water.\nAround November, the wind changes direction. The northeast monsoon brings cool, dry air from mainland China. Mornings in the North and Northeast can drop below 15°C, and people take out jackets they have not worn all year. Bangkok also feels cooler, but usually only for a few weeks.\nBetween these two winds, from March to May, there is little wind to bring rain or cool air, and the sun is almost directly overhead. Temperatures often rise above 35°C. This is the hot season.\nThe South is a little different. Because it lies between two seas, it gets rain from both monsoons, and some areas have their heaviest rain in November and December.",
+     "items": [
+      {
+       "id": "ON3-S3-020",
+       "stem": "What is the passage mainly about?",
+       "options": [
+        "Why farmers plant rice in the rainy season",
+        "How two winds create Thailand's seasons",
+        "How to stay cool during the hot season",
+        "Why the South of Thailand gets more rain"
+       ],
+       "answer": 1,
+       "skill": "main_idea",
+       "explanationTh": "บทความบอกตั้งแต่ต้นว่า “The secret behind these seasons … is the wind.” แล้วอธิบายลมมรสุมสองทิศที่ทำให้เกิดฤดูต่าง ๆ ตัวเลือกอื่นเป็นเพียงรายละเอียดย่อยหรือไม่ได้กล่าวถึง"
+      },
+      {
+       "id": "ON3-S3-021",
+       "stem": "Why does the writer mention 'jackets they have not worn all year'?",
+       "options": [
+        "To explain why people travel to the North",
+        "To suggest that jackets are cheap in November",
+        "To show how cool the weather becomes",
+        "To describe what farmers wear in the fields"
+       ],
+       "answer": 2,
+       "skill": "purpose_tone",
+       "explanationTh": "ผู้เขียนพูดถึงเสื้อแจ็กเก็ตที่ไม่ได้ใส่มาทั้งปีหลังจากบอกว่าอุณหภูมิตอนเช้าลดลงต่ำกว่า 15°C เพื่อแสดงว่าอากาศเย็นลงจริง ๆ บทความไม่ได้พูดถึงราคา การท่องเที่ยว หรือเครื่องแต่งกายของชาวนา"
+      },
+      {
+       "id": "ON3-S3-022",
+       "stem": "Which of the following is TRUE according to the passage?",
+       "options": [
+        "Bangkok is cool for the whole of the cool season.",
+        "The southwest monsoon picks up moisture over the sea.",
+        "The hot season comes right after the rainy season.",
+        "The southwest monsoon brings cool, dry air."
+       ],
+       "answer": 1,
+       "skill": "detail",
+       "explanationTh": "บทความบอกว่ามรสุมตะวันตกเฉียงใต้ผ่านทะเลอุ่นจึง “picks up a lot of moisture” ส่วนลมเย็นและแห้งมาจากมรสุมตะวันออกเฉียงเหนือ กรุงเทพฯ เย็นแค่ไม่กี่สัปดาห์ และหลังฤดูฝนคือฤดูหนาว ไม่ใช่ฤดูร้อน"
+      },
+      {
+       "id": "ON3-S3-023",
+       "stem": "Which question can be answered from the passage?",
+       "options": [
+        "Where does the cool-season wind come from?",
+        "How much rain falls in Bangkok each year?",
+        "When do farmers harvest their rice?",
+        "Why do people in Japan enjoy four seasons?"
+       ],
+       "answer": 0,
+       "skill": "detail",
+       "explanationTh": "บทความบอกว่ามรสุมตะวันออกเฉียงเหนือนำอากาศเย็นมาจาก “mainland China” จึงตอบได้ ส่วนปริมาณฝนในกรุงเทพฯ เวลาเก็บเกี่ยวข้าว และเหตุผลเรื่องญี่ปุ่นไม่มีในบทความ (มีแต่เวลาปลูกข้าว)"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "writing",
+   "groups": [
+    {
+     "id": "ON3-S3-G09",
+     "type": "o3_text_completion",
+     "instructionTh": "อ่านตารางและข้อความ แล้วเลือกคำที่เหมาะสมที่สุดเติมในช่องว่าง",
+     "title": "Sports Day Results",
+     "table": {
+      "caption": "Ban Rim Khlong School Sports Day: Points by Colour Team",
+      "columns": [
+       "Team",
+       "Running",
+       "Games",
+       "Cheering",
+       "Total"
+      ],
+      "rows": [
+       [
+        "Red",
+        "40",
+        "25",
+        "20",
+        "85"
+       ],
+       [
+        "Blue",
+        "35",
+        "30",
+        "30",
+        "95"
+       ],
+       [
+        "Yellow",
+        "45",
+        "20",
+        "15",
+        "80"
+       ],
+       [
+        "Green",
+        "30",
+        "35",
+        "25",
+        "90"
+       ]
+      ]
+     },
+     "text": "The table shows the points that each colour team ___1___ at our school's sports day last Friday. The Blue Team took home the trophy with 95 points, ___2___ it did not get the highest score in running. The Yellow Team was the best at running, but it finished in ___3___ place overall. The Green Team scored ___4___ points in games than any other team. Well done to every student who took part, and thank you to all the parents who came to cheer!",
+     "items": [
+      {
+       "id": "ON3-S3-024",
+       "blank": 1,
+       "stem": "",
+       "options": [
+        "won",
+        "wins",
+        "will win",
+        "has won"
+       ],
+       "answer": 0,
+       "skill": "grammar",
+       "explanationTh": "มีคำบอกเวลาในอดีต “last Friday” จึงใช้ Past Simple “won” ส่วน has won ใช้กับคำบอกเวลาในอดีตที่ระบุแน่นอนไม่ได้ และ wins/will win เป็นปัจจุบันและอนาคต"
+      },
+      {
+       "id": "ON3-S3-025",
+       "blank": 2,
+       "stem": "",
+       "options": [
+        "because",
+        "unless",
+        "so",
+        "although"
+       ],
+       "answer": 3,
+       "skill": "connector",
+       "explanationTh": "ทีมฟ้าได้ถ้วยรางวัล “แม้ว่า” จะไม่ได้คะแนนวิ่งสูงสุด (35 น้อยกว่าทีมเหลือง 45) สองส่วนขัดแย้งกันจึงใช้ although ส่วน because/so แสดงเหตุผล และ unless แปลว่า ถ้าไม่"
+      },
+      {
+       "id": "ON3-S3-026",
+       "blank": 3,
+       "stem": "",
+       "options": [
+        "second",
+        "third",
+        "last",
+        "first"
+       ],
+       "answer": 2,
+       "skill": "data_reading",
+       "explanationTh": "คะแนนรวมทีมเหลืองคือ 80 ซึ่งน้อยที่สุดในตาราง (ฟ้า 95 เขียว 90 แดง 85) จึงได้อันดับสุดท้าย “last” คำว่า but ในประโยคก็บอกว่าผลรวมไม่ดีแม้วิ่งเก่ง"
+      },
+      {
+       "id": "ON3-S3-027",
+       "blank": 4,
+       "stem": "",
+       "options": [
+        "more",
+        "the most",
+        "most",
+        "many"
+       ],
+       "answer": 0,
+       "skill": "grammar",
+       "explanationTh": "มีคำว่า “than any other team” จึงต้องใช้ขั้นกว่า “more” และตารางยืนยันว่าทีมเขียวได้คะแนนเกม 35 สูงที่สุด ส่วน most/the most เป็นขั้นสุดซึ่งใช้กับ than ไม่ได้"
+      }
+     ]
+    },
+    {
+     "id": "ON3-S3-G10",
+     "type": "o3_review",
+     "instructionTh": "อ่านบทวิจารณ์ แล้วเลือกคำที่เหมาะสมที่สุดเติมในช่องว่าง",
+     "title": "Book Review: Ten Days of Rain",
+     "text": "Ten Days of Rain, ___1___ last month, is a short novel for teenagers by the Thai writer Malee Thongkham. It tells the story of Kao, a 14-year-old boy ___2___ village is cut off by a flood. With the bridge closed and no electricity, Kao and his neighbours must work together to share food and keep the old school dry. The writing is simple but ___3___, and I could not put the book down. My only complaint is the ending, ___4___ felt a little too quick. Still, it is ___5___ for anyone who enjoys stories about teamwork and adventure.",
+     "items": [
+      {
+       "id": "ON3-S3-028",
+       "blank": 1,
+       "stem": "",
+       "options": [
+        "to release",
+        "releasing",
+        "release",
+        "released"
+       ],
+       "answer": 3,
+       "skill": "grammar",
+       "explanationTh": "หนังสือ “ถูกตีพิมพ์/วางจำหน่าย” เมื่อเดือนที่แล้ว จึงใช้ past participle “released” (ย่อมาจาก which was released) ส่วน releasing มีความหมายเชิงกระทำ ซึ่งหนังสือไม่ได้เป็นผู้วางจำหน่ายเอง"
+      },
+      {
+       "id": "ON3-S3-029",
+       "blank": 2,
+       "stem": "",
+       "options": [
+        "who",
+        "which",
+        "whose",
+        "where"
+       ],
+       "answer": 2,
+       "skill": "grammar",
+       "explanationTh": "หลังช่องว่างมีคำนาม “village” ที่เป็นของเด็กชาย (หมู่บ้านของเขา) จึงใช้ whose ส่วน who/which ต้องตามด้วยกริยาหรือประโยคที่ขาดประธาน/กรรม และ where ใช้หลังคำนามสถานที่"
+      },
+      {
+       "id": "ON3-S3-030",
+       "blank": 3,
+       "stem": "",
+       "options": [
+        "exciting",
+        "excited",
+        "excitedly",
+        "excitement"
+       ],
+       "answer": 0,
+       "skill": "vocabulary",
+       "explanationTh": "ต้องใช้คุณศัพท์บรรยายงานเขียนว่า “น่าตื่นเต้น” คือ exciting ส่วน excited ใช้กับคนที่รู้สึกตื่นเต้น excitement เป็นคำนาม และ excitedly เป็นกริยาวิเศษณ์"
+      },
+      {
+       "id": "ON3-S3-031",
+       "blank": 4,
+       "stem": "",
+       "options": [
+        "which",
+        "what",
+        "who",
+        "where"
+       ],
+       "answer": 0,
+       "skill": "grammar",
+       "explanationTh": "ช่องว่างขยาย “the ending” ซึ่งเป็นสิ่งของ และหลังเครื่องหมายจุลภาคต้องใช้ which (ตอนจบซึ่งรู้สึกเร็วไป) ส่วน who ใช้กับคน where ใช้กับสถานที่ และ what ใช้ขยายคำนามไม่ได้"
+      },
+      {
+       "id": "ON3-S3-032",
+       "blank": 5,
+       "stem": "",
+       "options": [
+        "a little great book",
+        "a great little book",
+        "a book great little",
+        "great a little book"
+       ],
+       "answer": 1,
+       "skill": "grammar",
+       "explanationTh": "ลำดับคำคือ คำนำหน้านาม + คุณศัพท์แสดงความคิดเห็น (great) + คุณศัพท์บอกขนาด (little) + คำนาม จึงเป็น “a great little book” ตัวเลือกอื่นเรียงคำผิดลำดับ"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "review": {
+  "passed": true,
+  "method": "validator + independent blind-solve (AI reviewer ไม่เห็นเฉลย) — ยังไม่ได้ตรวจโดยครูผู้สอน · รูปแบบวิเคราะห์จากข้อสอบจริง O-NET ม.3 ปีการศึกษา 2559–2568 (ไม่ได้ใช้ตัวข้อสอบ)",
+  "date": "2026-12-03",
+  "rounds": 1,
+  "agree": 32,
+  "keyMatch": 32,
+  "total": 32
+ }
+}

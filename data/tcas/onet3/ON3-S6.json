@@ -1,0 +1,676 @@
+{
+ "exam": "onet3",
+ "setId": "ON3-S6",
+ "title": "O-NET ม.3 ชุดฝึกที่ 6",
+ "version": 1,
+ "original": true,
+ "level": 1,
+ "sections": [
+  {
+   "id": "listening_speaking",
+   "groups": [
+    {
+     "id": "ON3-S6-G01",
+     "type": "o3_conv",
+     "instructionTh": "อ่านสถานการณ์และบทสนทนา แล้วเลือกคำตอบที่เหมาะสมที่สุดเติมในช่องว่าง",
+     "title": "Two friends are talking after one of them played the guitar at a school concert.",
+     "dialogue": [
+      {
+       "speaker": "Fah",
+       "text": "Hey, Nat! ___1___ Your guitar solo was amazing!"
+      },
+      {
+       "speaker": "Nat",
+       "text": "Thanks, but I made a mistake in the second song. I'm sure everyone heard it."
+      },
+      {
+       "speaker": "Fah",
+       "text": "___2___ Nobody noticed, I promise. The audience was clapping along the whole time."
+      },
+      {
+       "speaker": "Nat",
+       "text": "Really? I was so nervous that my hands were shaking."
+      },
+      {
+       "speaker": "Fah",
+       "text": "Well, it didn't show. Are you going to play at the end-of-year show too?"
+      },
+      {
+       "speaker": "Nat",
+       "text": "___3___ I need a lot more practice first."
+      },
+      {
+       "speaker": "Fah",
+       "text": "Come on, you'll be great. I can help you practise if you like."
+      }
+     ],
+     "items": [
+      {
+       "id": "ON3-S6-001",
+       "blank": 1,
+       "stem": "",
+       "options": [
+        "Good luck!",
+        "Excuse me.",
+        "Take care!",
+        "Congratulations!"
+       ],
+       "answer": 3,
+       "skill": "functional_language",
+       "explanationTh": "ฟ้าชมว่า \"Your guitar solo was amazing!\" หลังการแสดงจบแล้ว จึงต้องแสดงความยินดีด้วย \"Congratulations!\" ส่วน \"Good luck!\" ใช้อวยพรก่อนทำสิ่งใด \"Excuse me.\" ใช้ขอโทษ/ขอทาง และ \"Take care!\" ใช้ตอนลาจาก"
+      },
+      {
+       "id": "ON3-S6-002",
+       "blank": 2,
+       "stem": "",
+       "options": [
+        "I'm afraid you're right.",
+        "Don't be so hard on yourself.",
+        "You should practise more often.",
+        "That was a terrible mistake."
+       ],
+       "answer": 1,
+       "skill": "social_response",
+       "explanationTh": "ฟ้าพูดต่อว่า \"Nobody noticed, I promise.\" เพื่อปลอบใจ จึงตอบ \"Don't be so hard on yourself.\" (อย่าโทษตัวเองนัก) ตัวเลือกอื่นเห็นด้วยว่าผิดพลาดหรือตำหนิ ซึ่งขัดกับประโยคที่ตามมา"
+      },
+      {
+       "id": "ON3-S6-003",
+       "blank": 3,
+       "stem": "",
+       "options": [
+        "Yes, I played last year.",
+        "I'm not sure yet.",
+        "I've already done it.",
+        "Definitely, I can't wait!"
+       ],
+       "answer": 1,
+       "skill": "functional_language",
+       "explanationTh": "แนทพูดต่อว่า \"I need a lot more practice first.\" และฟ้าให้กำลังใจว่า \"Come on, you'll be great.\" แสดงว่าแนทยังลังเล จึงตอบ \"I'm not sure yet.\" ส่วน \"Definitely\" แสดงความมั่นใจ ขัดกับการที่ฟ้าต้องปลอบ และอีกสองตัวเลือกพูดถึงอดีต ไม่ตอบคำถามเรื่องการแสดงที่จะมาถึง"
+      }
+     ]
+    },
+    {
+     "id": "ON3-S6-G02",
+     "type": "o3_conv",
+     "instructionTh": "อ่านสถานการณ์และบทสนทนา แล้วเลือกคำตอบที่เหมาะสมที่สุดเติมในช่องว่าง",
+     "title": "A customer is talking to two students at their stall at a weekend market.",
+     "dialogue": [
+      {
+       "speaker": "Customer",
+       "text": "These painted tote bags are lovely. Did you make them yourselves?"
+      },
+      {
+       "speaker": "Mai",
+       "text": "Yes, we did. ___1___"
+      },
+      {
+       "speaker": "Customer",
+       "text": "That's impressive. How much is this one with the sunflowers?"
+      },
+      {
+       "speaker": "Ton",
+       "text": "It's 180 baht. ___2___ If you buy two, you pay only 300 baht."
+      },
+      {
+       "speaker": "Customer",
+       "text": "Hmm, I only need one. Could you do it for 150?"
+      },
+      {
+       "speaker": "Mai",
+       "text": "___3___ The paint alone costs us almost 100 baht for each bag."
+      },
+      {
+       "speaker": "Customer",
+       "text": "I understand. I'll take it for 180, then. It's worth it."
+      }
+     ],
+     "items": [
+      {
+       "id": "ON3-S6-004",
+       "blank": 1,
+       "stem": "",
+       "options": [
+        "You can make one at home.",
+        "Sorry, they're not for sale.",
+        "We bought them all online.",
+        "We paint every one by hand."
+       ],
+       "answer": 3,
+       "skill": "functional_language",
+       "explanationTh": "ลูกค้าถามว่าทำเองหรือไม่ ไหมตอบ \"Yes, we did.\" แล้วเสริมว่าวาดเองทุกใบ ลูกค้าจึงชมว่า \"That's impressive.\" ส่วน \"We bought them all online.\" ขัดกับ \"Yes, we did.\" และ \"not for sale\" ขัดกับที่ต่อมาบอกราคาขาย"
+      },
+      {
+       "id": "ON3-S6-005",
+       "blank": 2,
+       "stem": "",
+       "options": [
+        "It's free for students.",
+        "And we don't give discounts.",
+        "But we have a special offer.",
+        "Sorry, we've sold out today."
+       ],
+       "answer": 2,
+       "skill": "functional_language",
+       "explanationTh": "ต้นพูดต่อว่า \"If you buy two, you pay only 300 baht.\" ซึ่งเป็นโปรโมชัน จึงต้องเป็น \"But we have a special offer.\" ส่วน \"sold out\" ขัดกับที่กำลังขาย \"we don't give discounts\" ขัดกับการลดราคาเมื่อซื้อสองใบ และ \"free\" ขัดกับราคา 180 บาท"
+      },
+      {
+       "id": "ON3-S6-006",
+       "blank": 3,
+       "stem": "",
+       "options": [
+        "It's a deal!",
+        "You're welcome.",
+        "I'm afraid we can't.",
+        "Sure, why not?"
+       ],
+       "answer": 2,
+       "skill": "social_response",
+       "explanationTh": "ไหมอธิบายต่อว่าค่าสีอย่างเดียวก็เกือบ 100 บาทแล้ว และลูกค้ายอมจ่าย 180 บาท แสดงว่าไหมปฏิเสธการต่อราคาอย่างสุภาพด้วย \"I'm afraid we can't.\" ส่วน \"Sure, why not?\" และ \"It's a deal!\" เป็นการตกลง ซึ่งขัดกับบทสนทนา"
+      }
+     ]
+    },
+    {
+     "id": "ON3-S6-G03",
+     "type": "o3_conv",
+     "instructionTh": "อ่านสถานการณ์และบทสนทนา แล้วเลือกคำตอบที่เหมาะสมที่สุดเติมในช่องว่าง",
+     "title": "Two cousins are looking at the night sky during a family camping trip.",
+     "dialogue": [
+      {
+       "speaker": "Ben",
+       "text": "Look over there! That bright light is moving slowly across the sky. ___1___"
+      },
+      {
+       "speaker": "Kaew",
+       "text": "It's probably a satellite. They look like stars that move."
+      },
+      {
+       "speaker": "Ben",
+       "text": "___2___ I thought it was a plane."
+      },
+      {
+       "speaker": "Kaew",
+       "text": "Planes have flashing lights, but that one is steady. Hey, did you see that? A shooting star!"
+      },
+      {
+       "speaker": "Ben",
+       "text": "Where? I missed it again! ___3___"
+      },
+      {
+       "speaker": "Kaew",
+       "text": "Don't worry. If we keep watching, we'll see another one soon."
+      }
+     ],
+     "items": [
+      {
+       "id": "ON3-S6-007",
+       "blank": 1,
+       "stem": "",
+       "options": [
+        "Did you bring the tent?",
+        "How far away is the Sun?",
+        "What do you think it is?",
+        "Why is it so cloudy?"
+       ],
+       "answer": 2,
+       "skill": "functional_language",
+       "explanationTh": "แก้วตอบว่า \"It's probably a satellite.\" แสดงว่าเบนถามว่าแสงนั้นคืออะไร ตัวเลือกอื่นไม่เกี่ยวกับแสงที่เห็น และ \"Why is it so cloudy?\" ขัดกับที่มองเห็นดาวได้ชัด"
+      },
+      {
+       "id": "ON3-S6-008",
+       "blank": 2,
+       "stem": "",
+       "options": [
+        "I told you so.",
+        "Yes, I knew that.",
+        "Same to you.",
+        "Really? I had no idea."
+       ],
+       "answer": 3,
+       "skill": "social_response",
+       "explanationTh": "เบนพูดต่อว่า \"I thought it was a plane.\" แสดงว่าเขาไม่รู้มาก่อนว่าเป็นดาวเทียม จึงตอบ \"Really? I had no idea.\" ส่วน \"Yes, I knew that.\" และ \"I told you so.\" ขัดกับที่เบนคิดว่าเป็นเครื่องบิน"
+      },
+      {
+       "id": "ON3-S6-009",
+       "blank": 3,
+       "stem": "",
+       "options": [
+        "Let's go back to bed.",
+        "I'm glad I saw it.",
+        "I'm always too slow!",
+        "That was beautiful, right?"
+       ],
+       "answer": 2,
+       "skill": "social_response",
+       "explanationTh": "เบนบอกว่า \"I missed it again!\" จึงบ่นว่าตัวเองช้าเสมอ แก้วจึงปลอบว่า \"Don't worry.\" ส่วนตัวเลือกที่บอกว่าสวยหรือดีใจที่ได้เห็นขัดกับที่เขาพลาดไป และการชวนกลับไปนอนไม่เข้ากับคำตอบ \"If we keep watching\""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "reading",
+   "groups": [
+    {
+     "id": "ON3-S6-G04",
+     "type": "o3_instructions",
+     "instructionTh": "อ่านขั้นตอนที่สลับลำดับกันอยู่ แล้วเลือกลำดับที่ถูกต้อง",
+     "title": "How to make a star viewer from a paper cup",
+     "text": "Make your own star viewer with a paper cup, a sheet of paper, some tape and a pin:\nA. Tape the paper circle onto the bottom of the cup.\nB. Hold the cup up to a lamp and look inside to see your star group.\nC. Stand the cup upside down on a sheet of paper and draw around its bottom.\nD. Push a pin through each dot so that it makes a small hole in the cup.\nE. Cut out the circle and draw the dots of a star group on it.",
+     "items": [
+      {
+       "id": "ON3-S6-010",
+       "stem": "What is the correct order of the steps?",
+       "options": [
+        "C – A – E – D – B",
+        "E – C – A – D – B",
+        "C – E – D – A – B",
+        "C – E – A – D – B"
+       ],
+       "answer": 3,
+       "skill": "coherence",
+       "explanationTh": "ต้องวาดวงกลมรอบก้นแก้วก่อน (C) แล้วตัดวงกลมและวาดจุดดาว (E) ติดเทปที่ก้นแก้ว (A) ใช้เข็มเจาะตามจุด (D) แล้วจึงส่องดูกับโคมไฟ (B) ลำดับอื่นผิดเพราะติดเทปก่อนตัด ตัดก่อนวาดวงกลม หรือเจาะรูก่อนติดกระดาษกับแก้ว"
+      }
+     ]
+    },
+    {
+     "id": "ON3-S6-G05",
+     "type": "o3_description",
+     "instructionTh": "อ่านคำบรรยาย แล้วเลือกสิ่งที่ตรงกับคำบรรยายมากที่สุด",
+     "text": "The new mural on our canteen wall shows a rice field at night. At the top, a round yellow moon sits between two small clouds. Below it, three children are flying a kite shaped like a fish. On the right, a water buffalo is resting under a single palm tree. The whole field is painted in dark green and silver.",
+     "items": [
+      {
+       "id": "ON3-S6-011",
+       "stem": "Which of the following is described above?",
+       "options": [
+        "a night field with a moon between clouds, three children with a fish kite, and a buffalo under a palm",
+        "a night field with a half moon over a palm, three children with a fish kite, and no buffalo",
+        "a day field with a sun between clouds, three children with a fish kite, and a buffalo beside a river",
+        "a night field with a moon between clouds, two children with a bird kite, and a buffalo under a palm"
+       ],
+       "answer": 0,
+       "skill": "detail",
+       "explanationTh": "ภาพวาดเป็นทุ่งนาตอนกลางคืน มีพระจันทร์อยู่ระหว่างเมฆสองก้อน เด็กสามคนเล่นว่าวรูปปลา และควายนอนใต้ต้นปาล์ม ตัวเลือกอื่นผิดเพราะมีเด็กสองคนกับว่าวนก เป็นตอนกลางวัน หรือไม่มีควาย"
+      }
+     ]
+    },
+    {
+     "id": "ON3-S6-G06",
+     "type": "o3_story",
+     "instructionTh": "อ่านเรื่องสั้น แล้วตอบคำถาม",
+     "title": "It Was Never the Spot",
+     "text": "Every Saturday, fifteen-year-old Ploy set up a small table at the Wang Lom Night Market. She sold hand-painted pencil cases — cats, flowers, tiny planets — and she was proud of every one. But after four weeks she had sold only three.\n\n\"It's this spot,\" she complained to her mother. \"Nobody walks down this end of the market.\"\n\nNext to her was Uncle Chai, who sold khanom krok (coconut rice cakes), and his queue was always long. One quiet evening Ploy decided to watch him carefully. She noticed that he smiled and said hello to everyone who passed, even people who didn't stop. He let children watch the coconut cakes cook. He remembered his regular customers' names. Ploy, on the other hand, usually sat behind her table looking at her phone.\n\nThe next Saturday she tried something new. She brought her paints and decorated a pencil case right there at the table. People stopped to watch. A girl asked if Ploy could paint her name on one, and soon a small line of customers was waiting for theirs.\n\nAt the end of the night, Ploy had sold eleven pencil cases. As she packed up, Uncle Chai laughed. \"You see?\" he said. \"It was never the spot.\"",
+     "items": [
+      {
+       "id": "ON3-S6-012",
+       "stem": "At first, why did Ploy think she was selling so few pencil cases?",
+       "options": [
+        "She believed Uncle Chai took her customers.",
+        "She believed her table was in a bad place.",
+        "She felt her designs were not pretty enough.",
+        "She thought her prices were much too high."
+       ],
+       "answer": 1,
+       "skill": "detail",
+       "explanationTh": "พลอยบ่นกับแม่ว่า \"It's this spot... Nobody walks down this end of the market.\" แสดงว่าเธอคิดว่าทำเลไม่ดี เรื่องไม่ได้พูดถึงราคา เธอภูมิใจในลายที่วาด และไม่ได้กล่าวโทษลุงชัย"
+      },
+      {
+       "id": "ON3-S6-013",
+       "stem": "Which of the following is TRUE about Uncle Chai?",
+       "options": [
+        "He taught Ploy how to make khanom krok (coconut rice cakes).",
+        "He was friendly even to people who did not buy.",
+        "He bought several pencil cases from Ploy.",
+        "He moved his stall to a busier part of the market."
+       ],
+       "answer": 1,
+       "skill": "detail",
+       "explanationTh": "เรื่องบอกว่าลุงชัย \"smiled and said hello to everyone who passed, even people who didn't stop\" ส่วนการสอนทำขนม การย้ายร้าน และการซื้อกล่องดินสอไม่มีในเรื่อง"
+      },
+      {
+       "id": "ON3-S6-014",
+       "stem": "What does Uncle Chai mean when he says, \"It was never the spot\"?",
+       "options": [
+        "He wanted to swap places with Ploy.",
+        "The market was too quiet for her stall.",
+        "Ploy should move to a new spot next week.",
+        "Ploy's way of selling was the real problem."
+       ],
+       "answer": 3,
+       "skill": "inference",
+       "explanationTh": "พลอยขายได้มากขึ้นที่ตำแหน่งเดิมหลังจากเปลี่ยนวิธีขาย ลุงชัยจึงหมายความว่าปัญหาไม่ใช่ทำเล แต่เป็นวิธีขายของพลอย ตัวเลือกอื่นยังโทษทำเลหรือตลาด ซึ่งตรงข้ามกับความหมาย"
+      },
+      {
+       "id": "ON3-S6-015",
+       "stem": "What is the best lesson of the story?",
+       "options": [
+        "You should never ask older people for business advice.",
+        "You should choose the busiest place in a market to sell.",
+        "How you treat customers can matter more than where you sell.",
+        "It is always better to sell food than handmade things."
+       ],
+       "answer": 2,
+       "skill": "main_idea",
+       "explanationTh": "พลอยขายได้ 11 ชิ้นที่ตำแหน่งเดิมเมื่อเธอเป็นมิตรและให้ลูกค้ามีส่วนร่วม บทเรียนคือการดูแลลูกค้าสำคัญกว่าทำเล ตัวเลือกอื่นขัดกับเรื่อง เช่น ต้องเลือกที่คนเยอะ หรืออย่าขอคำแนะนำจากผู้ใหญ่"
+      }
+     ]
+    },
+    {
+     "id": "ON3-S6-G07",
+     "type": "o3_news",
+     "instructionTh": "อ่านข่าวและเอกสารประกอบ แล้วตอบคำถาม",
+     "title": "Fernhill Switches Off for the Stars",
+     "text": "FERNHILL SWITCHES OFF FOR THE STARS\n\nFERNHILL, 9 March — For one hour last Saturday night, the small hill town of Fernhill went almost completely dark — on purpose.\n\nAt 8 p.m., the town council switched off all 640 streetlights for its first \"Dark Sky Night\". Shops turned off their signs, and many families switched off their house lights too. More than 1,500 people gathered on the school sports field, where members of the Fernhill Astronomy Club had set up twelve telescopes.\n\n\"Most children here have never seen the Milky Way,\" said club leader Rosa Kemp. \"Tonight, for the first time, they could see it stretching right across the sky.\"\n\nTen-year-old Leo Barnes looked through a telescope at the Moon. \"There are round holes all over it, like a giant golf ball!\" he said.\n\nCouncil officer Daniel Ortiz said that safety volunteers with torches stood on every main road during the event, and no problems were reported. Because the night was so popular, the council now plans to replace the old streetlights with new ones that shine only downwards, so that less light goes up into the sky.\n\nFact Sheet: Stargazing at Home\n• Find a place away from bright lights, such as a garden or a park.\n• Give your eyes about 20 minutes to get used to the dark.\n• Use a torch with a red light — it won't spoil your night vision.\n• Don't look at your phone screen; its bright light means your eyes have to get used to the dark again.\n• A free printed star chart helps you find star groups.",
+     "items": [
+      {
+       "id": "ON3-S6-016",
+       "stem": "What is the news report mainly about?",
+       "options": [
+        "A school that has opened a new astronomy club",
+        "A town that lost its electricity in a big storm",
+        "A town that turned off its lights to see the stars",
+        "A council that bought twelve new telescopes"
+       ],
+       "answer": 2,
+       "skill": "main_idea",
+       "explanationTh": "ข่าวเล่าว่าเมืองเฟิร์นฮิลล์ปิดไฟถนนทั้งหมดหนึ่งชั่วโมง \"on purpose\" เพื่อให้คนดูดาว ไม่ใช่ไฟดับเพราะพายุ ชมรมดาราศาสตร์มีอยู่แล้ว และกล้องโทรทรรศน์เป็นของชมรม ไม่ใช่สภาเมืองซื้อ"
+      },
+      {
+       "id": "ON3-S6-017",
+       "stem": "How is the fact sheet related to the news report?",
+       "options": [
+        "It explains how the new streetlights will work.",
+        "It lists the rules for joining the astronomy club.",
+        "It tells readers when the next Dark Sky Night is.",
+        "It gives tips for people who want to look at the stars on their own."
+       ],
+       "answer": 3,
+       "skill": "purpose_tone",
+       "explanationTh": "Fact Sheet ชื่อ \"Stargazing at Home\" ให้คำแนะนำการดูดาวด้วยตัวเองที่บ้าน เช่น หาที่มืด รอให้ตาปรับ 20 นาที และใช้ไฟฉายสีแดง ไม่ได้อธิบายไฟถนนแบบใหม่ กติกาชมรม หรือวันจัดงานครั้งต่อไป"
+      },
+      {
+       "id": "ON3-S6-018",
+       "stem": "Which of the following is TRUE according to the news report?",
+       "options": [
+        "The event lasted from 8 p.m. until midnight.",
+        "The shops kept their signs on during the event.",
+        "Volunteers helped to keep the main roads safe.",
+        "Leo Barnes looked at the Milky Way through a telescope."
+       ],
+       "answer": 2,
+       "skill": "detail",
+       "explanationTh": "ข่าวบอกว่า \"safety volunteers with torches stood on every main road\" ส่วนร้านค้าปิดป้ายไฟ งานจัดเพียงหนึ่งชั่วโมง และลีโอส่องกล้องดูดวงจันทร์ ไม่ใช่ทางช้างเผือก"
+      },
+      {
+       "id": "ON3-S6-019",
+       "stem": "What can be inferred about the new streetlights?",
+       "options": [
+        "They will be much brighter than the old ones.",
+        "They will be switched off every night at 8 p.m.",
+        "They will make the stars easier to see in Fernhill.",
+        "They will be paid for by the astronomy club."
+       ],
+       "answer": 2,
+       "skill": "inference",
+       "explanationTh": "ไฟถนนแบบใหม่ \"shine only downwards, so that less light goes up into the sky\" แสงขึ้นฟ้าน้อยลงจึงทำให้มองเห็นดาวได้ง่ายขึ้น ข่าวไม่ได้บอกว่าจะปิดทุกคืน ชมรมเป็นผู้จ่าย หรือสว่างกว่าเดิม"
+      }
+     ]
+    },
+    {
+     "id": "ON3-S6-G08",
+     "type": "o3_feature",
+     "instructionTh": "อ่านบทความ แล้วตอบคำถาม",
+     "title": "The Instrument You Never Touch",
+     "text": "Most musical instruments need to be touched. You press piano keys, pluck guitar strings and hit drums. But there is one instrument that is played without any contact at all: the theremin.\n\nThe theremin was invented around 1920 by a Russian scientist named Leon Theremin. He was working on a different electronic project when he noticed that moving his hand near the machine changed the sound it made.\n\nThe instrument is a box with two metal antennas. One antenna controls how high or low the note is, and the other controls how loud it is. The player stands in front of the box and moves both hands in the air. The closer a hand comes to an antenna, the bigger the change in the sound.\n\nIt sounds easy, but it is extremely difficult to play well. Because there are no keys or strings, players must find every note by ear, and even a tiny movement of a finger can change the sound.\n\nThe theremin's strange, wavy sound became famous in old science-fiction films, where it was often used in scenes with aliens or ghosts. Today, the instrument is enjoying a small comeback. Cheap kits let beginners build their own, and online videos show players performing everything from classical music to pop songs.",
+     "items": [
+      {
+       "id": "ON3-S6-020",
+       "stem": "What is the passage mainly about?",
+       "options": [
+        "How to build an electronic instrument at home",
+        "An unusual instrument that is played without touching it",
+        "The life of a famous Russian film director",
+        "Why science-fiction films use strange music"
+       ],
+       "answer": 1,
+       "skill": "main_idea",
+       "explanationTh": "ทั้งบทความเล่าเรื่องเครื่องดนตรี theremin ที่ \"played without any contact at all\" ทั้งประวัติ วิธีเล่น และความนิยม ส่วนชุดประกอบและภาพยนตร์เป็นเพียงรายละเอียดย่อย และ Leon Theremin เป็นนักวิทยาศาสตร์ ไม่ใช่ผู้กำกับ"
+      },
+      {
+       "id": "ON3-S6-021",
+       "stem": "Why does the writer mention piano keys, guitar strings and drums?",
+       "options": [
+        "To contrast them with how the theremin is played",
+        "To explain how the theremin was first invented",
+        "To show which instruments are hardest to learn",
+        "To list the instruments used in old films"
+       ],
+       "answer": 0,
+       "skill": "purpose_tone",
+       "explanationTh": "ผู้เขียนยกตัวอย่างเครื่องดนตรีที่ต้องสัมผัส แล้วใช้คำว่า \"But\" ตามด้วย theremin ที่ไม่ต้องสัมผัส จึงเป็นการเปรียบเทียบให้เห็นความต่าง ไม่ได้พูดถึงความยาก ประวัติการประดิษฐ์ หรือดนตรีในภาพยนตร์"
+      },
+      {
+       "id": "ON3-S6-022",
+       "stem": "According to the passage, which of the following is TRUE?",
+       "options": [
+        "A tiny finger movement can change the sound.",
+        "The theremin is easy to play well quickly.",
+        "One antenna controls both note and volume.",
+        "The theremin has keys like a small piano."
+       ],
+       "answer": 0,
+       "skill": "detail",
+       "explanationTh": "บทความบอกว่า \"even a tiny movement of a finger can change the sound\" ส่วน theremin ไม่มีคีย์ เสาอากาศแต่ละต้นควบคุมคนละอย่าง (ระดับเสียงกับความดัง) และเล่นให้ดี \"extremely difficult\""
+      },
+      {
+       "id": "ON3-S6-023",
+       "stem": "Which question can be answered from the passage?",
+       "options": [
+        "When was the first theremin concert held?",
+        "How many people play the theremin today?",
+        "How much does a beginner theremin kit cost?",
+        "What does each of the theremin's antennas control?"
+       ],
+       "answer": 3,
+       "skill": "detail",
+       "explanationTh": "บทความบอกว่าเสาอากาศต้นหนึ่งควบคุมระดับเสียงสูงต่ำ อีกต้นควบคุมความดัง จึงตอบคำถามนี้ได้ ส่วนราคาชุดประกอบ วันแสดงคอนเสิร์ตครั้งแรก และจำนวนผู้เล่นไม่มีในบทความ"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "writing",
+   "groups": [
+    {
+     "id": "ON3-S6-G09",
+     "type": "o3_text_completion",
+     "instructionTh": "อ่านข้อความ (และตาราง) แล้วเลือกคำตอบที่เหมาะสมที่สุดเติมในช่องว่าง",
+     "title": "Our Young Sellers Market stall",
+     "text": "Our class ran a stall at the school's Young Sellers Market in November, and the table shows what we sold. Keychains were our best-selling product: we sold 60 of them, which is ___1___ than any other item. Tote bags sold the fewest, ___2___ they earned us the most money because of their high price. Bookmarks were cheap and popular, and by noon we had ___3___ out of them completely. Next year we plan ___4___ more tote bags, since each one brings in so much money.",
+     "table": {
+      "caption": "Grade 9/2 stall — Young Sellers Market, Saturday 15 November",
+      "columns": [
+       "Product",
+       "Price (baht)",
+       "Number sold",
+       "Money earned (baht)"
+      ],
+      "rows": [
+       [
+        "Bookmarks",
+        "20",
+        "45",
+        "900"
+       ],
+       [
+        "Keychains",
+        "35",
+        "60",
+        "2,100"
+       ],
+       [
+        "Painted tote bags",
+        "180",
+        "12",
+        "2,160"
+       ],
+       [
+        "Greeting cards",
+        "25",
+        "30",
+        "750"
+       ]
+      ]
+     },
+     "items": [
+      {
+       "id": "ON3-S6-024",
+       "blank": 1,
+       "stem": "",
+       "options": [
+        "more",
+        "many",
+        "most",
+        "much"
+       ],
+       "answer": 0,
+       "skill": "grammar",
+       "explanationTh": "มีคำว่า than ตามหลัง จึงต้องใช้ขั้นกว่า \"more than any other item\" ส่วน most เป็นขั้นสุด และ many / much ใช้กับ than ไม่ได้"
+      },
+      {
+       "id": "ON3-S6-025",
+       "blank": 2,
+       "stem": "",
+       "options": [
+        "so",
+        "but",
+        "unless",
+        "because"
+       ],
+       "answer": 1,
+       "skill": "connector",
+       "explanationTh": "กระเป๋าผ้าขายได้น้อยที่สุด (12 ใบ) แต่ทำเงินได้มากที่สุด (2,160 บาท) สองส่วนนี้ขัดแย้งกัน จึงใช้ but ส่วน so และ because แสดงเหตุผล และ unless แปลว่า \"ถ้าไม่\""
+      },
+      {
+       "id": "ON3-S6-026",
+       "blank": 3,
+       "stem": "",
+       "options": [
+        "given",
+        "run",
+        "taken",
+        "gone"
+       ],
+       "answer": 1,
+       "skill": "vocabulary",
+       "explanationTh": "วลี \"run out of something\" แปลว่าของหมด จึงใช้ \"had run out of them\" ส่วน gone, taken และ given ไม่ใช้คู่กับ out of ในความหมายนี้"
+      },
+      {
+       "id": "ON3-S6-027",
+       "blank": 4,
+       "stem": "",
+       "options": [
+        "making",
+        "to make",
+        "make",
+        "made"
+       ],
+       "answer": 1,
+       "skill": "grammar",
+       "explanationTh": "กริยา plan ตามด้วย to + V1 จึงเป็น \"plan to make\" รูป making, made และ make ใช้ตามหลัง plan โดยตรงไม่ได้"
+      }
+     ]
+    },
+    {
+     "id": "ON3-S6-G10",
+     "type": "o3_review",
+     "instructionTh": "อ่านบทวิจารณ์ แล้วเลือกคำตอบที่เหมาะสมที่สุดเติมในช่องว่าง",
+     "title": "Game Review: Beat Garden",
+     "text": "Beat Garden is a music game ___1___ you grow a magical garden by tapping along to songs. Every time you hit a note at the right moment, a flower opens. The graphics are bright and ___2___, and the soundtrack, ___3___ by a team of young musicians from Chiang Mai, mixes Thai instruments with modern pop.\n\nThe early levels are easy, but later songs become very fast. ___4___ you practise a lot, you will probably get stuck around level 30! My only complaint is that there are just twenty songs, so you may get bored after a few weeks.\n\nStill, it is ___5___ for anyone who loves music. I give it eight out of ten.",
+     "items": [
+      {
+       "id": "ON3-S6-028",
+       "blank": 1,
+       "stem": "",
+       "options": [
+        "whose",
+        "who",
+        "which",
+        "where"
+       ],
+       "answer": 3,
+       "skill": "grammar",
+       "explanationTh": "ช่องว่างหมายถึง \"ในเกมนี้\" ที่ผู้เล่นปลูกสวน และประโยคหลังมีประธาน (you) กับกรรม (a garden) ครบแล้ว จึงใช้ where ส่วน which ต้องขาดประธานหรือกรรม who ใช้กับคน และ whose ต้องตามด้วยคำนาม"
+      },
+      {
+       "id": "ON3-S6-029",
+       "blank": 2,
+       "stem": "",
+       "options": [
+        "colour",
+        "colourful",
+        "colouring",
+        "colourfully"
+       ],
+       "answer": 1,
+       "skill": "vocabulary",
+       "explanationTh": "ช่องว่างอยู่หลัง \"are bright and\" จึงต้องเป็นคุณศัพท์เหมือน bright คือ colourful ส่วน colour และ colouring เป็นคำนาม และ colourfully เป็นคำวิเศษณ์"
+      },
+      {
+       "id": "ON3-S6-030",
+       "blank": 3,
+       "stem": "",
+       "options": [
+        "written",
+        "to write",
+        "writes",
+        "writing"
+       ],
+       "answer": 0,
+       "skill": "grammar",
+       "explanationTh": "เพลงประกอบ \"ถูกแต่ง\" โดยทีมนักดนตรี จึงใช้ Past Participle \"written\" ในความหมายถูกกระทำ รูป writing, to write และ writes ไม่ให้ความหมายถูกกระทำ"
+      },
+      {
+       "id": "ON3-S6-031",
+       "blank": 4,
+       "stem": "",
+       "options": [
+        "Although",
+        "Unless",
+        "So",
+        "Because"
+       ],
+       "answer": 1,
+       "skill": "connector",
+       "explanationTh": "ความหมายคือ \"ถ้าไม่ฝึกเยอะ ๆ คุณจะติดอยู่ที่ด่าน 30\" จึงใช้ Unless (ถ้าไม่) ส่วน Because และ Although ทำให้ความหมายผิด (ฝึกเยอะแล้วกลับติด) และ So ไม่ใช้ขึ้นต้นอนุประโยคแบบนี้"
+      },
+      {
+       "id": "ON3-S6-032",
+       "blank": 5,
+       "stem": "",
+       "options": [
+        "a relaxing little game",
+        "a game little relaxing",
+        "a little game relaxing",
+        "relaxing a little game"
+       ],
+       "answer": 0,
+       "skill": "grammar",
+       "explanationTh": "ลำดับคำที่ถูกคือ คำนำหน้านาม (a) + คุณศัพท์ความคิดเห็น (relaxing) + คุณศัพท์ขนาด (little) + คำนาม (game) ตัวเลือกอื่นวางคุณศัพท์หลังคำนามหรือวาง a ผิดตำแหน่ง"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "review": {
+  "passed": true,
+  "method": "validator + independent blind-solve (AI reviewer ไม่เห็นเฉลย) — ยังไม่ได้ตรวจโดยครูผู้สอน · รูปแบบวิเคราะห์จากข้อสอบจริง O-NET ม.3 ปีการศึกษา 2559–2568 (ไม่ได้ใช้ตัวข้อสอบ)",
+  "date": "2026-12-03",
+  "rounds": 2,
+  "agree": 32,
+  "keyMatch": 32,
+  "total": 32,
+  "note": "รอบ 1: ข้อ ON3-S6-017 ผู้ตรวจตอบตรงเฉลยแต่ไม่มั่นใจ (ตัวเลือก \"stargaze alone\" ไม่ตรงกับ Fact Sheet \"at Home\" + ประโยค \"makes your eyes start again\" ไม่เป็นธรรมชาติ) → แก้ตัวเลือกและประโยค → รอบ 2 ผู้ตรวจใหม่ทำกลุ่ม G07 ทั้ง 4 ข้อ ตรงเฉลยและมั่นใจทุกข้อ"
+ }
+}

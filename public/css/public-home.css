@@ -1,0 +1,32 @@
+/* v1.40.0 เนื้อหาหน้าแรกสำหรับผู้ที่ยังไม่ล็อกอิน (ใต้ฟอร์มเข้าสู่ระบบ · เซิร์ฟเวอร์สร้างใน routes/publicPages.js homeSection) */
+#screen-auth { flex-direction: column; }
+#screen-auth .ph { position: relative; z-index: 1; width: 100%; max-width: 920px; margin: 28px auto 0; color: var(--color-text); }
+.ph-in { background: color-mix(in srgb, var(--bg-night-2, #fff) 92%, transparent); border: 1px solid rgba(127, 127, 160, .18); border-radius: var(--radius-lg, 20px); padding: clamp(18px, 4vw, 32px); box-shadow: 0 12px 40px rgba(30, 24, 90, .12); }
+.ph h2 { font-family: var(--font-display); font-size: clamp(1.2rem, 3.4vw, 1.5rem); margin: 0 0 8px; line-height: 1.35; }
+.ph h3 { font-size: 1.02rem; margin: 14px 0 6px; }
+.ph p { line-height: 1.75; margin: 6px 0; }
+.ph-lead { color: var(--color-text-muted); }
+.ph a { color: var(--color-primary); font-weight: 700; }
+.ph-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; margin: 14px 0 6px; }
+.ph-card { border: 1px solid rgba(127, 127, 160, .2); border-radius: 14px; padding: 12px 14px; background: color-mix(in srgb, var(--color-primary) 5%, transparent); }
+.ph-card h3 { margin: 0 0 4px; }
+.ph-card p { margin: 0; font-size: .92rem; color: var(--color-text-muted); }
+.ph-sample { margin: 18px 0; border-left: 4px solid var(--color-primary); padding: 4px 0 4px 16px; }
+.ph-kicker { font-size: .82rem; font-weight: 800; color: var(--color-primary); text-transform: none; margin: 0; }
+.ph-sample h3 { font-size: 1.15rem; margin: 2px 0 6px; }
+.ph-formula { font-weight: 800; background: color-mix(in srgb, var(--color-primary) 7%, transparent); border-radius: 10px; padding: 8px 12px; overflow-wrap: anywhere; }
+.ph-ex { list-style: none; padding: 0; margin: 8px 0; display: grid; gap: 6px; }
+.ph-ex li { display: grid; }
+.ph-ex small { color: var(--color-text-muted); font-size: .9rem; }
+.ph mark { background: color-mix(in srgb, #f5b72e 40%, transparent); color: inherit; border-radius: 4px; padding: 0 2px; }
+.ph-mistake { font-size: .94rem; }
+.ph-mistake s { opacity: .75; }
+.ph-topics { margin-top: 18px; }
+.ph-links { list-style: none; padding: 0; margin: 4px 0 8px; display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 6px 14px; }
+.ph-links a { display: inline-flex; flex-wrap: wrap; gap: 0 6px; align-items: baseline; min-height: 32px; text-decoration: none; }
+.ph-links a:hover { text-decoration: underline; }
+.ph-links small { color: var(--color-text-muted); font-weight: 500; }
+.ph-foot { margin-top: 16px; font-size: .9rem; }
+.ph-level { border-top: 1px solid rgba(127, 127, 160, .2); padding: 4px 0; }
+.ph-level summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; gap: 6px; font-size: 1rem; list-style-position: inside; }
+.ph-level summary small { color: var(--color-text-muted); }

@@ -1,0 +1,679 @@
+{
+ "exam": "onet3",
+ "setId": "ON3-S1",
+ "title": "O-NET ม.3 ชุดฝึกที่ 1",
+ "version": 1,
+ "original": true,
+ "level": 1,
+ "sections": [
+  {
+   "id": "listening_speaking",
+   "groups": [
+    {
+     "id": "ON3-S1-G01",
+     "type": "o3_conv",
+     "instructionTh": "อ่านบทสนทนา แล้วเลือกคำตอบที่เหมาะสมที่สุดเติมในช่องว่าง",
+     "title": "Two classmates are talking about which club to join this term.",
+     "dialogue": [
+      {
+       "speaker": "Fah",
+       "text": "Have you chosen a club for this term yet?"
+      },
+      {
+       "speaker": "Nat",
+       "text": "Not yet. I can't decide between the robotics club and the photography club. ___1___"
+      },
+      {
+       "speaker": "Fah",
+       "text": "If I were you, I'd pick photography. You're always taking pictures with your phone."
+      },
+      {
+       "speaker": "Nat",
+       "text": "True, but the robotics club is going to a competition in Khon Kaen next month."
+      },
+      {
+       "speaker": "Fah",
+       "text": "Really? ___2___"
+      },
+      {
+       "speaker": "Nat",
+       "text": "I know! But I'm not very good at coding."
+      },
+      {
+       "speaker": "Fah",
+       "text": "___3___ The teachers start from the basics in the first lesson."
+      },
+      {
+       "speaker": "Nat",
+       "text": "OK, maybe I'll give it a try."
+      }
+     ],
+     "items": [
+      {
+       "id": "ON3-S1-001",
+       "blank": 1,
+       "stem": "",
+       "options": [
+        "Why did you leave the photography club?",
+        "What do you think I should do?",
+        "Which club are you in charge of?",
+        "How long have you taken photos?"
+       ],
+       "answer": 1,
+       "skill": "functional_language",
+       "explanationTh": "ฟ้าตอบว่า \"If I were you, I'd pick photography.\" ซึ่งเป็นการให้คำแนะนำ แสดงว่านัทต้องขอความเห็นก่อน ตัวเลือกอื่นถามเรื่องที่ไม่สัมพันธ์กับคำตอบนี้"
+      },
+      {
+       "id": "ON3-S1-002",
+       "blank": 2,
+       "stem": "",
+       "options": [
+        "That sounds exciting!",
+        "It's none of my business.",
+        "That's a real pity.",
+        "I'm afraid I can't."
+       ],
+       "answer": 0,
+       "skill": "social_response",
+       "explanationTh": "นัทตอบต่อว่า \"I know! But ...\" แสดงว่าฟ้าพูดถึงข้อดีของการไปแข่ง จึงต้องเป็นการแสดงความตื่นเต้นในทางบวก ส่วน \"That's a real pity.\" เป็นความเสียใจ ไม่เข้ากับ \"But\" ที่ตามมา"
+      },
+      {
+       "id": "ON3-S1-003",
+       "blank": 3,
+       "stem": "",
+       "options": [
+        "Good luck with your photos.",
+        "Don't worry about that.",
+        "Then just forget about it.",
+        "You should have told me."
+       ],
+       "answer": 1,
+       "skill": "functional_language",
+       "explanationTh": "นัทกังวลว่าเขียนโค้ดไม่เก่ง ฟ้าจึงให้กำลังใจ และบอกเหตุผลว่าครู \"start from the basics\" ตัวเลือก \"Then just forget about it.\" เป็นการบอกให้เลิกล้มความตั้งใจ ขัดกับประโยคถัดไปที่ให้กำลังใจ"
+      }
+     ]
+    },
+    {
+     "id": "ON3-S1-G02",
+     "type": "o3_conv",
+     "instructionTh": "อ่านบทสนทนา แล้วเลือกคำตอบที่เหมาะสมที่สุดเติมในช่องว่าง",
+     "title": "A student is talking to the chess club teacher after missing a meeting.",
+     "dialogue": [
+      {
+       "speaker": "Ploy",
+       "text": "Excuse me, Mr. Daniel. ___1___ I couldn't come to the chess club meeting yesterday."
+      },
+      {
+       "speaker": "Mr. Daniel",
+       "text": "That's all right, Ploy. Were you ill?"
+      },
+      {
+       "speaker": "Ploy",
+       "text": "No, I had to help my mum at her shop. ___2___"
+      },
+      {
+       "speaker": "Mr. Daniel",
+       "text": "Of course. We practised some opening moves. Tan took notes, so he can show you."
+      },
+      {
+       "speaker": "Ploy",
+       "text": "Thank you. Is the school tournament still on Friday?"
+      },
+      {
+       "speaker": "Mr. Daniel",
+       "text": "___3___ The hall is being painted, so we've moved it to next Monday."
+      },
+      {
+       "speaker": "Ploy",
+       "text": "Oh, good. That gives me more time to practise!"
+      }
+     ],
+     "items": [
+      {
+       "id": "ON3-S1-004",
+       "blank": 1,
+       "stem": "",
+       "options": [
+        "I'd like to thank you.",
+        "I'd like to apologise.",
+        "It's my pleasure.",
+        "I'm glad to hear that."
+       ],
+       "answer": 1,
+       "skill": "functional_language",
+       "explanationTh": "พลอยบอกว่า \"I couldn't come to the chess club meeting\" และครูตอบ \"That's all right\" ซึ่งเป็นการรับคำขอโทษ จึงต้องเป็นการขอโทษ ตัวเลือกอื่นเป็นการขอบคุณหรือตอบรับคำขอบคุณ"
+      },
+      {
+       "id": "ON3-S1-005",
+       "blank": 2,
+       "stem": "",
+       "options": [
+        "Do you want to play a game now?",
+        "Could you help at the shop too?",
+        "Shall I bring my mum next time?",
+        "Could you tell me what I missed?"
+       ],
+       "answer": 3,
+       "skill": "functional_language",
+       "explanationTh": "ครูตอบว่าเมื่อวานฝึก opening moves และ \"Tan took notes, so he can show you\" แสดงว่าพลอยถามว่าตนพลาดอะไรไปบ้าง ตัวเลือกอื่นไม่เข้ากับคำตอบเรื่องบทเรียนที่ขาดไป"
+      },
+      {
+       "id": "ON3-S1-006",
+       "blank": 3,
+       "stem": "",
+       "options": [
+        "I hope so.",
+        "Yes, it is.",
+        "I'm afraid not.",
+        "It always is."
+       ],
+       "answer": 2,
+       "skill": "social_response",
+       "explanationTh": "ครูบอกต่อว่าย้ายการแข่งไปวันจันทร์หน้า จึงต้องตอบปฏิเสธอย่างสุภาพว่า \"I'm afraid not.\" ส่วน \"Yes, it is.\" และ \"It always is.\" ขัดกับข้อมูลที่ย้ายวัน"
+      }
+     ]
+    },
+    {
+     "id": "ON3-S1-G03",
+     "type": "o3_conv",
+     "instructionTh": "อ่านบทสนทนา แล้วเลือกคำตอบที่เหมาะสมที่สุดเติมในช่องว่าง",
+     "title": "Three friends are at a weekend pottery class.",
+     "dialogue": [
+      {
+       "speaker": "Jay",
+       "text": "Look at my bowl! What do you think?"
+      },
+      {
+       "speaker": "Mew",
+       "text": "Well... it looks more like a plate to me."
+      },
+      {
+       "speaker": "Jay",
+       "text": "___1___ I wanted it to be tall, but the sides kept falling down."
+      },
+      {
+       "speaker": "Kim",
+       "text": "Don't feel bad. ___2___ My first three bowls all fell apart, too."
+      },
+      {
+       "speaker": "Jay",
+       "text": "Really? Then I'll try again. Can you show me how you keep the sides straight?"
+      },
+      {
+       "speaker": "Kim",
+       "text": "Sure. Wet your hands first and spin the wheel slowly."
+      },
+      {
+       "speaker": "Mew",
+       "text": "___3___ Kim made the best bowl in our class last month."
+      },
+      {
+       "speaker": "Jay",
+       "text": "Great. I'm in good hands, then."
+      }
+     ],
+     "items": [
+      {
+       "id": "ON3-S1-007",
+       "blank": 1,
+       "stem": "",
+       "options": [
+        "No, it's a cup.",
+        "Ha! You're right.",
+        "Thanks, I'm proud of it.",
+        "Yes, it's very tall."
+       ],
+       "answer": 1,
+       "skill": "social_response",
+       "explanationTh": "เจย์ยอมรับว่าชามของตนไม่เป็นอย่างที่ตั้งใจ (\"I wanted it to be tall, but the sides kept falling down\") จึงตอบรับคำแซวของมิวว่า \"You're right.\" ส่วน \"Yes, it's very tall.\" ขัดกับความจริงที่ชามแบนเหมือนจาน"
+      },
+      {
+       "id": "ON3-S1-008",
+       "blank": 2,
+       "stem": "",
+       "options": [
+        "Easy come, easy go.",
+        "Look before you leap.",
+        "Practice makes perfect.",
+        "Better late than never."
+       ],
+       "answer": 2,
+       "skill": "vocabulary",
+       "explanationTh": "คิมเล่าว่าชามสามใบแรกของตนก็พัง แต่ภายหลังทำได้ดี จึงเข้ากับสำนวน \"Practice makes perfect.\" (ฝึกบ่อยๆ แล้วจะเก่ง) สำนวนอื่นหมายถึงสายดีกว่าไม่ทำ คิดก่อนทำ และได้มาง่ายเสียไปง่าย"
+      },
+      {
+       "id": "ON3-S1-009",
+       "blank": 3,
+       "stem": "",
+       "options": [
+        "You should ask someone else.",
+        "You can count on her.",
+        "I don't think she can help.",
+        "She's never touched clay."
+       ],
+       "answer": 1,
+       "skill": "functional_language",
+       "explanationTh": "มิวเสริมว่า \"Kim made the best bowl in our class\" แสดงว่ามิวยืนยันว่าคิมช่วยได้แน่นอน \"You can count on her.\" (ไว้ใจเธอได้) ตัวเลือกอื่นแสดงความไม่เชื่อมั่นซึ่งขัดกับประโยคถัดมา"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "reading",
+   "groups": [
+    {
+     "id": "ON3-S1-G04",
+     "type": "o3_instructions",
+     "instructionTh": "อ่านขั้นตอนต่อไปนี้ แล้วเลือกลำดับที่ถูกต้อง",
+     "title": "How to press a flower for a nature journal",
+     "text": "Follow these steps to press a flower and keep it in your nature journal.\nA. Put the paper inside a heavy book and close the book carefully.\nB. Pick a fresh flower on a dry, sunny morning.\nC. Take out the dry flower and glue it into your journal.\nD. Lay the clean flower flat between two sheets of paper.\nE. Gently shake the flower to remove any dirt or small insects.\nF. Place more books on top and wait for about two weeks.",
+     "items": [
+      {
+       "id": "ON3-S1-010",
+       "stem": "What is the correct order of the steps?",
+       "options": [
+        "E – B – D – A – F – C",
+        "B – E – A – D – F – C",
+        "B – D – E – A – F – C",
+        "B – E – D – A – F – C"
+       ],
+       "answer": 3,
+       "skill": "coherence",
+       "explanationTh": "ต้องเด็ดดอกไม้ก่อน (B) แล้วเขย่าเอาฝุ่นออก (E) จึงวางดอกไม้ \"clean\" ระหว่างกระดาษ (D) ใส่ในหนังสือ (A) วางหนังสือทับและรอ (F) แล้วจึงนำออกมาติดสมุด (C) ลำดับอื่นผิด เช่น เขย่าดอกไม้ก่อนเด็ด หรือใส่กระดาษในหนังสือก่อนวางดอกไม้"
+      }
+     ]
+    },
+    {
+     "id": "ON3-S1-G05",
+     "type": "o3_description",
+     "instructionTh": "อ่านข้อความ แล้วเลือกสิ่งที่ตรงกับคำบรรยายมากที่สุด",
+     "text": "This sign stands at the start of the Lom Hin Nature Trail. It is made of wood and is shaped like a large leaf. At the top, there is a picture of an owl sitting on a branch. Below the owl, an arrow points to the left, and the words say that the trail is 2.5 kilometres long. At the bottom of the sign, there are three small symbols: no rubbish, no fires and no bicycles.",
+     "items": [
+      {
+       "id": "ON3-S1-011",
+       "stem": "Which of the following is described above?",
+       "options": [
+        "A leaf-shaped wooden sign with an owl, a left arrow and three symbols at the bottom",
+        "A leaf-shaped wooden sign with an owl, a right arrow and three symbols at the bottom",
+        "A round wooden sign with an owl, a left arrow and two symbols at the bottom",
+        "A leaf-shaped metal sign with a deer, a left arrow and three symbols at the bottom"
+       ],
+       "answer": 0,
+       "skill": "detail",
+       "explanationTh": "ข้อความบอกว่าป้าย \"made of wood\", \"shaped like a large leaf\", มีรูปนกฮูก ลูกศร \"points to the left\" และสัญลักษณ์ 3 อันด้านล่าง ตัวเลือกอื่นผิดรายละเอียด เช่น ลูกศรชี้ขวา ป้ายกลม หรือทำจากโลหะและเป็นรูปกวาง"
+      }
+     ]
+    },
+    {
+     "id": "ON3-S1-G06",
+     "type": "o3_story",
+     "instructionTh": "อ่านเรื่องสั้น แล้วตอบคำถาม",
+     "text": "Nok joined the Green Hill Birdwatching Club for one reason: she wanted to see the blue kingfisher. People said it lived by the pond behind the old school, but very few had ever seen it.\nOn Saturday morning, Nok arrived early with her new binoculars. She walked around the pond, then around it again. She checked her phone every few minutes. Nothing. Near the water, an old club member, Uncle Wit, sat on a small stool with a notebook on his knee.\n\"Have you seen the kingfisher today?\" Nok asked.\n\"Not today,\" he smiled.\n\"How many times have you seen it?\"\n\"Never,\" he said. \"I've been coming here for six years.\"\nNok was shocked. \"Six years! Doesn't that make you sad?\"\nUncle Wit opened his notebook. It was full of drawings: frogs, dragonflies, a family of ducks, a snake swimming across the pond. \"While I wait for the kingfisher,\" he said, \"the pond shows me other things.\"\nNok put her phone in her bag and sat down on the grass next to him. For an hour, she said nothing. She saw a turtle climb onto a rock and a heron catch a fish.\nShe didn't see the kingfisher that day. But on the way home, she bought a notebook.",
+     "items": [
+      {
+       "id": "ON3-S1-012",
+       "stem": "What do we learn about Uncle Wit?",
+       "options": [
+        "He enjoys the pond even without seeing the kingfisher.",
+        "He has seen the kingfisher many times in six years.",
+        "He is the leader of the Green Hill Birdwatching Club.",
+        "He feels sad because the kingfisher never comes to him."
+       ],
+       "answer": 0,
+       "skill": "inference",
+       "explanationTh": "ลุงวิทไม่เคยเห็นนกกระเต็นเลยในหกปี แต่บอกว่า \"the pond shows me other things\" และวาดรูปสัตว์อื่นเต็มสมุด แสดงว่าเขามีความสุขกับการเฝ้าดูสระ ไม่ได้เศร้า และไม่มีข้อมูลว่าเป็นหัวหน้าชมรม"
+      },
+      {
+       "id": "ON3-S1-013",
+       "stem": "Which of the following is TRUE according to the story?",
+       "options": [
+        "Nok watched a heron catch a fish.",
+        "Uncle Wit drew the kingfisher.",
+        "Nok came to the pond with her uncle.",
+        "Nok finally saw the kingfisher."
+       ],
+       "answer": 0,
+       "skill": "detail",
+       "explanationTh": "เรื่องบอกว่า \"She saw a turtle climb onto a rock and a heron catch a fish.\" ส่วนนกกระเต็นไม่มีใครเห็น (\"She didn't see the kingfisher that day\") และลุงวิทเป็นสมาชิกชมรมที่นกเพิ่งพบที่สระ ไม่ได้มาด้วยกัน"
+      },
+      {
+       "id": "ON3-S1-014",
+       "stem": "Why did Nok most likely buy a notebook on the way home?",
+       "options": [
+        "Uncle Wit asked her to buy one for him as a gift.",
+        "She needed one for a school project about birds.",
+        "She wanted to record what she saw, like Uncle Wit.",
+        "She wanted to draw the kingfisher she had seen."
+       ],
+       "answer": 2,
+       "skill": "inference",
+       "explanationTh": "หลังจากเห็นสมุดภาพของลุงวิทและได้นั่งสังเกตสัตว์อื่นๆ นกจึงซื้อสมุดเพื่อบันทึกสิ่งที่พบแบบเดียวกับลุง ตัวเลือกเรื่องวาดนกกระเต็นผิดเพราะเธอไม่ได้เห็นนกกระเต็น"
+      },
+      {
+       "id": "ON3-S1-015",
+       "stem": "What is the best lesson of the story?",
+       "options": [
+        "Enjoy what you find while you wait for what you want.",
+        "Always bring the right equipment when you go on a trip.",
+        "Never believe what other people tell you about animals.",
+        "Older people always know more about birds than you."
+       ],
+       "answer": 0,
+       "skill": "main_idea",
+       "explanationTh": "ใจความสำคัญอยู่ที่คำพูด \"While I wait for the kingfisher, the pond shows me other things.\" คือให้มีความสุขกับสิ่งที่พบระหว่างรอสิ่งที่ต้องการ ตัวเลือกอื่นไม่ใช่ข้อคิดหลักของเรื่อง"
+      }
+     ]
+    },
+    {
+     "id": "ON3-S1-G07",
+     "type": "o3_news",
+     "instructionTh": "อ่านข่าวและเอกสารข้อเท็จจริง แล้วตอบคำถาม",
+     "text": "Students Win Science Fair with Plates Made from Rice Straw\nNONG SAI — Three Grade 9 students from Ban Khlong Yai School have won first prize at the Nong Sai Provincial Science Fair with plates made from rice straw and dried banana leaves.\nThe team, Ink, Bank and Praew, beat 47 other projects last Saturday. Their idea came from the fields near their school. \"After the harvest, farmers burn the leftover straw, and the smoke is terrible,\" said Ink. \"We wanted to turn it into something useful.\"\nThe students tested more than twenty mixes before they found one that was strong enough. Their final plate can hold hot soup for up to 40 minutes without leaking. When it is buried in soil, it breaks down in about two months, while foam boxes stay in the ground for many years.\nThe judges praised the project for being cheap and practical. Ten food sellers at the Nong Sai Morning Market have agreed to try 500 of the plates next month, and the team will present their work at the national fair in March.\nFact Sheet: The Straw Plate Project\nTeam: 3 students, 1 science teacher\nMaterials: rice straw, dried banana leaves, rice flour glue\nTime to make one plate: about 15 minutes\nHolds hot food: up to 40 minutes\nBreaks down in soil: about 60 days\nCost: about 2 baht per plate",
+     "items": [
+      {
+       "id": "ON3-S1-016",
+       "stem": "What is the news mainly about?",
+       "options": [
+        "A market that has stopped using foam boxes for food",
+        "Students who won a prize with plates made of straw",
+        "A new science fair that started in Nong Sai this year",
+        "Farmers who are learning new ways to grow rice"
+       ],
+       "answer": 1,
+       "skill": "main_idea",
+       "explanationTh": "ทั้งข่าวพูดถึงนักเรียน 3 คนที่ \"won first prize\" จากจานที่ทำจากฟางข้าวซึ่งเป็นของเหลือจากการทำนา ตลาดเพียงแค่ตกลงจะทดลองใช้ ยังไม่ได้เลิกใช้กล่องโฟม"
+      },
+      {
+       "id": "ON3-S1-017",
+       "stem": "How does the fact sheet help readers?",
+       "options": [
+        "It sums up the key facts about the plates.",
+        "It lists the names of all 48 projects.",
+        "It tells readers where to buy the plates.",
+        "It explains how to enter the national fair."
+       ],
+       "answer": 0,
+       "skill": "purpose_tone",
+       "explanationTh": "Fact Sheet สรุปข้อมูลสำคัญของจานแบบสั้นๆ เช่น วัสดุ เวลาทำ ระยะเวลาย่อยสลาย และราคา ไม่ได้บอกวิธีสมัครแข่งขัน รายชื่อโครงงาน หรือที่ซื้อจาน"
+      },
+      {
+       "id": "ON3-S1-018",
+       "stem": "Which of the following is TRUE according to the news?",
+       "options": [
+        "The project team had five members in total.",
+        "The plates can hold hot food for less than an hour.",
+        "The plates are already sold all over the country.",
+        "Each plate takes about an hour to make."
+       ],
+       "answer": 1,
+       "skill": "detail",
+       "explanationTh": "จานใส่อาหารร้อนได้ \"up to 40 minutes\" ซึ่งน้อยกว่าหนึ่งชั่วโมง ส่วนทีมมี 3 นักเรียนกับครู 1 คน (4 คน) ทำจานใช้เวลาประมาณ 15 นาที และยังไม่ได้วางขายทั่วประเทศ"
+      },
+      {
+       "id": "ON3-S1-019",
+       "stem": "What can be inferred about the food sellers at the market?",
+       "options": [
+        "They are interested in using fewer foam boxes.",
+        "They will judge the projects at the national fair.",
+        "They have already stopped selling soup.",
+        "They helped the students make the first plates."
+       ],
+       "answer": 0,
+       "skill": "inference",
+       "explanationTh": "พ่อค้าแม่ค้า 10 คน \"have agreed to try 500 of the plates\" แทนภาชนะเดิม แสดงว่าสนใจลดการใช้กล่องโฟม ข่าวไม่ได้บอกว่าพวกเขาช่วยทำจานหรือเป็นกรรมการ"
+      }
+     ]
+    },
+    {
+     "id": "ON3-S1-G08",
+     "type": "o3_feature",
+     "instructionTh": "อ่านบทความ แล้วตอบคำถาม",
+     "text": "In most parks, visitors come to look. At Phu Lom Forest Park, they come to listen.\nThe park's Listening Trail is only 1.2 kilometres long, but most people take more than an hour to walk it. Along the path, there are eight wooden \"listening posts\". Each post has a large curved board, shaped a little like a giant ear, which collects sounds from one part of the forest. A small sign next to the board tells visitors what they might hear there: woodpeckers, a hidden stream, or frogs after the rain.\nThere is one important rule: no talking between the posts. Park ranger Kanya Sriwan, who designed the trail in 2019, says the rule surprised visitors at first. \"People thought it would feel strange,\" she explains. \"But after ten minutes, they start hearing things they have never noticed before.\"\nThe trail is especially popular with school groups. Students receive a \"sound map\" at the entrance and draw a small picture at each post of what they heard. Many teachers say their students are calmer and more careful after the walk.\nThe trail is open from 7 a.m. to 4 p.m. every day except Mondays, when rangers clean the path. Entry is free, but groups of more than twenty people should book a week in advance.",
+     "items": [
+      {
+       "id": "ON3-S1-020",
+       "stem": "What is the passage mainly about?",
+       "options": [
+        "A ranger who teaches students how to draw animals",
+        "A forest trail that is designed for listening to nature",
+        "The rules that visitors must follow in all parks",
+        "A school trip that went wrong because of noise"
+       ],
+       "answer": 1,
+       "skill": "main_idea",
+       "explanationTh": "บทความเริ่มว่า \"At Phu Lom Forest Park, they come to listen.\" และอธิบาย Listening Trail ทั้งเรื่อง ส่วนการวาดรูปและกฎห้ามพูดเป็นเพียงรายละเอียดของเส้นทางนี้"
+      },
+      {
+       "id": "ON3-S1-021",
+       "stem": "What is the purpose of the curved boards at the listening posts?",
+       "options": [
+        "To help visitors hear forest sounds more clearly",
+        "To show visitors pictures of the park animals",
+        "To keep the noise of visitors away from animals",
+        "To give visitors a place to sit and rest"
+       ],
+       "answer": 0,
+       "skill": "purpose_tone",
+       "explanationTh": "บทความบอกว่าแผ่นไม้โค้งเหมือนหูยักษ์ \"collects sounds from one part of the forest\" จึงช่วยให้ได้ยินเสียงชัดขึ้น ข้อมูลรูปภาพอยู่บนป้ายเล็ก ไม่ใช่แผ่นไม้โค้ง"
+      },
+      {
+       "id": "ON3-S1-022",
+       "stem": "Which of the following is TRUE according to the passage?",
+       "options": [
+        "Every visitor must book a week before coming.",
+        "The trail usually takes about ten minutes to walk.",
+        "The trail is closed at weekends for cleaning.",
+        "Visitors are asked not to talk between the posts."
+       ],
+       "answer": 3,
+       "skill": "detail",
+       "explanationTh": "กฎสำคัญคือ \"no talking between the posts\" ส่วนการเดินใช้เวลา \"more than an hour\" ปิดทำความสะอาดวันจันทร์ และต้องจองล่วงหน้าเฉพาะกลุ่มเกิน 20 คน"
+      },
+      {
+       "id": "ON3-S1-023",
+       "stem": "Which question can be answered from the passage?",
+       "options": [
+        "Where does the hidden stream in the forest begin?",
+        "How many students visited the trail last year?",
+        "On which day of the week is the trail closed?",
+        "Why did Kanya decide to become a park ranger?"
+       ],
+       "answer": 2,
+       "skill": "detail",
+       "explanationTh": "บทความบอกว่าเปิด \"every day except Mondays\" จึงตอบได้ว่าปิดวันจันทร์ ส่วนจำนวนนักเรียน ต้นลำธาร และเหตุผลที่กัญญาเป็นเจ้าหน้าที่ ไม่มีกล่าวถึง"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "writing",
+   "groups": [
+    {
+     "id": "ON3-S1-G09",
+     "type": "o3_text_completion",
+     "instructionTh": "อ่านข้อความ แล้วเลือกคำหรือวลีที่เหมาะสมที่สุดเติมในช่องว่าง",
+     "title": "Club members at Rattana Wittaya School",
+     "text": "The table shows how many students joined four clubs at Rattana Wittaya School in 2025 and 2026. The robotics club showed the ___1___ increase, with sixteen more members in 2026. The board games club also grew by nine members. ___2___, the photography club lost four members. The gardening club had ___3___ number of members in both years. The teachers believe that the robotics club became popular after it ___4___ a regional competition in late 2025.",
+     "table": {
+      "caption": "Number of club members at Rattana Wittaya School",
+      "columns": [
+       "Club",
+       "2025",
+       "2026"
+      ],
+      "rows": [
+       [
+        "Robotics",
+        "24",
+        "40"
+       ],
+       [
+        "Photography",
+        "35",
+        "31"
+       ],
+       [
+        "Board Games",
+        "18",
+        "27"
+       ],
+       [
+        "Gardening",
+        "12",
+        "12"
+       ]
+      ]
+     },
+     "items": [
+      {
+       "id": "ON3-S1-024",
+       "blank": 1,
+       "stem": "",
+       "options": [
+        "lowest",
+        "fewest",
+        "smallest",
+        "largest"
+       ],
+       "answer": 3,
+       "skill": "data_reading",
+       "explanationTh": "ชมรมหุ่นยนต์เพิ่มจาก 24 เป็น 40 คน (เพิ่ม 16 คน) มากที่สุดในตาราง จึงใช้ \"the largest increase\" คำอื่นหมายถึงน้อยที่สุด ซึ่งขัดกับข้อมูล"
+      },
+      {
+       "id": "ON3-S1-025",
+       "blank": 2,
+       "stem": "",
+       "options": [
+        "Therefore",
+        "In addition",
+        "For example",
+        "However"
+       ],
+       "answer": 3,
+       "skill": "connector",
+       "explanationTh": "ประโยคก่อนหน้าพูดถึงชมรมที่สมาชิกเพิ่ม แต่ประโยคนี้บอกว่าชมรมถ่ายภาพ \"lost four members\" เป็นความขัดแย้ง จึงใช้ \"However\" ส่วน \"In addition\" ใช้เพิ่มเติมเรื่องในทิศทางเดียวกัน"
+      },
+      {
+       "id": "ON3-S1-026",
+       "blank": 3,
+       "stem": "",
+       "options": [
+        "a different",
+        "a bigger",
+        "the same",
+        "the largest"
+       ],
+       "answer": 2,
+       "skill": "data_reading",
+       "explanationTh": "ชมรมทำสวนมี 12 คนทั้งสองปี จึงใช้ \"the same number\" ตัวเลือก \"a different\" ขัดกับข้อมูล และ \"the largest\" ผิดเพราะ 12 เป็นจำนวนน้อยที่สุด"
+      },
+      {
+       "id": "ON3-S1-027",
+       "blank": 4,
+       "stem": "",
+       "options": [
+        "won",
+        "has won",
+        "wins",
+        "will win"
+       ],
+       "answer": 0,
+       "skill": "grammar",
+       "explanationTh": "เหตุการณ์เกิดใน \"late 2025\" ซึ่งเป็นอดีตที่ระบุเวลาชัดเจน จึงใช้ Past Simple \"won\" ส่วน \"has won\" ใช้กับคำบอกเวลาในอดีตที่เจาะจงไม่ได้"
+      }
+     ]
+    },
+    {
+     "id": "ON3-S1-G10",
+     "type": "o3_review",
+     "instructionTh": "อ่านบทวิจารณ์ แล้วเลือกคำหรือวลีที่เหมาะสมที่สุดเติมในช่องว่าง",
+     "title": "Game review: Island Builders",
+     "text": "Island Builders is a board game for two to five players ___1___ want to build their own island. Each player collects wood, stone and fruit and uses them to build houses and boats. The rules are ___2___ to learn, so even my ten-year-old brother could play after one round. ___3___ the game is simple, it is never boring, because the weather cards change everything. A storm can destroy your boats in a second! The game comes in a ___4___ box with colourful pieces. My only problem is the price. At 1,200 baht, it is not cheap. Still, it is the best family game ___5___ this year, and I would happily play it again.",
+     "items": [
+      {
+       "id": "ON3-S1-028",
+       "blank": 1,
+       "stem": "",
+       "options": [
+        "whose",
+        "where",
+        "which",
+        "who"
+       ],
+       "answer": 3,
+       "skill": "grammar",
+       "explanationTh": "คำนามข้างหน้าคือ \"players\" ซึ่งเป็นคน และตามด้วยกริยา \"want\" ทันที จึงใช้ relative pronoun \"who\" ส่วน \"whose\" ต้องตามด้วยคำนาม และ \"where\" ใช้กับสถานที่"
+      },
+      {
+       "id": "ON3-S1-029",
+       "blank": 2,
+       "stem": "",
+       "options": [
+        "easiness",
+        "ease",
+        "easy",
+        "easily"
+       ],
+       "answer": 2,
+       "skill": "vocabulary",
+       "explanationTh": "หลัง verb to be \"are\" ในโครงสร้าง \"be + adjective + to + V\" ต้องใช้คำคุณศัพท์ \"easy\" ส่วน \"easily\" เป็นคำกริยาวิเศษณ์ และ \"ease\" เป็นคำนาม"
+      },
+      {
+       "id": "ON3-S1-030",
+       "blank": 3,
+       "stem": "",
+       "options": [
+        "Unless",
+        "So",
+        "Although",
+        "Because"
+       ],
+       "answer": 2,
+       "skill": "connector",
+       "explanationTh": "สองส่วนของประโยคขัดแย้งกัน คือเกมง่าย แต่ไม่น่าเบื่อ จึงใช้ \"Although\" ส่วน \"Because\" แสดงเหตุผล และ \"Unless\" แปลว่า เว้นแต่"
+      },
+      {
+       "id": "ON3-S1-031",
+       "blank": 4,
+       "stem": "",
+       "options": [
+        "wooden large beautiful",
+        "wooden beautiful large",
+        "large wooden beautiful",
+        "beautiful large wooden"
+       ],
+       "answer": 3,
+       "skill": "grammar",
+       "explanationTh": "ลำดับคำคุณศัพท์หน้าคำนามคือ ความคิดเห็น (beautiful) – ขนาด (large) – วัสดุ (wooden) จึงเป็น \"a beautiful large wooden box\" ลำดับอื่นผิดหลัก"
+      },
+      {
+       "id": "ON3-S1-032",
+       "blank": 5,
+       "stem": "",
+       "options": [
+        "releasing",
+        "released",
+        "release",
+        "to release"
+       ],
+       "answer": 1,
+       "skill": "grammar",
+       "explanationTh": "เกมเป็นสิ่งที่ \"ถูกวางจำหน่าย\" จึงใช้ past participle \"released\" ในความหมาย passive (the best game which was released this year) ส่วน \"releasing\" มีความหมายว่าเกมเป็นผู้วางจำหน่ายเอง"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "review": {
+  "passed": true,
+  "method": "validator + independent blind-solve (AI reviewer ไม่เห็นเฉลย) — ยังไม่ได้ตรวจโดยครูผู้สอน · รูปแบบวิเคราะห์จากข้อสอบจริง O-NET ม.3 ปีการศึกษา 2559–2568 (ไม่ได้ใช้ตัวข้อสอบ)",
+  "date": "2026-12-03",
+  "rounds": 1,
+  "agree": 32,
+  "keyMatch": 32,
+  "total": 32
+ }
+}

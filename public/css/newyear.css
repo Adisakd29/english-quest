@@ -1,0 +1,259 @@
+/* =====================================================================
+   v1.43.0 New Year 2570 — "A New Chapter"
+   1) ธีมปีใหม่ทั้งแอป <html data-skin="newyear"> (ธีมเทศกาลอัตโนมัติ · ปิดได้ในตั้งค่า "ธีมเทศกาล") — Midnight Blue & Gold
+      ชั้นสีวางบน data-theme="dark" แล้ว map เข้า token กลาง (--color-*) ที่ส่วนประกอบใช้ · หิมะ = public/js/snow-fx.js (ตามสวิตช์ผู้ใช้)
+      ความคมชัด: ตัวอักษร #F3F5FF บนการ์ด #18225E ≈ 14:1 · ตัวรอง #C9D2F2 ≈ 9.6:1 · ทอง #F3D987 บนการ์ด ≈ 10:1 · ตัวอักษร #2A1A00 บนปุ่มทอง ≈ 11:1
+   2) หน้า Event Hub (#/new-year · public/js/newyear.js)
+   ไม่ใช้ backdrop-filter · ลดการเคลื่อนไหว = ภาพนิ่ง
+   ===================================================================== */
+html:root[data-skin="newyear"] {
+  --ny-ink: #070B26; --ny-deep: #0B1240; --ny-navy: #141E58; --ny-card: #18225E; --ny-card-2: #1F2B70;
+  --ny-gold: #F3D987; --ny-gold-2: #E8C45A; --ny-gold-deep: #A8781A; --ny-star: #FFF4C2;
+  --color-bg: #0E1648; --color-surface: #18225E; --color-surface-2: #1F2B70; --color-border: rgba(243, 217, 135, 0.32);
+  --color-text: #F3F5FF; --color-text-muted: #C9D2F2;
+  --color-primary: #F3D987; --color-primary-dark: #FFF4C2; --color-primary-soft: rgba(243, 217, 135, 0.16);
+  --color-secondary: #BFD3FF; --color-accent: #FFF4C2; --color-accent-bright: #FFE29A;
+  --color-success: #9BE3B6; --color-success-soft: #173A3A;
+  --color-warning: #FFD98A; --color-warning-soft: #3F3418;
+  --color-danger: #FFB0B8; --color-danger-soft: #4A1D35;
+  --shadow-sm: 0 1px 2px rgba(3, 6, 24, 0.5), 0 0 0 1px rgba(243, 217, 135, 0.06);
+  --shadow-md: 0 10px 24px rgba(3, 6, 24, 0.45), 0 0 22px rgba(255, 244, 194, 0.06);
+  --focus-ring: 0 0 0 3px #0B1240, 0 0 0 6px #F3D987;
+  --brand: #E8C45A; --brand-dark: #FFF4C2; --brand-accent: #F3D987;
+  color-scheme: dark;
+}
+:root[data-skin="newyear"] body {
+  background:
+    radial-gradient(1.2px 1.2px at 12% 18%, rgba(255, 244, 194, .9) 50%, transparent 51%),
+    radial-gradient(1px 1px at 32% 8%, rgba(255, 255, 255, .8) 50%, transparent 51%),
+    radial-gradient(1.4px 1.4px at 58% 22%, rgba(255, 244, 194, .85) 50%, transparent 51%),
+    radial-gradient(1px 1px at 78% 12%, rgba(255, 255, 255, .7) 50%, transparent 51%),
+    radial-gradient(1.2px 1.2px at 90% 30%, rgba(255, 244, 194, .8) 50%, transparent 51%),
+    radial-gradient(1px 1px at 46% 36%, rgba(255, 255, 255, .6) 50%, transparent 51%),
+    radial-gradient(120% 70% at 50% 110%, rgba(232, 196, 90, .18), transparent 60%),
+    linear-gradient(180deg, #070B26 0%, #0E1648 45%, #17205C 100%) fixed;
+}
+:root[data-skin="newyear"] .btn-primary { background: linear-gradient(180deg, #FFE29A, #E8C45A); color: #2A1A00; border-color: transparent; }
+:root[data-skin="newyear"] .btn-primary:hover { background: linear-gradient(180deg, #FFEAB0, #F0CF6A); }
+
+/* ---------------------------------------------------------------- Event Hub */
+.ny-hub { display: grid; gap: 18px; padding-bottom: 28px; color: #F3F5FF; }
+.ny-hero { position: relative; overflow: hidden; display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 18px; padding: 22px 22px 20px; border-radius: 22px;
+  background: radial-gradient(120% 140% at 85% -10%, rgba(232, 196, 90, .28), transparent 55%), linear-gradient(160deg, #1B2A6B 0%, #0E1648 55%, #070B26 100%);
+  border: 1px solid rgba(243, 217, 135, .45); box-shadow: 0 18px 40px rgba(3, 6, 24, .45); }
+.ny-fw { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.ny-clock { position: relative; width: 112px; height: 112px; filter: drop-shadow(0 6px 18px rgba(232, 196, 90, .35)); }
+.ny-clock svg { width: 100%; height: 100%; display: block; }
+.ny-hand-m { transform-origin: 50px 50px; transform: rotate(-12deg); }
+.ny-hand-h { transform-origin: 50px 50px; transform: rotate(-4deg); }
+.ny-hero-txt { position: relative; min-width: 0; }
+.ny-kicker { margin: 0; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; font-size: .8rem; color: #F3D987; }
+.ny-hero h1 { margin: 2px 0 4px; font-size: clamp(1.7rem, 4.6vw, 2.5rem); line-height: 1.1; color: #FFF4C2; font-weight: 900; }
+.ny-dates { margin: 0 0 10px; color: #C9D2F2; font-size: .92rem; }
+.ny-dates b { color: #F3D987; }
+.nyh-count { display: grid; gap: 6px; }
+.nyh-count-lbl { font-size: .82rem; color: #C9D2F2; font-weight: 700; }
+.nyh-count-cells { display: flex; gap: 8px; flex-wrap: wrap; }
+.ny-cell { display: grid; place-items: center; min-width: 64px; padding: 8px 6px 6px; border-radius: 14px; background: rgba(7, 11, 38, .55); border: 1px solid rgba(243, 217, 135, .35); }
+.ny-cell b { font-size: 1.55rem; font-weight: 900; color: #FFF4C2; font-variant-numeric: tabular-nums; line-height: 1; }
+.ny-cell small { font-size: .72rem; color: #C9D2F2; margin-top: 3px; }
+.ny-hny { font-size: 1.5rem; font-weight: 900; color: #FFE29A; }
+.ny-fw-toggle { position: absolute; top: 12px; right: 12px; display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 12px; border-radius: 999px; font: inherit; font-size: .8rem; font-weight: 800; cursor: pointer;
+  background: rgba(7, 11, 38, .6); color: #FFF4C2; border: 1px solid rgba(243, 217, 135, .45); }
+.ny-fw-toggle:focus-visible, .ny-link:focus-visible { outline: 3px solid #F3D987; outline-offset: 2px; }
+
+.ny-grid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+.ny-grid-2 { grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); align-items: start; }
+.ny-card { display: grid; gap: 10px; padding: 16px; border-radius: 18px; background: linear-gradient(170deg, #1F2B70 0%, #18225E 60%, #141E58 100%); border: 1px solid rgba(243, 217, 135, .3); box-shadow: 0 10px 24px rgba(3, 6, 24, .35); min-width: 0; }
+.ny-card h3 { margin: 0; font-size: 1.05rem; color: #FFF4C2; }
+.ny-card p { margin: 0; color: #DCE2FA; font-size: .9rem; line-height: 1.55; }
+.ny-card b { color: #FFF4C2; }
+.ny-card-head { display: flex; align-items: center; gap: 8px; }
+.ny-card-head > .icon { color: #F3D987; }
+.ny-pill { margin-left: auto; font-size: .72rem; font-weight: 800; color: #2A1A00; background: #F3D987; border-radius: 999px; padding: 3px 9px; white-space: nowrap; }
+.ny-sub { color: #C9D2F2 !important; font-size: .82rem !important; }
+.ny-gift { grid-template-columns: 96px minmax(0, 1fr); align-items: center; }
+.ny-gift-art { display: grid; place-items: center; width: 96px; height: 96px; border-radius: 18px; background: radial-gradient(circle at 50% 40%, rgba(243, 217, 135, .25), rgba(7, 11, 38, .6) 70%); }
+.ny-frame { width: 84px; height: 84px; }
+.ny-card-body { display: grid; gap: 8px; min-width: 0; }
+.ny-title-chip { display: inline-flex; align-items: center; gap: 4px; padding: 6px 10px; border-radius: 999px; font-weight: 900; font-size: .78rem; color: #2A1A00; background: linear-gradient(180deg, #FFE9A8, #E8C45A); box-shadow: 0 0 14px rgba(232, 196, 90, .45); text-align: center; }
+.ny-btn { min-height: 44px; justify-self: start; display: inline-flex; align-items: center; gap: 6px; }
+.ny-state { display: inline-flex; align-items: center; gap: 6px; font-size: .85rem; font-weight: 800; }
+.ny-state.is-claimed { color: #9BE3B6; }
+.ny-state.is-locked { color: #C9D2F2; }
+.ny-bar { height: 10px; border-radius: 999px; background: rgba(7, 11, 38, .6); overflow: hidden; border: 1px solid rgba(243, 217, 135, .25); }
+.ny-bar.sm { height: 7px; margin-top: 4px; }
+.ny-bar i { display: block; height: 100%; background: linear-gradient(90deg, #E8C45A, #FFF4C2); border-radius: inherit; }
+.ny-qlist { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.ny-q { display: grid; grid-template-columns: 38px minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 10px; border-radius: 14px; background: rgba(7, 11, 38, .35); border: 1px solid rgba(243, 217, 135, .16); }
+.ny-q.is-done { border-color: rgba(243, 217, 135, .55); }
+.ny-q.is-claimed { opacity: .78; }
+.ny-q-ic { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 12px; background: rgba(243, 217, 135, .16); color: #F3D987; }
+.ny-q-body { display: grid; gap: 2px; min-width: 0; }
+.ny-q-body > b { font-size: .92rem; }
+.ny-q-body > span, .ny-q-body small { color: #C9D2F2; font-size: .78rem; }
+.ny-q-act .btn { min-height: 40px; white-space: nowrap; }
+.ny-bonus { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; padding: 10px 12px; border-radius: 14px; background: rgba(243, 217, 135, .1); border: 1px dashed rgba(243, 217, 135, .5); font-size: .85rem; color: #DCE2FA; }
+.ny-bonus > .icon { color: #F3D987; }
+.ny-bonus > span { flex: 1 1 180px; }
+.ny-links ul, .ny-soon-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.ny-link { width: 100%; display: grid; grid-template-columns: 24px minmax(0, 1fr) 20px; gap: 10px; align-items: center; text-align: left; padding: 12px; min-height: 56px; border-radius: 14px; cursor: pointer; font: inherit;
+  background: rgba(7, 11, 38, .35); color: #F3F5FF; border: 1px solid rgba(243, 217, 135, .22); }
+.ny-link:hover { border-color: rgba(243, 217, 135, .6); }
+.ny-link > .icon:first-child { color: #F3D987; }
+.ny-link span, .ny-soon-list span { display: grid; gap: 2px; min-width: 0; }
+.ny-link small, .ny-soon-list small { color: #C9D2F2; font-size: .78rem; line-height: 1.45; }
+.ny-soon-list li { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 10px; align-items: center; padding: 10px 12px; border-radius: 14px; background: rgba(7, 11, 38, .25); border: 1px dashed rgba(201, 210, 242, .3); color: #DCE2FA; }
+.ny-soon-list li > .icon { color: #8E9BD0; }
+.ny-note, .ny-foot { margin: 0; display: flex; gap: 8px; align-items: flex-start; color: #C9D2F2; font-size: .84rem; line-height: 1.5; }
+.ny-note { padding: 10px 12px; border-radius: 14px; background: rgba(243, 217, 135, .1); border: 1px solid rgba(243, 217, 135, .35); color: #FFF4C2; }
+.ny-state-box { display: grid; justify-items: center; gap: 10px; padding: 28px 16px; border-radius: 18px; background: #18225E; border: 1px solid rgba(243, 217, 135, .3); color: #DCE2FA; text-align: center; }
+.ny-screen .game-exit { margin-bottom: 12px; }
+
+@media (max-width: 560px) {
+  .ny-hero { grid-template-columns: 1fr; padding: 18px 16px 16px; gap: 10px; }
+  .ny-clock { width: 72px; height: 72px; }
+  .ny-fw-toggle { top: 10px; right: 10px; }
+  .ny-cell { min-width: 0; flex: 1 1 0; }
+  .ny-cell b { font-size: 1.3rem; }
+  .ny-grid, .ny-grid-2 { grid-template-columns: minmax(0, 1fr); }
+  .ny-gift { grid-template-columns: 76px minmax(0, 1fr); }
+  .ny-gift-art { width: 76px; height: 76px; } .ny-frame { width: 66px; height: 66px; }
+  .ny-q { grid-template-columns: 34px minmax(0, 1fr); }
+  .ny-q-act { grid-column: 1 / -1; justify-self: end; }
+}
+@media (prefers-reduced-motion: reduce) { .ny-fw { display: none; } }
+.ny-hero h1:focus, .ny-hero h1:focus-visible { outline: none; box-shadow: none; }   /* โฟกัสหัวข้อตอนเปิดหน้า (สำหรับโปรแกรมอ่านจอ) ไม่ต้องมีกรอบ */
+/* ตัวอย่างฉายาในกล่องภาพของขวัญ: ไม่ล้นกล่อง (จอแคบกล่อง 76px) */
+.ny-gift-art { overflow: hidden; padding: 6px; }
+.ny-title-chip { flex-direction: column; max-width: 100%; padding: 7px 6px; border-radius: 14px; line-height: 1.15; font-size: .7rem; white-space: normal; }
+@media (max-width: 560px) { .ny-title-chip { font-size: .62rem; padding: 6px 4px; } }
+
+/* ---------------------------------------------------------------- P1 (รอบ 2): Resolution · Star Tree · Server Goal · Letter */
+.ny-res-opts { display: grid; gap: 8px; }
+.ny-res-opt, .ny-wish { width: 100%; display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 10px; align-items: center; text-align: left; padding: 10px 12px; min-height: 52px; border-radius: 14px; cursor: pointer; font: inherit;
+  background: rgba(7, 11, 38, .35); color: #F3F5FF; border: 1px solid rgba(243, 217, 135, .22); }
+.ny-res-opt > .icon { color: #F3D987; }
+.ny-res-opt span, .ny-res-cur span { display: grid; gap: 2px; min-width: 0; }
+.ny-res-opt small, .ny-res-cur small, .ny-wish small { color: #C9D2F2; font-size: .78rem; }
+.ny-res-opt.is-on, .ny-res-opt:hover:not(:disabled), .ny-wish:hover:not(:disabled) { border-color: rgba(243, 217, 135, .7); background: rgba(243, 217, 135, .1); }
+.ny-res-opt:disabled, .ny-wish:disabled { cursor: default; opacity: .6; }
+.ny-res-opt:focus-visible, .ny-wish:focus-visible, .ny-chip:focus-visible { outline: 3px solid #F3D987; outline-offset: 2px; }
+.ny-res-cur { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 10px; align-items: center; padding: 10px 12px; border-radius: 14px; background: rgba(243, 217, 135, .1); border: 1px solid rgba(243, 217, 135, .4); }
+.ny-res-cur > .icon { color: #F3D987; width: 22px; height: 22px; }
+.ny-res-change summary { cursor: pointer; color: #C9D2F2; font-size: .84rem; min-height: 32px; display: flex; align-items: center; }
+.ny-res-change[open] summary { margin-bottom: 8px; }
+.ny-miles { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.ny-miles li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 10px; padding: 8px 10px; border-radius: 12px; background: rgba(7, 11, 38, .3); border: 1px solid rgba(243, 217, 135, .14); font-size: .86rem; color: #DCE2FA; }
+.ny-miles li.is-done { border-color: rgba(243, 217, 135, .55); }
+.ny-miles li.is-claimed { opacity: .75; }
+.ny-miles .btn { min-height: 36px; }
+.ny-tree-row { display: grid; grid-template-columns: 132px minmax(0, 1fr); gap: 12px; align-items: center; }
+.ny-tree-svg { width: 132px; height: 132px; display: block; }
+.ny-tree-txt { display: grid; gap: 6px; min-width: 0; }
+.ny-wishes { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 8px; }
+.ny-wish { grid-template-columns: 1fr; gap: 2px; }
+.ny-wish b { font-size: .88rem; color: #FFF4C2; }
+.ny-goal-num { display: flex; align-items: baseline; gap: 8px; }
+.ny-goal-num b { font-size: 2rem; font-weight: 900; color: #FFF4C2; font-variant-numeric: tabular-nums; line-height: 1; }
+.ny-goal-num small { color: #C9D2F2; }
+.ny-goal-bar { position: relative; height: 14px; overflow: visible; }
+.ny-goal-bar i { border-radius: 999px; }
+.ny-goal-mark { position: absolute; top: -4px; width: 4px; height: 22px; margin-left: -2px; border-radius: 2px; background: rgba(201, 210, 242, .55); }
+.ny-goal-mark.is-on { background: #FFE29A; box-shadow: 0 0 8px rgba(255, 226, 154, .7); }
+.ny-chip { min-height: 36px; padding: 0 12px; border-radius: 999px; font: inherit; font-size: .82rem; font-weight: 800; cursor: pointer; background: rgba(7, 11, 38, .45); color: #F3F5FF; border: 1px solid rgba(243, 217, 135, .3); }
+.ny-chip.is-on { background: #F3D987; color: #2A1A00; border-color: transparent; }
+.ny-letter-lv, .ny-letter-hints { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.ny-letter-hints .ny-sub { width: 100%; }
+.ny-letter-lbl { display: flex; justify-content: space-between; gap: 8px; font-weight: 800; color: #FFF4C2; font-size: .9rem; }
+.ny-letter-ta { width: 100%; box-sizing: border-box; min-height: 200px; resize: vertical; padding: 12px; border-radius: 14px; font: inherit; font-size: 1rem; line-height: 1.6;
+  background: #FBF7EA; color: #1E1B12; border: 2px solid rgba(243, 217, 135, .7); }
+.ny-letter-ta:focus { outline: none; border-color: #FFE29A; box-shadow: 0 0 0 3px rgba(243, 217, 135, .35); }
+.ny-letter-act { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.ny-letter-act .btn { min-height: 40px; }
+.ny-danger { color: #FFB0B8 !important; }
+.ny-danger.is-armed { background: #4A1D35 !important; color: #FFD7DC !important; }
+@media (max-width: 560px) {
+  .ny-tree-row { grid-template-columns: 96px minmax(0, 1fr); }
+  .ny-tree-svg { width: 96px; height: 96px; }
+  .ny-wishes { grid-template-columns: minmax(0, 1fr); }
+}
+.ny-hub .btn-ghost { background: transparent; color: #DCE2FA; border: 1px solid rgba(201, 210, 242, .45); box-shadow: none; }
+.ny-hub .btn-ghost:hover { background: rgba(201, 210, 242, .1); }
+.ny-hub .btn-ghost.ny-danger { border-color: rgba(255, 176, 184, .55); }
+.ny-hub .btn-secondary { background: rgba(7, 11, 38, .45); color: #FFF4C2; border: 1px solid rgba(243, 217, 135, .5); }
+.ny-hub .btn-secondary:hover:not(:disabled) { background: rgba(243, 217, 135, .14); }
+.ny-hub .btn:disabled { opacity: .55; }
+
+/* ---------------------------------------------------------------- Vocabulary Hunt · New Year Story */
+.ny-hunt-wrap { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: 14px; align-items: start; }
+.ny-hunt-grid { display: grid; gap: 4px; padding: 8px; border-radius: 16px; background: rgba(7, 11, 38, .55); border: 1px solid rgba(243, 217, 135, .35); }
+.ny-hunt-row { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 4px; }
+.ny-hc { aspect-ratio: 1; min-width: 0; min-height: 34px; display: grid; place-items: center; border-radius: 8px; border: 1px solid rgba(201, 210, 242, .2); cursor: pointer;
+  background: #1F2B70; color: #F3F5FF; font: inherit; font-weight: 900; font-size: clamp(.9rem, 3.6vw, 1.1rem); padding: 0; touch-action: manipulation; }
+.ny-hc:hover:not(:disabled) { background: #2A3A8A; }
+.ny-hc:focus-visible { outline: 3px solid #F3D987; outline-offset: 1px; }
+.ny-hc.is-found { background: linear-gradient(180deg, #FFE29A, #E8C45A); color: #2A1A00; border-color: transparent; }
+.ny-hc.is-sel { background: #9BE3B6; color: #0D2A16; box-shadow: 0 0 0 3px rgba(155, 227, 182, .45); }
+.ny-hc:disabled { cursor: default; }
+.ny-hunt-words { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.ny-hunt-words li { display: grid; grid-template-columns: 16px minmax(0, 1fr); gap: 8px; align-items: start; padding: 8px 10px; border-radius: 12px; background: rgba(7, 11, 38, .3); border: 1px solid rgba(243, 217, 135, .14); font-size: .86rem; color: #DCE2FA; }
+.ny-hunt-words li > .icon { margin-top: 3px; color: #8E9BD0; }
+.ny-hunt-words li.is-found { border-color: rgba(155, 227, 182, .5); }
+.ny-hunt-words li.is-found > .icon { color: #9BE3B6; }
+.ny-hunt-words small { display: block; color: #C9D2F2; font-size: .76rem; margin-top: 2px; }
+.ny-chapters { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.ny-link:disabled { cursor: default; opacity: .6; }
+.ny-story-h { margin: 0; display: grid; gap: 2px; color: #FFF4C2; font-size: 1.05rem; }
+.ny-story-h small { color: #C9D2F2; font-size: .8rem; font-weight: 600; }
+.ny-story-h:focus { outline: none; }
+.ny-story-text { padding: 14px; border-radius: 14px; background: #FBF7EA; color: #1E1B12; line-height: 1.7; font-size: 1rem; }
+.ny-story-text p { margin: 0 0 10px; color: #1E1B12 !important; font-size: 1rem !important; }
+.ny-story-text p:last-child { margin: 0; }
+.ny-story-q { margin: 0; padding: 0; list-style: none; display: grid; gap: 12px; }
+.ny-story-q fieldset { border: 0; margin: 0; padding: 0; display: grid; gap: 6px; }
+.ny-story-q legend { font-weight: 800; color: #FFF4C2; margin-bottom: 4px; }
+.ny-opt { display: flex; align-items: center; gap: 8px; min-height: 40px; padding: 6px 10px; border-radius: 12px; background: rgba(7, 11, 38, .35); border: 1px solid rgba(243, 217, 135, .2); cursor: pointer; color: #F3F5FF; }
+.ny-opt input { width: 18px; height: 18px; accent-color: #E8C45A; }
+.ny-opt.is-right { border-color: #9BE3B6; background: rgba(155, 227, 182, .14); }
+.ny-opt.is-wrong { border-color: #FFB0B8; background: rgba(255, 176, 184, .12); }
+.ny-why { margin: 2px 0 0 !important; font-size: .84rem !important; display: flex; gap: 6px; align-items: flex-start; }
+.ny-why.ok { color: #9BE3B6 !important; } .ny-why.no { color: #FFD98A !important; }
+.ny-story-score { font-size: 1rem !important; color: #FFF4C2 !important; }
+@media (max-width: 860px) { .ny-hunt-wrap { grid-template-columns: minmax(0, 1fr); } .ny-hunt-grid { max-width: 420px; } }
+
+/* เกมค้นหาคำและเรื่องเล่าเต็มความกว้าง (ตาราง + รายการคำวางข้างกันได้บนจอกว้าง) */
+.ny-hunt, .ny-story.is-open { grid-column: 1 / -1; }
+.ny-hunt-words { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); align-content: start; }
+.ny-story.is-open .ny-story-text, .ny-story.is-open .ny-story-q { max-width: 760px; }
+.ny-hunt-last:empty { display: none; }
+
+/* ---------------------------------------------------------------- New Year Collection 2570 */
+.ny-col-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 10px; }
+.ny-col-grid li { display: grid; gap: 6px; align-content: start; justify-items: center; text-align: center; padding: 12px 10px; border-radius: 16px; background: rgba(7, 11, 38, .35); border: 1px solid rgba(243, 217, 135, .18); }
+.ny-col-grid li.is-owned { border-color: rgba(155, 227, 182, .55); background: rgba(155, 227, 182, .06); }
+.ny-col-grid li:not(.is-owned) .ny-col-art { filter: saturate(.55) brightness(.85); }
+.ny-col-grid b { font-size: .86rem; color: #FFF4C2; line-height: 1.3; }
+.ny-col-grid small { color: #C9D2F2; font-size: .76rem; line-height: 1.4; }
+.ny-col-art { width: 100%; height: 92px; display: grid; place-items: center; border-radius: 12px; background: radial-gradient(circle at 50% 40%, rgba(243, 217, 135, .18), rgba(7, 11, 38, .5) 70%); overflow: hidden; }
+.ny-col-art .ny-frame { width: 78px; height: 78px; }
+.ny-col-pbg { width: 100%; height: 100%; border-radius: 10px; }
+.ny-col-art .cos-thumb-chat { transform: scale(.92); }
+.ny-badge-ic { width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; color: #2A1A00; background: radial-gradient(circle at 35% 30%, #FFF4C2, #E8C45A 55%, #A8781A); box-shadow: 0 0 18px rgba(232, 196, 90, .5); }
+.ny-badge-ic .icon { width: 34px; height: 34px; }
+.ny-col-grid .btn { min-height: 36px; }
+@media (max-width: 560px) { .ny-col-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* v1.43.0 รอบ 5 ชุด Avatar 3D ปีใหม่ */
+.ny-av { grid-column: 1 / -1; }
+.ny-av-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 10px; }
+.ny-av-grid li { display: grid; grid-template-columns: 96px minmax(0, 1fr); grid-template-areas: "art txt" "art act"; gap: 6px 12px; align-items: center; padding: 12px; border-radius: 16px;
+  background: rgba(7, 11, 38, .35); border: 1px solid rgba(243, 217, 135, .18); }
+.ny-av-grid li.is-owned { border-color: rgba(155, 227, 182, .55); background: rgba(155, 227, 182, .06); }
+.ny-av-art { grid-area: art; width: 96px; height: 96px; border-radius: 14px; background: radial-gradient(circle at 50% 40%, rgba(255, 244, 194, .22), rgba(7, 11, 38, .2)); display: grid; place-items: center; overflow: hidden; }
+.ny-av-art img { width: 100%; height: 100%; object-fit: contain; }
+.ny-av-txt { grid-area: txt; display: grid; gap: 3px; min-width: 0; }
+.ny-av-txt b { font-size: .98rem; } .ny-av-txt small { opacity: .8; font-size: .78rem; }
+.ny-av-how { font-size: .82rem; color: #F3D987; }
+.ny-av-act { grid-area: act; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+@media (max-width: 420px) { .ny-av-grid { grid-template-columns: 1fr; } .ny-av-grid li { grid-template-columns: 76px minmax(0, 1fr); } .ny-av-art { width: 76px; height: 76px; } }
